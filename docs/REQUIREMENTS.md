@@ -1,8 +1,8 @@
 # AetherData requirement and evidence register
 
-Closure candidate `218b4f09eef547872de230b7bb273e6ecf5c1adc`: 4/4 native cells passed, 87 tests and 36 gallery entries per cell, zero skips or failures. All four ZIP digests and 1,800 internal member hashes independently verified. F4 new benchmark evidence pending. Original acceptance clauses retained verbatim in requirements.json. Native pass is not certification of every untested acceptance combination. G–L remain frozen.
+Closure candidate `218b4f09eef547872de230b7bb273e6ecf5c1adc`: 4/4 native cells passed, 87 tests and 36 gallery entries per cell, zero skips or failures. All four ZIP digests and 1,800 internal member hashes independently verified. F4 new full-scale benchmark passed. Original acceptance clauses retained verbatim in requirements.json. Native pass is not certification of every untested acceptance combination. G–L remain frozen.
 
-[Native F5](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317201) · [F4 benchmark](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663) · [Artifact evidence](evidence/closure-native-qualification.json)
+[Native F5](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317201) · [F4 benchmark](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663) · [Native artifact evidence](evidence/closure-native-qualification.json) · [Benchmark artifacts](evidence/closure-visuals/manifest.json)
 
 | ID | Status | Closure evidence and residual boundaries |
 |---|---|---|
@@ -34,8 +34,8 @@ Closure candidate `218b4f09eef547872de230b7bb273e6ecf5c1adc`: 4/4 native cells p
 | F1 | CLOSURE_NATIVE_PASS | All-null and empty reports, exact artifact parity, inert HTML and offline browser report loading. |
 | F2 | CLOSURE_NATIVE_PASS | Strict exact archive members, external raw hash reference, duplicate/symlink/oversize/version/hash/compression rejection and injected publication failure. |
 | F3 | NATIVE_PASS_WITH_RESIDUAL_BOUNDARY | R1–R10, independent numerical and relational oracles, new counterexamples; no claim of exhaustive failure-branch coverage. |
-| F4 | QUALIFICATION_PENDING | F4 full-scale closure benchmark job completed; no new timings claimed before completion. Baselines and Python allocation measurement implemented. |
-| F5 | NATIVE_GATE_PASS_CLOSURE_PENDING | All 4 native cells successful, 87 tests and 36 examples each, 1,800 artifact member hashes independently checked. F4 and remaining individual acceptance boundaries prevent strict 30/30 certification. |
+| F4 | CLOSURE_BENCHMARK_PASS | Full-scale executed, 11 workloads including three digest-matched baselines, one warmup, three measured repetitions, independent tracemalloc runs, recorded RSS semantics, raw logs and real visuals. Fixture-equivalent outputs; general product overhead differs. |
+| F5 | NATIVE_GATE_PASS_INDIVIDUAL_BOUNDARIES | Native 4/4, 87 tests and 36 gallery entries each, 1,800 member hashes verified; F4 successful. Individual residual evidence boundaries remain explicitly recorded; not release authorization. |
 | G1 | OPEN | Frozen: not authorized |
 | G2 | OPEN | Frozen: not authorized |
 | G3 | OPEN | Frozen: not authorized |

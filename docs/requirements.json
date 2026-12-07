@@ -1428,7 +1428,7 @@
     "dependencies": "F1–F3.  ",
     "implementation": "reproducible benchmark harness for import/profile/filter/group/join/time resample/Parquet roundtrip and export; fixed seeds, thread settings, warmups, >=3 measured repeats, raw times, median and spread, process RSS where available and Python allocations labeled separately. Compare against credible equivalent baseline (direct Polars or Arrow and scalar reference for small cases), verify semantic parity before timing. Produce graphical README from actual computed outputs, architecture diagrams, native install/doctor guidance, MIT or justified license, notices, SBOM/inventories and limits.  ",
     "acceptance": "benchmark fixtures and workload definitions in §7; no performance claim without execution, no benchmark gaming by skipping checks or changing null semantics; preserve raw logs and machine config. Bounded join overflow preflight tested. README links real outputs and data, no invented screenshots; dependency redistribution scope explicit. Clean wheel build includes static assets and examples or documented example install method. Native installer deferred; no binaries bundled without rights review.",
-    "status": "QUALIFICATION_PENDING",
+    "status": "CLOSURE_BENCHMARK_PASS",
     "paths": [
       "scripts/benchmark.py",
       "scripts/browser_smoke.py",
@@ -1489,9 +1489,17 @@
         "gallery_per_cell": 36,
         "verified_internal_members": 1800,
         "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      },
+      {
+        "kind": "closure_benchmark",
+        "run_id": 47915278663,
+        "sha": "4d7e9ac6aa341dc245c1df5f9627932d299bb8a9",
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663",
+        "artifact_sha256": "6bf0ee8dbbe5a4faa4db2e14a6a3eb869717a27c1c0c61705f07a8286c63e15d"
       }
     ],
-    "next": "F4 full-scale closure benchmark job completed; no new timings claimed before completion. Baselines and Python allocation measurement implemented."
+    "next": "Full-scale executed, 11 workloads including three digest-matched baselines, one warmup, three measured repetitions, independent tracemalloc runs, recorded RSS semantics, raw logs and real visuals. Fixture-equivalent outputs; general product overhead differs."
   },
   {
     "id": "F5",
@@ -1499,7 +1507,7 @@
     "dependencies": "F1–F4.  ",
     "implementation": "freeze candidate SHA, full Windows/Ubuntu × Python 3.11/3.12 matrix, clean wheel install via local wheelhouse/no-index after acquisition, pip check, actual installed import, guarded offline SDK/CLI/browser workflow, critical fixture reruns, report/bundle replay, dependency inventories and artifact hashes. Audit 30 individually against original hard criteria, final report, release notes and checkpoint.  ",
     "acceptance": "all four native cells pass mandatory suite and browser smoke; no mandatory skip or stale SHA. Offline scope explicitly described (socket guards/browser routing not OS air gap). Verify artifact hashes and capture logs/commands/environment. Record optional unavailable capabilities honestly. If code or test changes after candidate, rerun affected qualification and full final gate at new SHA; documentation-only descendants checked for equivalence and reported. All 30 VERIFIED or explicit unresolved blockers/deviations; no false 100%. No merge/tag or G–L execution without explicit approval.",
-    "status": "NATIVE_GATE_PASS_CLOSURE_PENDING",
+    "status": "NATIVE_GATE_PASS_INDIVIDUAL_BOUNDARIES",
     "paths": [
       ".github/workflows/release-qualification.yml",
       "scripts/qualify.py",
@@ -1544,7 +1552,7 @@
         "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
       }
     ],
-    "next": "All 4 native cells successful, 87 tests and 36 examples each, 1,800 artifact member hashes independently checked. F4 and remaining individual acceptance boundaries prevent strict 30/30 certification."
+    "next": "Native 4/4, 87 tests and 36 gallery entries each, 1,800 member hashes verified; F4 successful. Individual residual evidence boundaries remain explicitly recorded; not release authorization."
   },
   {
     "id": "G1",

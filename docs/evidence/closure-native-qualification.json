@@ -59,6 +59,7 @@
     "run_id": 47915278663,
     "sha": "4d7e9ac6aa341dc245c1df5f9627932d299bb8a9",
     "status": "completed",
-    "conclusion": "success"
+    "conclusion": "success",
+    "artifact_sha256": "6bf0ee8dbbe5a4faa4db2e14a6a3eb869717a27c1c0c61705f07a8286c63e15d"
   }
 }
