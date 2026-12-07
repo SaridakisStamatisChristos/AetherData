@@ -19,7 +19,7 @@ def test_independent_consumer(tmp_path):
 def test_neutral_exact_types_and_version(tmp_path):
     from decimal import Decimal
     from datetime import datetime,timezone
-    s=DatasetSchema([Field("u","uint64"),Field("d","decimal128",precision=38,scale=4),Field("t","timestamp_us",timezone="UTC"),Field("part","utf8")])
+    s=DatasetSchema([Field("u","uint64"),Field("d","decimal128",precision=38,scale=4),Field("t","timestamp_us",timezone="UTC"),Field("part","utf8",categories=("train","test"))])
     d=Dataset(s,[{"u":2**64-1,"d":Decimal("123.0001"),"t":datetime(1960,1,1,tzinfo=timezone.utc),"part":"test"}],source="neutral-types")
     p=tmp_path/"neutral";write_envelope(d,p,split_field="part")
     script=Path(__file__).resolve().parents[1]/"examples"/"neutral_consumer.py"
