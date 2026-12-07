@@ -33,8 +33,8 @@ class ImportSpec:
             object.__setattr__(self,"schema",DatasetSchema(**self.schema))
         if not isinstance(self.schema,DatasetSchema):
             raise DataError("Explicit schema required")
-        if self.format not in {"csv","tsv"}:
-            raise DataError("Only CSV and TSV admitted in initial importer")
+        if self.format not in {"csv","tsv","jsonl","arrow","parquet"}:
+            raise DataError("Unsupported import format")
         if self.encoding not in {"utf-8","utf-8-sig"}:
             raise DataError("Unsupported encoding")
         if self.delimiter is None:
@@ -53,11 +53,11 @@ class ImportSpec:
             raise DataError("Invalid numeric locale")
         if self.error_mode not in {"reject_all","quarantine_rows"} or self.dst_policy not in {"reject","earlier","later"}:
             raise DataError("Invalid import policy")
-        if any(f.dtype=="binary" for f in self.schema.fields):
+        if self.format in {"csv","tsv","jsonl"} and any(f.dtype=="binary" for f in self.schema.fields):
             raise DataError("CSV/TSV binary unsupported")
-        if any(f.dtype=="date32" for f in self.schema.fields) and not self.date_format:
+        if self.format in {"csv","tsv","jsonl"} and any(f.dtype=="date32" for f in self.schema.fields) and not self.date_format:
             raise DataError("Explicit date format required")
-        if any(f.dtype=="timestamp_us" for f in self.schema.fields) and not self.timestamp_format:
+        if self.format in {"csv","tsv","jsonl"} and any(f.dtype=="timestamp_us" for f in self.schema.fields) and not self.timestamp_format:
             raise DataError("Explicit timestamp format required")
 
     def to_dict(self):
@@ -139,6 +139,9 @@ def parse_cell(text,f,spec):
 def import_bytes(raw,spec):
     if not isinstance(spec,ImportSpec) or type(raw) is not bytes or len(raw)>RAW_LIMIT:
         raise DataError("Invalid import or raw size limit")
+    if spec.format in {"jsonl","arrow","parquet"}:
+        from .interchange import import_interchange
+        return import_interchange(raw,spec)
     try:
         text=raw.decode(spec.encoding,errors="strict")
     except UnicodeError as exc:
