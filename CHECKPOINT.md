@@ -1,3 +1,5 @@
-# Campaign checkpoint
+# Durable checkpoint
 
-Repository origin 30dc96438e195c41051d7376d9b427ae30b51f53. Complete handoff preserved byte-identically. A–B candidates and C1–C5 implementation committed; historical scoped Ubuntu wheel CI through C2 observed successful (37 tests at 0bd1bacc86ec1054bb521d0de4e221aa946e5a7a). C3–C5 await exact-revision CI. No full native qualification yet. Next D1 scientific units audit; G–L frozen. Draft PR #1 unmerged, no tag/release.
+Development branch: feature/aetherdata-af. Original main bootstrap remains untouched. Full master handoff and G–L roadmap preserved; no G–L executed.
+
+A1–F4 implementation and F5 harness committed. F5 candidate: 5ae886502296753575e2524f38b22f4dc4118d50. Native qualification run: https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47910198065. F4 visual/benchmark run: https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47909756092. Final evidence and verdict are pending. All 30 individually mapped with residual obligations in docs/requirements.json. No release, merge, or tag.
