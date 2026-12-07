@@ -1,5 +1,5 @@
 """Loopback-only scientific workstation using the SDK; no network assets."""
-from base64 import b64decode
+from base64 import b64decode,b64encode
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from importlib.resources import files
@@ -110,6 +110,18 @@ class Handler(BaseHTTPRequestHandler):
                 if p.get("confirmed") is not True or p.get("digest")!=r.dataset.digest: raise DataError("Confirm exact preview digest")
                 result["revision"]=project.commit(p["name"],r.dataset,expected_revision=p.get("head"),raw_bytes=raw,raw_hash=r.raw_hash,lineage={"import":spec.to_dict(),"rejected":r.rejected,"locations":r.locations})
             return result
+        if path=="/api/row":
+            d=project.load(p["name"],revision=p.get("revision"))
+            try: i=d.row_ids.index(p["id"])
+            except ValueError as exc: raise DataError("Unknown row identity") from exc
+            from .contracts import Dataset
+            row=next(Dataset.from_arrow(d.schema,d.table.slice(i,1),source=d.source,row_ids=[d.row_ids[i]]).rows())
+            return {"id":p["id"],"ordinal":i,"cells":{k:wire(v) for k,v in row.items()}}
+        if path=="/api/chart":
+            from .visualization import chart_data,render_chart
+            d=project.load(p["name"],revision=p.get("revision"))
+            chart=chart_data(d,p["kind"],field=p.get("field"),other=p.get("other"),limit=p.get("limit",1000))
+            return {"chart":chart,"svg":b64encode(render_chart(chart,"svg")).decode("ascii")}
         if path in {"/api/page","/api/profile","/api/quality","/api/lineage"}:
             d=project.load(p["name"],revision=p.get("revision"))
             if path=="/api/page": return page(d,p.get("offset",0),p.get("limit",50),p.get("query",""))

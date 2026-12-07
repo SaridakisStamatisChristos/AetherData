@@ -44,3 +44,6 @@ action("quality",async()=>{$("quality-result").textContent=pretty(await api("qua
 action("lineage",async()=>{$("metadata").textContent=pretty(await api("lineage",selection()));});
 $("operator-search").addEventListener("input",operators);
 refresh().catch(e=>report(e.message));
+
+action("chart",async()=>{let r=await api("chart",{...selection(),kind:$("chart-kind").value,field:$("chart-field").value,other:$("chart-other").value||null});$("figure").src="data:image/svg+xml;base64,"+r.svg;$("chart-info").textContent=pretty(r.chart);});
+action("find-row",async()=>{$("row-detail").textContent=pretty(await api("row",{...selection(),id:$("row-id").value}));});
