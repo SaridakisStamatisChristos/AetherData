@@ -14,7 +14,10 @@ from .reshape import RESHAPE, reshape_shape, reshape_apply
 
 from .temporal import TEMPORAL, temporal_shape, temporal_apply
 
+from .preprocess import PREP, prep_shape, prep_apply
+
 TRANSFORMS={
+    **PREP,
     **TEMPORAL,
     **CLEANING,
     **RESHAPE,
@@ -29,6 +32,7 @@ def _params(p,required,optional=()):
     if type(p) is not dict or not set(required)<=set(p) or set(p)-set(required)-set(optional): raise DataError("Invalid operation parameters")
 
 def transform_shape(s,op,p):
+    if op in PREP: return prep_shape(s,op,p)
     if op in TEMPORAL: return temporal_shape(s,op,p)
     if op in CLEANING: return cleaning_shape(s,op,p)
     if op in RESHAPE: return reshape_shape(s,op,p)
@@ -93,6 +97,7 @@ def _cast(value,old,new,rounding):
     validate_value(v,new); return v
 
 def transform_apply(dataset,schema,op,p,*,cancel=None):
+    if op in PREP: return prep_apply(dataset,schema,op,p,cancel=cancel)
     if op in TEMPORAL: return temporal_apply(dataset,schema,op,p,cancel=cancel)
     if op in CLEANING: return cleaning_apply(dataset,schema,op,p,cancel=cancel)
     if op in RESHAPE: return reshape_apply(dataset,schema,op,p,cancel=cancel)
