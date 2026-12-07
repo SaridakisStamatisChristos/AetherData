@@ -99,7 +99,7 @@ class JobManager:
             if r["status"]!="completed" or r.get("revision") or confirmed is not True or review!=r["review"]:raise DataError("Exact completed job review required")
             p=r["recipe"];d=read_envelope(self.root/id)
             if d.digest!=r["digest"] or sha256(canonical([p,d.digest])).hexdigest()!=review:raise DataError("Job result integrity mismatch")
-            rev=self.project.commit(p["output"],d,expected_revision=p["head"],lineage={"job":id,"recipe":p,"diagnostics":r["diagnostics"]})
+            rev=self.project.commit(p["output"],d,expected_revision=p["head"],lineage={"parent_refs":{"input":self.project.lineage_ref(p["name"],p["head"]),**{k:self.project.lineage_ref(v,p["head"]) for k,v in p.get("inputs",{}).items()}},"job":id,"recipe":p,"diagnostics":r["diagnostics"]})
             r["revision"]=rev;self._save(r);return r
     def close(self):
         import os

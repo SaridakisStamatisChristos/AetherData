@@ -233,6 +233,39 @@ class Project:
             raise DataError("Semantic snapshot mismatch")
         return d
 
+    def lineage_ref(self,name,revision):
+        entry=self.manifest(revision)["datasets"].get(name)
+        if entry is None: raise DataError("Unknown lineage dataset")
+        return {"revision":revision,"name":name,"digest":entry["digest"],"artifact":entry["artifact"]}
+
+    def lineage_graph(self,name,*,revision=None,max_nodes=256):
+        """Resolve exact revision/name references; never guess historical parents by digest."""
+        if type(max_nodes) is not int or not 1<=max_nodes<=1024: raise DataError("Invalid lineage bound")
+        rev=self.head() if revision is None else revision
+        root=self.lineage_ref(name,rev); nodes={}; active=set(); complete=True
+        def visit(ref):
+            nonlocal complete
+            if type(ref) is not dict or set(ref)!={"revision","name","digest","artifact"}: raise DataError("Malformed lineage reference")
+            key=(ref["revision"],ref["name"])
+            if key in active: raise DataError("Lineage cycle")
+            if key in nodes:return
+            if len(nodes)>=max_nodes:raise DataError("Lineage graph budget")
+            if self.lineage_ref(key[1],key[0])!=ref:raise DataError("Lineage reference mismatch")
+            entry=self.manifest(key[0])["datasets"][key[1]]
+            if entry["raw"] is not None:self.raw(entry["raw"])
+            self.load(key[1],revision=key[0])
+            lineage=entry.get("lineage")
+            parents=(lineage or {}).get("parent_refs",{}) if isinstance(lineage,dict) else {}
+            if not isinstance(parents,dict):raise DataError("Invalid lineage parent map")
+            if isinstance(lineage,dict) and any(x in lineage for x in ("plan","job","rollback_to")) and not parents:complete=False
+            active.add(key)
+            nodes[key]={**ref,"raw_hash":entry["raw"],"lineage":lineage}
+            for p in parents.values():visit(p)
+            active.remove(key)
+        visit(root)
+        return {"version":1,"root":root,"nodes":list(nodes.values()),"complete":complete,
+                "raw_hashes":sorted({n["raw_hash"] for n in nodes.values() if n["raw_hash"] is not None})}
+
     def recovery_report(self):
         return {"head": self.head(), "lock_present": self._p("LOCK").exists(),
                 "staged_files": sorted(str(p.relative_to(self.root)) for folder in (self.root,self._p("raw"),self._p("objects"),self._p("revisions")) for p in folder.glob(".stage-*"))}

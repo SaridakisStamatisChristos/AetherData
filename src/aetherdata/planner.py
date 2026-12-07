@@ -197,7 +197,7 @@ def execute_and_commit(project,input_name,output_name,plan,*,expected_revision,i
         if cancel is not None and cancel(): raise InterruptedError("Cancelled before publication")
     try:
         revision=project.commit(output_name,r.dataset,expected_revision=expected_revision,
-            lineage={"parent":d.digest,"inputs":{k:x.digest for k,x in extra.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics,"quality":next((x["quality"] for x in r.diagnostics if "quality" in x),None)},
+            lineage={"parent_refs":{"input":project.lineage_ref(input_name,expected_revision),**{k:project.lineage_ref(v,expected_revision) for k,v in (inputs or {}).items()}},"parent":d.digest,"inputs":{k:x.digest for k,x in extra.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics,"quality":next((x["quality"] for x in r.diagnostics if "quality" in x),None)},
             before_publish=check)
     except InterruptedError:
         return replace(r,status="cancelled",dataset=None),None

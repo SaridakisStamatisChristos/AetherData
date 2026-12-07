@@ -141,14 +141,14 @@ class Handler(BaseHTTPRequestHandler):
             result["review"]=review
             if path=="/api/plan-commit":
                 if p.get("confirmed") is not True or p.get("review")!=review: raise DataError("Exact full result review required")
-                result["revision"]=project.commit(p["output"],r.dataset,expected_revision=rev,lineage={"parent":d.digest,"inputs":{k:x.digest for k,x in inputs.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
+                result["revision"]=project.commit(p["output"],r.dataset,expected_revision=rev,lineage={"parent_refs":{"input":project.lineage_ref(p["name"],rev),**{k:project.lineage_ref(v,rev) for k,v in p.get("inputs",{}).items()}},"parent":d.digest,"inputs":{k:x.digest for k,x in inputs.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
             return result
         if path=="/api/compare":
             return compare(project.load(p["name"],revision=p["left"]),project.load(p["name"],revision=p["right"]),alignment=p["alignment"],keys=p.get("keys"))
         if path=="/api/rollback":
             if p.get("confirmed") is not True: raise DataError("Explicit rollback confirmation required")
             d=project.load(p["name"],revision=p["revision"])
-            return {"revision":project.commit(p["name"],d,expected_revision=p.get("head"),lineage={"rollback_to":p["revision"],"digest":d.digest})}
+            return {"revision":project.commit(p["name"],d,expected_revision=p.get("head"),lineage={"parent_refs":{"input":project.lineage_ref(p["name"],p["revision"])},"rollback_to":p["revision"],"digest":d.digest})}
         if path=="/api/row":
             d=project.load(p["name"],revision=p.get("revision"))
             try: i=d.row_ids.index(p["id"])
@@ -167,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
             if path=="/api/profile": return profile(d)
             if path=="/api/quality": return validate_quality(d,p["rules"])
             rev=p.get("revision") or project.head()
-            return {"revision":rev,"entry":project.manifest(rev)["datasets"][p["name"]]}
+            return {"revision":rev,"entry":project.manifest(rev)["datasets"][p["name"]],"graph":project.lineage_graph(p["name"],revision=rev)}
         raise DataError("Unknown API route")
 
 def serve(project,port=8765):
