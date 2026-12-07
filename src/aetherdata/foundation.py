@@ -8,7 +8,7 @@ import numpy as np
 import scipy
 
 def versions():
-    return {n: md.version(n) for n in ("pyarrow", "polars", "numpy", "scipy", "tzdata")}
+    return {n: md.version(n) for n in ("pyarrow", "polars", "numpy", "scipy", "tzdata", "matplotlib")}
 
 def capabilities():
     from .planner import OP_REGISTRY

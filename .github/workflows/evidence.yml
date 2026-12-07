@@ -1,0 +1,37 @@
+name: F4 benchmark and visual evidence
+on:
+  push:
+    branches: ['feature/aetherdata-af']
+    paths: ['.github/workflows/evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      POLARS_MAX_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build==1.2.2.post1
+      - run: python -m build --wheel
+      - run: python -m pip install dist/*.whl playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: mkdir -p evidence
+      - run: python scripts/browser_smoke.py evidence | tee evidence/browser.json
+      - run: python scripts/figure_evidence.py evidence
+      - run: python scripts/inventory.py > evidence/inventory.json
+      - run: |
+          set -o pipefail
+          python scripts/benchmark.py --scale 1 --repeats 3 | tee evidence/benchmarks.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f4-evidence
+          path: evidence/
