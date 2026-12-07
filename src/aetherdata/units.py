@@ -1,0 +1,63 @@
+"""Versioned finite registry; exact rational conversion before declared storage."""
+from fractions import Fraction
+from decimal import Decimal
+import math
+from .contracts import DataError, validate_value
+
+REGISTRY_VERSION=1
+# Dimension, multiplier to base, additive offset, semantic kind.
+UNITS={
+    "1":((),Fraction(1),Fraction(0),"ratio"),
+    "%":((),Fraction(1,100),Fraction(0),"ratio"),
+    "m":((("length",1),),Fraction(1),Fraction(0),"quantity"),
+    "cm":((("length",1),),Fraction(1,100),Fraction(0),"quantity"),
+    "mm":((("length",1),),Fraction(1,1000),Fraction(0),"quantity"),
+    "km":((("length",1),),Fraction(1000),Fraction(0),"quantity"),
+    "s":((("time",1),),Fraction(1),Fraction(0),"quantity"),
+    "ms":((("time",1),),Fraction(1,1000),Fraction(0),"quantity"),
+    "kg":((("mass",1),),Fraction(1),Fraction(0),"quantity"),
+    "g":((("mass",1),),Fraction(1,1000),Fraction(0),"quantity"),
+    "K":((("temperature",1),),Fraction(1),Fraction(0),"absolute"),
+    "degC":((("temperature",1),),Fraction(1),Fraction(27315,100),"absolute"),
+    "delta_K":((("temperature",1),),Fraction(1),Fraction(0),"difference"),
+    "delta_degC":((("temperature",1),),Fraction(1),Fraction(0),"difference"),
+    "m2":((("length",2),),Fraction(1),Fraction(0),"quantity"),
+    "m/s":((("length",1),("time",-1)),Fraction(1),Fraction(0),"quantity"),
+}
+def unit(name):
+    if name not in UNITS: raise DataError("Unknown or unsupported physical unit: "+str(name))
+    return UNITS[name]
+
+def conversion(source,target):
+    a=unit(source); b=unit(target)
+    if a[0]!=b[0] or a[3]!=b[3]: raise DataError("Incompatible unit dimension or semantic kind")
+    return a[1]/b[1],(a[2]-b[2])/b[1]
+
+def fraction_value(value):
+    if type(value) not in {int,float,Decimal}: raise DataError("Expected numeric value")
+    return Fraction(value)
+
+def to_storage(x,field,*,rounding=None):
+    if field.dtype in {"int64","uint64"}:
+        if x.denominator!=1: raise DataError("Inexact integer result")
+        v=x.numerator
+    elif field.dtype=="decimal128":
+        scaled=x*10**field.scale
+        if scaled.denominator!=1:
+            if rounding!="half_even": raise DataError("Inexact decimal result; explicit rounding required")
+            n=round(scaled)
+        else: n=scaled.numerator
+        sign=1 if n<0 else 0
+        v=Decimal((sign,tuple(int(c) for c in str(abs(n))),-field.scale))
+    elif field.dtype=="float64":
+        try: v=float(x)
+        except OverflowError as exc: raise DataError("Float conversion overflow") from exc
+        if not math.isfinite(v) or v==0 and x!=0: raise DataError("Float conversion overflow or underflow")
+    else: raise DataError("Numeric storage required")
+    validate_value(v,field)
+    return v
+
+def convert(value,source,target,field,*,rounding=None):
+    if value is None: return None
+    scale,offset=conversion(source,target)
+    return to_storage(fraction_value(value)*scale+offset,field,rounding=rounding)

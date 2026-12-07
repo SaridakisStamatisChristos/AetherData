@@ -1,0 +1,3 @@
+# A1 scoped evidence (historical exact source)
+
+Source `b57d8d624da99521e8226e5bf795cb8de9fa00be`, Actions run [47903045446](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903045446), job 146920696943, completed success. Python 3.11.18, Linux x86_64, PyArrow 19.0.1, Polars 1.26.0, NumPy 2.2.4, SciPy 1.15.2, tzdata 2025.2. Build wheel, pip download, fresh venv install --no-index, pip check, actual installed import and CLI doctor completed. Observed `2 passed in 0.30s`. Artifact `scoped-evidence`, ID 16097575866, GitHub-reported SHA-256 `fb963195187c2fbb9faffbad2c5e74c8ad3025aa9abf2dd43dbe2794359c340e`. This does not qualify subsequent code or Windows/Python 3.12. Native full gate remains F5.

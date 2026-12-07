@@ -1,7 +1,7 @@
 name: Scoped development
 on:
-  pull_request:
-    branches: ['main']
+  push:
+    branches: ['feature/aetherdata-af']
     paths: ['src/**', 'tests/**', 'pyproject.toml', 'constraints.txt', '.github/workflows/scoped.yml', 'scripts/**']
   workflow_dispatch:
 permissions:

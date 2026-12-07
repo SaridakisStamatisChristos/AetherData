@@ -5,8 +5,10 @@ from time import perf_counter
 from .contracts import Dataset, DatasetSchema, Field, DataError, canonical, MAX_ROWS
 from .expressions import compile_expr
 from .foundation import versions
+from .transforms import TRANSFORMS, transform_shape, transform_apply
 
 OP_REGISTRY = {
+    **TRANSFORMS,
     "select": {"version":1,"parameters":{"fields":"ordered list of field names"},"order":"stable","units":"preserve"},
     "filter": {"version":1,"parameters":{"predicate":"Boolean AST","keep_unknown":"explicit bool, default false"},"order":"stable","units":"preserve"},
     "derive": {"version":1,"parameters":{"name":"new field","expression":"typed AST"},"order":"stable","units":"typed expression"},
@@ -40,6 +42,8 @@ def _shape(schema,op,params):
         f,fn=compile_expr(schema,params["expression"])
         f=replace(f,name=params["name"],id=None)
         return replace(schema,fields=schema.fields+(f,)),fn
+    if op in TRANSFORMS:
+        return transform_shape(schema,op,params),None
     raise DataError("Unsupported operation: "+str(op))
 
 def validate_plan(schema,plan):
@@ -85,6 +89,11 @@ def execute(dataset,plan,*,cancel=None):
         artifacts={"input":dataset}
         for ident,parent,op,params,s,fn in order:
             source=artifacts[parent]
+            if op in TRANSFORMS:
+                output, details=transform_apply(source,s,op,params,cancel=cancel)
+                artifacts[ident]=output
+                diagnostics.append({"node":ident,"before":source.row_count,"after":output.row_count,"input_digest":source.digest,"output_digest":output.digest,**details})
+                continue
             rows=[]
             ids=[]
             unknown=0
@@ -109,8 +118,8 @@ def execute(dataset,plan,*,cancel=None):
         if cancel is not None and cancel(): raise InterruptedError("Cancelled")
         return Result("ok",artifacts[last],tuple(diagnostics),pd,perf_counter()-start,versions())
     except InterruptedError as exc:
-        status="cancelled"
+        status="cancelled"; diagnostics.append({"message":str(exc)})
     except (DataError,TypeError,KeyError,ValueError,ArithmeticError) as exc:
-        status="invalid_input"
+        status="invalid_input"; diagnostics.append({"message":str(exc)})
     # exception names are cleared after handlers; use generic status if no row diagnostic.
     return Result(status,None,tuple(diagnostics)+({"message":status},),pd,perf_counter()-start,versions())

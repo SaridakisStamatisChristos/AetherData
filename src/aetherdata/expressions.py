@@ -32,6 +32,25 @@ def compile_expr(schema, expr):
                 except ArithmeticError as exc: raise DataError("Invalid decimal") from exc
             validate_value(v,f)
             return f, lambda row: v
+        if op=="if":
+            if set(node)!={"op","condition","then","else"}: raise DataError("Invalid conditional")
+            c,pred=visit(node["condition"],depth+1)
+            l,a=visit(node["then"],depth+1); r,b=visit(node["else"],depth+1)
+            if c.dtype!="bool" or (l.dtype,l.precision,l.scale,l.unit,l.timezone,l.categories,l.ordered)!=(r.dtype,r.precision,r.scale,r.unit,r.timezone,r.categories,r.ordered): raise DataError("Conditional type/unit mismatch")
+            return replace(l,nullable=c.nullable or l.nullable or r.nullable),lambda row: a(row) if (v:=pred(row)) is True else b(row) if v is False else None
+        if op in {"trim","lower","upper","prefix"}:
+            if set(node)!=( {"op","arg","text"} if op=="prefix" else {"op","arg"} ): raise DataError("Invalid string operator")
+            f,a=visit(node["arg"],depth+1)
+            if f.dtype!="utf8" or f.categories is not None: raise DataError("String operation requires uncategorized UTF-8")
+            prefix=node.get("text","")
+            if type(prefix) is not str or len(prefix.encode())>16384: raise DataError("Invalid prefix")
+            def text_value(row):
+                v=a(row)
+                if v is None: return None
+                result=v.strip() if op=="trim" else v.lower() if op=="lower" else v.upper() if op=="upper" else prefix+v
+                validate_value(result,f)
+                return result
+            return f,text_value
         if op in {"not","is_null"}:
             if set(node)!={"op","arg"}: raise DataError("Invalid unary expression")
             f,a=visit(node["arg"],depth+1)
