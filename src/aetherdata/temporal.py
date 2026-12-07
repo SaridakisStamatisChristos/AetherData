@@ -74,6 +74,7 @@ def temporal_apply(d,s,op,p,*,cancel=None):
     gap_examples=[]; gap_count=0; max_elapsed=0
     for i,r in enumerate(d.rows()):
         if cancel and i%4096==0 and cancel(): raise InterruptedError("Cancelled")
+        if any(r[g] is None for g in p["groups"]):raise DataError("Null temporal entity key")
         key=tuple(encode_value(r[g],d.schema[g]) for g in p["groups"])
         if r[t.name] is None: raise DataError("Null time axis")
         state=groups.setdefault(key,{"last":None,"entity":{g:r[g] for g in p["groups"]},"bins":{}})

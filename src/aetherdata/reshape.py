@@ -124,6 +124,13 @@ def reshape_apply(dataset,schema,op,p,*,cancel=None):
         if cancel is not None and i%4096==0 and cancel(): raise InterruptedError("Cancelled")
     if op=="melt":
         if dataset.row_count*len(p["value_fields"])>MAX_ROWS: raise DataError("Melt output row budget")
+        from .contracts import MAX_BYTES
+        budget=0
+        for i,row in enumerate(rows):
+            check(i)
+            common=sum(len(encode_value(row[k],dataset.schema[k])) for k in p["id_fields"])
+            budget+=sum(common+32+5+len(name.encode())+len(encode_value(row[name],dataset.schema[name])) for name in p["value_fields"])
+            if budget>MAX_BYTES:raise DataError("Melt logical byte budget before materialization")
         for i,row in enumerate(rows):
             check(i)
             for name in p["value_fields"]:
@@ -140,6 +147,7 @@ def reshape_apply(dataset,schema,op,p,*,cancel=None):
             key=tuple(encode_value(row[f.name],f) for f in keys)
             groups.setdefault(key,[]).append(i)
         if op=="group_by" and not names and not groups: groups[()]=[]
+        if len(groups)*len(schema.fields)>5_000_000:raise DataError("Reshape output cell budget before materialization")
         for gi,(key,indices) in enumerate(groups.items()):
             check(gi)
             row={k:rows[indices[0]][k] for k in names}

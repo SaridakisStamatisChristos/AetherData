@@ -28,6 +28,7 @@ def _coord(v):
 def _groups(d,p):
     groups={}
     for i,r in enumerate(d.rows()):
+        if any(r[n] is None for n in p["groups"]):raise DataError("Null preprocessing entity key")
         key=tuple(encode_value(r[n],d.schema[n]) for n in p["groups"])
         if r[p["axis"]] is None: raise DataError("Null preprocessing coordinate")
         x=_coord(r[p["axis"]])
@@ -68,6 +69,8 @@ def prep_shape(s,op,p):
     if axis.dtype not in NUMERIC|{"date32","timestamp_us"} or axis.dtype=="timestamp_us" and not axis.timezone: raise DataError("Unsupported coordinate type")
     if type(p["groups"]) is not list or len(set(p["groups"]))!=len(p["groups"]): raise DataError("Invalid groups")
     for g in p["groups"]: s[g]
+    if f.name in p["groups"] or axis.name in p["groups"] or f.name==axis.name:raise DataError("Separate value, axis and entity fields required")
+    if p.get("rounding") not in {None,"half_even"}:raise DataError("Unsupported rounding policy")
     if op!="lag" and f.dtype not in NUMERIC: raise DataError("Numeric value required")
     if op=="interpolate":
         if type(p["max_gap"]) not in {str,int} or Fraction(p["max_gap"])<=0: raise DataError("Positive max gap required")
@@ -118,11 +121,22 @@ def prep_apply(d,s,op,p,*,cancel=None):
         if n==0 or n==len(rows): raise DataError("Empty train or test partition")
         details.update(train=len(rows)-n,test=n)
     elif op=="standardize":
-        a=p["fit"]; mean=Fraction(a["mean"]); sd=math.sqrt(float(Fraction(a["variance"])))
-        if not math.isfinite(sd) or sd==0: raise DataError("Unrepresentable training standard deviation")
+        a=p["fit"]; mean=Fraction(a["mean"]); variance=Fraction(a["variance"])
+        from decimal import localcontext
+        with localcontext() as ctx:
+            ctx.prec=80
+            sd=(Decimal(variance.numerator)/Decimal(variance.denominator)).sqrt()
+        if not sd.is_finite() or sd==0: raise DataError("Unrepresentable training standard deviation")
         for i,r in enumerate(rows):
             check(i); v=r[p["field"]]
-            r[p["name"]]=None if v is None else float(Fraction(v)-mean)/sd
+            if v is None:r[p["name"]]=None
+            else:
+                delta=Fraction(v)-mean
+                with localcontext() as ctx:
+                    ctx.prec=80
+                    value=float((Decimal(delta.numerator)/Decimal(delta.denominator))/sd)
+                if not math.isfinite(value) or value==0 and delta!=0:raise DataError("Standardization overflow or underflow")
+                r[p["name"]]=value
         details["fit_digest"]=a["digest"]
     else:
         groups=_groups(d,p); field=p["field"]; count=0

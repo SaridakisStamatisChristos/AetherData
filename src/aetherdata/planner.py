@@ -130,7 +130,7 @@ def _single(source,s,op,params,fn,cancel):
     return Dataset(s,rows,source=source.source,row_ids=ids),{"unknown":unknown}
 
 def execute(dataset,plan,*,inputs=None,cache=None,quality_rules=None,cancel=None):
-    start=perf_counter(); pd=None; diagnostics=[]; current=None
+    start=perf_counter(); pd=None; diagnostics=[]; current=None; order=[]
     def result(status,output=None): return Result(status,output,tuple(diagnostics),pd,perf_counter()-start,versions())
     try:
         extra={} if inputs is None else inputs
@@ -176,7 +176,13 @@ def execute(dataset,plan,*,inputs=None,cache=None,quality_rules=None,cancel=None
     except InterruptedError as exc:
         diagnostics.append({"node":current,"message":str(exc)}); return result("cancelled")
     except (DataError,TypeError,KeyError,ValueError,ArithmeticError,RecursionError) as exc:
-        diagnostics.append({"node":current,"message":str(exc)}); return result("invalid_input")
+        diagnostics.append({"node":current,"message":str(exc)})
+        if current is not None:
+            blocked={current}
+            for ident,parents,*_ in order:
+                if any(parent in blocked for parent in parents):
+                    blocked.add(ident);diagnostics.append({"node":ident,"status":"skipped_dependency"})
+        return result("invalid_input")
 
 def preview_plan(dataset,plan,*,limit=200,inputs=None):
     if type(limit) is not int or not 1<=limit<=200: raise DataError("Preview limit 1..200")
