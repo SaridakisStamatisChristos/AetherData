@@ -6,7 +6,7 @@ from .foundation import doctor, capabilities
 from .contracts import DataError
 from .storage import Project, Conflict, _read, _json
 from .ingest import ImportSpec, import_dataset
-from .planner import execute, validate_plan
+from .planner import execute, validate_plan, execute_and_commit
 from .profile import profile
 from .quality import validate_quality
 from .catalog import catalog, compare
@@ -32,7 +32,7 @@ def main(argv=None):
     plan.add_argument("--project",required=True); plan.add_argument("--dataset",required=True)
     run=sub.add_parser("run"); run.add_argument("project"); run.add_argument("--plan",required=True)
     run.add_argument("--dataset",required=True); run.add_argument("--output-dataset",required=True)
-    run.add_argument("--expected-revision",required=True)
+    run.add_argument("--expected-revision",required=True); run.add_argument("--input",action="append",default=[]); run.add_argument("--quality-rules")
     prof=sub.add_parser("profile"); prof.add_argument("project"); prof.add_argument("--dataset",required=True); prof.add_argument("--bins",type=int,default=10)
     cat=sub.add_parser("catalog"); cat.add_argument("project"); cat.add_argument("--query",default=""); cat.add_argument("--offset",type=int,default=0)
     cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+")
@@ -73,12 +73,15 @@ def main(argv=None):
             if p.head()!=args.expected_revision: raise Conflict("Expected revision mismatch")
             d=p.load(args.dataset,revision=args.expected_revision)
             plan=_file(args.plan)
-            r=execute(d,plan)
+            extra={}
+            for item in args.input:
+                key,sep,name=item.partition("=")
+                if not sep or not key or key=="input" or key in extra: raise DataError("Inputs must be unique name=dataset")
+                extra[key]=name
+            r,revision=execute_and_commit(p,args.dataset,args.output_dataset,plan,expected_revision=args.expected_revision,inputs=extra,quality_rules=_file(args.quality_rules) if args.quality_rules else None)
             if r.status!="ok":
                 print(json.dumps({"status":r.status,"diagnostics":r.diagnostics}),file=sys.stderr)
                 return 3
-            revision=p.commit(args.output_dataset,r.dataset,expected_revision=args.expected_revision,
-                              lineage={"parent":d.digest,"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
             result={**_summary(r.dataset),"revision":revision,"plan_digest":r.plan_digest}
         print(json.dumps(result,ensure_ascii=True,allow_nan=False,sort_keys=True))
         return 0
