@@ -57,3 +57,10 @@ action("review",async()=>{invalidate();let p=planPayload(),r=await api("plan-rev
 action("commit",async()=>{if(!state.review)throw Error("Full review required");let r=await api("plan-commit",{...state.review,confirmed:true});invalidate();$("plan-result").textContent=pretty(r);await refresh();});
 action("compare",async()=>{$("comparison").textContent=pretty(await api("compare",{name:$("dataset").value,left:$("left").value,right:$("right").value,alignment:$("alignment").value,keys:JSON.parse($("keys").value)}));});
 action("rollback",async()=>{if(!$("revision").value)throw Error("Enter a historical revision");if(!window.confirm("Restore this dataset as a new immutable revision?"))return;let r=await api("rollback",{...selection(),head:state.head,confirmed:true});$("comparison").textContent=pretty(r);$("revision").value="";invalidate();await refresh();await load();});
+
+function showJob(r){$("job-result").textContent=pretty(r);state.job=r;$("job-commit").disabled=r.status!=="completed"||!!r.revision;}
+$("job-id").addEventListener("input",()=>{$("job-commit").disabled=true;state.job=null;});
+action("submit-job",async()=>{let r=await api("job-submit",planPayload());$("job-id").value=r.id;showJob(r);});
+action("job-status",async()=>showJob(await api("job-status",{id:$("job-id").value})));
+action("job-cancel",async()=>showJob(await api("job-cancel",{id:$("job-id").value})));
+action("job-commit",async()=>{if(!state.job||state.job.id!==$("job-id").value)throw Error("Review job first");showJob(await api("job-commit",{id:state.job.id,review:state.job.review,confirmed:true}));await refresh();});

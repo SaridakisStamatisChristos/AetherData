@@ -34,10 +34,15 @@ class Workbench(ThreadingHTTPServer):
     allow_reuse_address=True
     def __init__(self,project,port=0):
         self.project=project if isinstance(project,Project) else Project(project)
+        from .jobs import JobManager
+        self.jobs=JobManager(self.project)
         self.token=secrets.token_urlsafe(32)
         self.slots=BoundedSemaphore(4)
         super().__init__(("127.0.0.1",port),Handler)
         self.origin="http://127.0.0.1:"+str(self.server_port)
+    def server_close(self):
+        self.jobs.close()
+        super().server_close()
     def process_request(self,request,address):
         if not self.slots.acquire(blocking=False):
             request.sendall(b"HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
@@ -110,6 +115,10 @@ class Handler(BaseHTTPRequestHandler):
                 if p.get("confirmed") is not True or p.get("digest")!=r.dataset.digest: raise DataError("Confirm exact preview digest")
                 result["revision"]=project.commit(p["name"],r.dataset,expected_revision=p.get("head"),raw_bytes=raw,raw_hash=r.raw_hash,lineage={"import":spec.to_dict(),"rejected":r.rejected,"locations":r.locations})
             return result
+        if path=="/api/job-submit": return self.server.jobs.submit(p)
+        if path=="/api/job-status": return self.server.jobs.status(p["id"])
+        if path=="/api/job-cancel": return self.server.jobs.cancel(p["id"])
+        if path=="/api/job-commit": return self.server.jobs.commit(p["id"],p.get("review"),p.get("confirmed"))
         if path in {"/api/preflight","/api/plan-preview","/api/plan-review","/api/plan-commit"}:
             rev=p.get("head")
             if rev!=project.head(): raise Conflict("HEAD changed; refresh and review again")
