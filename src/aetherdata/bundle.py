@@ -17,8 +17,13 @@ def _dataset(artifacts,prefix,d):
     b,m=export_bytes(d,"arrow")
     artifacts[prefix+".arrow"]=b;artifacts[prefix+".json"]=canonical(m)
 
-def write_bundle(dataset,path,*,plan,inputs=None,quality_rules=None,raw=None,import_spec=None,confirm_raw=False,charts=None):
+def write_bundle(dataset,path,*,plan,inputs=None,quality_rules=None,raw=None,import_spec=None,confirm_raw=False,charts=None,raw_sha256=None):
     if raw is not None and (confirm_raw is not True or type(raw) is not bytes or len(raw)>RAW_LIMIT or import_spec is None):raise DataError("Explicit private raw inclusion and import spec required")
+    if raw is not None:
+        actual=sha256(raw).hexdigest()
+        if raw_sha256 is not None and actual!=raw_sha256:raise DataError("Raw source hash mismatch")
+        raw_sha256=actual
+    if raw_sha256 is not None and (type(raw_sha256) is not str or not re.fullmatch(r"[a-f0-9]{64}",raw_sha256)):raise DataError("Invalid raw source hash")
     if import_spec is not None:
         spec=import_spec if isinstance(import_spec,ImportSpec) else ImportSpec(**import_spec)
         import_spec=spec.to_dict()
@@ -36,7 +41,7 @@ def write_bundle(dataset,path,*,plan,inputs=None,quality_rules=None,raw=None,imp
     report=report_artifacts(r.dataset,rules=[],charts=charts,lineage={"input":dataset.digest,"plan":plan,"diagnostics":r.diagnostics})
     # Normalized output already archived; avoid duplicate large artifacts.
     artifacts.update({"report-"+k:v for k,v in report.items() if not k.startswith("dataset.")})
-    recipe={"plan":plan,"quality_rules":quality_rules,"extra":input_map,"import_spec":import_spec,"raw_included":raw is not None,"raw_required_for_source_replay":import_spec is not None and raw is None,"input_digest":dataset.digest,"output_digest":r.dataset.digest,"plan_digest":r.plan_digest}
+    recipe={"plan":plan,"quality_rules":quality_rules,"extra":input_map,"import_spec":import_spec,"raw_included":raw is not None,"raw_sha256":raw_sha256,"raw_required_for_source_replay":import_spec is not None and raw is None,"input_digest":dataset.digest,"output_digest":r.dataset.digest,"plan_digest":r.plan_digest}
     artifacts["recipe.json"]=canonical(recipe)
     artifacts["environment.json"]=canonical({"python":platform.python_version(),"platform":platform.platform(),"dependencies":versions()})
     m={"version":1,"kind":"aetherdata-research","members":[{"name":n,"size":len(b),"sha256":sha256(b).hexdigest()} for n,b in sorted(artifacts.items())]}
@@ -81,7 +86,7 @@ def _load(path):
                 if len(b)!=i.file_size or len(b)>limit:raise DataError("Archive size mismatch")
                 return b
             manifest=_json(read("manifest.json",META_LIMIT))
-            if type(manifest) is not dict or set(manifest)!={"version","kind","members"} or manifest["version"]!=1 or manifest["kind"]!="aetherdata-research":raise DataError("Unknown archive version")
+            if type(manifest) is not dict or set(manifest)!={"version","kind","members"} or type(manifest["version"]) is not int or manifest["version"]!=1 or manifest["kind"]!="aetherdata-research":raise DataError("Unknown archive version")
             members=manifest["members"]
             if type(members) is not list or sorted(x["name"] for x in members)!=sorted(n for n in names if n!="manifest.json"):raise DataError("Unexpected or missing archive members")
             files={}
@@ -121,11 +126,15 @@ def _check_members(files):
 def replay_bundle(path):
     files=_load(path);recipe=_json(files["recipe.json"]);env=_json(files["environment.json"])
     if env.get("dependencies")!=versions():raise DataError("Recorded dependency versions differ; explicit migration required")
-    if set(recipe)!={"plan","quality_rules","extra","import_spec","raw_included","raw_required_for_source_replay","input_digest","output_digest","plan_digest"}:raise DataError("Unknown replay recipe")
+    required={"plan","quality_rules","extra","import_spec","raw_included","raw_required_for_source_replay","input_digest","output_digest","plan_digest"}
+    if not required<=set(recipe) or set(recipe)-required-{"raw_sha256"}:raise DataError("Unknown replay recipe")
+    raw_hash=recipe.get("raw_sha256")
+    if raw_hash is not None and (type(raw_hash) is not str or not re.fullmatch(r"[a-f0-9]{64}",raw_hash)):raise DataError("Invalid source hash")
     def d(prefix):return read_bytes(files[prefix+".arrow"],_json(files[prefix+".json"]))
     original=d("input");expected=d("output")
     if original.digest!=recipe["input_digest"] or expected.digest!=recipe["output_digest"]:raise DataError("Recipe semantic mismatch")
     if recipe["raw_included"]:
+        if raw_hash is not None and sha256(files["raw.bin"]).hexdigest()!=raw_hash:raise DataError("Raw source hash mismatch")
         rebuilt=import_bytes(files["raw.bin"],ImportSpec(**recipe["import_spec"])).dataset
         if rebuilt.digest!=original.digest:raise DataError("Raw replay semantic mismatch")
         source_status="verified"
@@ -135,4 +144,4 @@ def replay_bundle(path):
     extra={k:d(v) for k,v in recipe["extra"].items()}
     r=execute(original,recipe["plan"],inputs=extra,quality_rules=recipe["quality_rules"])
     if r.status!="ok" or r.dataset.digest!=expected.digest or r.plan_digest!=recipe["plan_digest"]:raise DataError("Replay did not reproduce accepted semantic identity")
-    return {"status":"ok","normalized_replay":"verified","source_replay":source_status,"input_digest":original.digest,"output_digest":expected.digest,"verified_members":len(files)}
+    return {"status":"ok","normalized_replay":"verified","source_replay":source_status,"raw_sha256":raw_hash,"input_digest":original.digest,"output_digest":expected.digest,"verified_members":len(files)}

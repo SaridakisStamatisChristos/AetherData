@@ -57,8 +57,9 @@ def main():
     assert totals["tests"]>0 and not any(totals[k] for k in ("failures","errors","skipped")),totals
     entries=json.loads(run([PY,"-m","aetherdata.cli","gallery","--json"],env=env,capture="gallery.json"))["examples"]
     results=[]
+    (OUT/"gallery-artifacts").mkdir(exist_ok=True)
     for e in entries:
-        raw=run([PY,"-m","aetherdata.cli","gallery","--example",e["id"],"--json"],env=env,capture="gallery-last.json")
+        raw=run([PY,"-m","aetherdata.cli","gallery","--example",e["id"],"--output",OUT/"gallery-artifacts"/e["id"],"--json"],env=env,capture="gallery-last.json")
         results.append(json.loads(raw))
     (OUT/"gallery-results.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
     run([PY,ROOT/"scripts/browser_smoke.py",OUT],env=env,capture="browser.json")
@@ -69,6 +70,6 @@ def main():
 if __name__=="__main__":
     try:main()
     finally:
-        manifest={p.name:{"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size} for p in sorted(OUT.iterdir()) if p.is_file() and p.name!="artifact-hashes.json"}
+        manifest={p.relative_to(OUT).as_posix():{"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"bytes":p.stat().st_size} for p in sorted(OUT.rglob("*")) if p.is_file() and p.name!="artifact-hashes.json"}
         (OUT/"artifact-hashes.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
         print("NATIVE_EVIDENCE_HASHES",json.dumps(manifest,sort_keys=True),flush=True)

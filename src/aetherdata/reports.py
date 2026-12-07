@@ -20,6 +20,8 @@ def chart_csv(c):
     if kind=="histogram":
         h=c["histogram"]; records=[{"left":a,"right":b,"count":n} for a,b,n in zip(h["edges"],h["edges"][1:],h["counts"])]
     elif kind=="box":records=[{"minimum":c["minimum"],"maximum":c["maximum"],"quantiles":c["quantiles"],"whisker_policy":c["whisker_policy"]}]
+    elif kind=="missingness":
+        matrix=c.get("matrix",{});records=[{"kind":"summary",**x} for x in c["columns"]]+[{"kind":"row_mask","row_id":rid,"missing":dict(zip(matrix["fields"],mask))} for rid,mask in zip(matrix.get("row_ids",[]),matrix.get("missing",[]))]
     else:records=c.get("points",c.get("pairs",c.get("columns",c.get("frequencies",[]))))
     out=io.StringIO(newline="");w=csv.writer(out,lineterminator="\r\n")
     w.writerow(["ordinal","record_json"])
@@ -65,3 +67,23 @@ def write_report(d,path,**options):
     finally:
         if stage.exists():shutil.rmtree(stage)
     return {"status":"ok","path":str(p),"manifest":manifest}
+
+def write_diagnostic_report(path,*,status,diagnostics,input_digest):
+    """A failed operation never becomes a dataset export."""
+    if status=="ok":raise DataError("Use scientific report for accepted results")
+    p=Path(path)
+    if ".." in p.parts:raise DataError("Traversal refused")
+    p=_safe(p.absolute())
+    if p.exists():raise DataError("Report destination exists")
+    p.parent.mkdir(parents=True,exist_ok=True)
+    data=canonical({"version":1,"status":status,"input_digest":input_digest,"diagnostics":diagnostics,"accepted_dataset":False})
+    if len(data)>64*1024**2:raise DataError("Diagnostic report limit")
+    stage=Path(tempfile.mkdtemp(prefix=".diagnostic-",dir=p.parent))
+    try:
+        _atomic(stage/"diagnostic.json",data)
+        manifest={"version":1,"status":status,"accepted_dataset":False,"artifacts":[{"path":"diagnostic.json","bytes":len(data),"sha256":sha256(data).hexdigest()}]}
+        _atomic(stage/"manifest.json",canonical(manifest))
+        os.rename(stage,p);_sync_dir(p.parent)
+        return manifest
+    finally:
+        if stage.exists():shutil.rmtree(stage)

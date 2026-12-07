@@ -44,7 +44,7 @@ def main(argv=None):
     ev=sub.add_parser("read-envelope"); ev.add_argument("path")
     for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd,env,ev): p.add_argument("--json",action="store_true")
     server=sub.add_parser("serve"); server.add_argument("project"); server.add_argument("--port",type=int,default=8765)
-    gal=sub.add_parser("gallery"); gal.add_argument("--example"); gal.add_argument("--json",action="store_true")
+    gal=sub.add_parser("gallery"); gal.add_argument("--example"); gal.add_argument("--output"); gal.add_argument("--json",action="store_true")
     report=sub.add_parser("report"); report.add_argument("project"); report.add_argument("output"); report.add_argument("--dataset",required=True); report.add_argument("--rules"); report.add_argument("--charts"); report.add_argument("--previous"); report.add_argument("--json",action="store_true")
     bun=sub.add_parser("bundle"); bun.add_argument("project"); bun.add_argument("output"); bun.add_argument("--dataset",required=True); bun.add_argument("--plan"); bun.add_argument("--include-raw",action="store_true"); bun.add_argument("--confirm-private-data",action="store_true"); bun.add_argument("--json",action="store_true")
     replay=sub.add_parser("replay"); replay.add_argument("bundle"); replay.add_argument("--json",action="store_true")
@@ -57,14 +57,15 @@ def main(argv=None):
             serve(args.project,args.port); return 0
         if command=="gallery":
             from .gallery import gallery,run_example
-            result=run_example(args.example) if args.example else gallery()
+            if args.output and not args.example:raise DataError("Gallery output requires explicit example")
+            result=run_example(args.example,output_path=args.output) if args.example else gallery()
         elif command=="bundle":
             from .bundle import write_bundle
             p=Project(args.project); rev=p.head(); entry=p.manifest(rev)["datasets"][args.dataset]; d=p.load(args.dataset)
             if args.include_raw and not args.confirm_private_data: raise DataError("Raw data may contain private information; explicit confirmation required")
             raw=p.raw(entry["raw"]) if args.include_raw and entry["raw"] else None
             if args.include_raw and raw is None: raise DataError("No direct raw source for selected revision")
-            result=write_bundle(d,args.output,plan=_file(args.plan) if args.plan else [{"op":"select","params":{"fields":list(d.schema.names)}}],raw=raw,import_spec=entry["lineage"].get("import") if entry["raw"] and entry.get("lineage") else None,confirm_raw=args.confirm_private_data)
+            result=write_bundle(d,args.output,plan=_file(args.plan) if args.plan else [{"op":"select","params":{"fields":list(d.schema.names)}}],raw=raw,import_spec=entry["lineage"].get("import") if entry["raw"] and entry.get("lineage") else None,confirm_raw=args.confirm_private_data,raw_sha256=entry["raw"])
         elif command=="replay":
             from .bundle import replay_bundle
             result=replay_bundle(args.bundle)

@@ -66,7 +66,7 @@ def _examples():
 def gallery():
     return {"version":1,"examples":[{"id":e[0],"title":e[1],"limitations":"Synthetic bounded fixture; not a performance claim"} for e in _examples()]}
 
-def run_example(id):
+def run_example(id,*,output_path=None):
     for name,title,d,plan,expected,inputs,mode in _examples():
         if name!=id:continue
         output=d;status="ok"
@@ -75,7 +75,11 @@ def run_example(id):
         elif mode=="quality":
             q=validate_quality(d,[{"op":"unique","fields":["x"]}])
             if q["accepted"]!=expected["accepted"]:raise AssertionError(name)
-            return {"id":name,"title":title,"status":"ok","quality":q,"input_digest":d.digest,"plan":None}
+            artifact=None
+            if output_path is not None:
+                from .reports import write_report
+                artifact=write_report(d,output_path,rules=[{"op":"unique","fields":["x"]}])["manifest"]
+            return {"id":name,"title":title,"status":"ok","quality":q,"input_digest":d.digest,"plan":None,"report":artifact}
         elif mode:
             b,m=export_bytes(d,mode);output=read_bytes(b,m)
         if "status" in expected:
@@ -86,5 +90,13 @@ def run_example(id):
             if "fields" in expected and list(output.schema.names)!=expected["fields"]:raise AssertionError(name)
             if "digest" in expected and output.digest!=expected["digest"]:raise AssertionError(name)
             if "field" in expected and [r[expected["field"]] for r in output.rows()]!=expected["values"]:raise AssertionError(name)
-        return {"id":name,"title":title,"status":status,"reference_passed":True,"input_digest":d.digest,"output_digest":output.digest if output else None,"plan":plan,"expected":{k:[wire(x) for x in v] if k=="values" else v for k,v in expected.items()},"limitations":"Synthetic fixture; sample plans require matching schema and inputs"}
+        artifact=None
+        if output_path is not None:
+            if output is None:
+                from .reports import write_diagnostic_report
+                artifact=write_diagnostic_report(output_path,status=status,diagnostics=r.diagnostics,input_digest=d.digest)
+            else:
+                from .reports import write_report
+                artifact=write_report(output,output_path,charts=[{"kind":"missingness"}],lineage={"input_digest":d.digest,"plan":plan})["manifest"]
+        return {"id":name,"title":title,"status":status,"reference_passed":True,"report":artifact,"input_digest":d.digest,"output_digest":output.digest if output else None,"plan":plan,"expected":{k:[wire(x) for x in v] if k=="values" else v for k,v in expected.items()},"limitations":"Synthetic fixture; sample plans require matching schema and inputs"}
     raise DataError("Unknown gallery example")
