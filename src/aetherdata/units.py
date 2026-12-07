@@ -24,6 +24,19 @@ UNITS={
     "m2":((("length",2),),Fraction(1),Fraction(0),"quantity"),
     "m/s":((("length",1),("time",-1)),Fraction(1),Fraction(0),"quantity"),
 }
+UNITS["count"]=((("count",1),),Fraction(1),Fraction(0),"quantity")
+def _dims(a,b,sign):
+    result=dict(a)
+    for k,v in b: result[k]=result.get(k,0)+sign*v
+    return tuple(sorted((k,v) for k,v in result.items() if v))
+# Finite registry closure over the explicitly admitted base units.
+_atoms=tuple(k for k,v in UNITS.items() if v[3] in {"quantity","difference"} and k not in {"m2","m/s"})
+for a in _atoms:
+    for b in _atoms:
+        x,y=UNITS[a],UNITS[b]
+        UNITS.setdefault(a+"^2" if a==b else a+"*"+b,(_dims(x[0],y[0],1),x[1]*y[1],Fraction(0),"quantity"))
+        UNITS.setdefault(a+"/"+b,(_dims(x[0],y[0],-1),x[1]/y[1],Fraction(0),"quantity"))
+
 def unit(name):
     if name not in UNITS: raise DataError("Unknown or unsupported physical unit: "+str(name))
     return UNITS[name]
@@ -61,3 +74,32 @@ def convert(value,source,target,field,*,rounding=None):
     if value is None: return None
     scale,offset=conversion(source,target)
     return to_storage(fraction_value(value)*scale+offset,field,rounding=rounding)
+
+def additive_unit(a,b,op):
+    x,y=unit(a),unit(b)
+    if x[:2]!=y[:2] and not (x[0]==y[0] and x[1]==y[1]):
+        raise DataError("Explicit common unit basis required")
+    if x[3]==y[3]=="absolute":
+        if a!=b or op!="sub": raise DataError("Absolute temperatures cannot be added; align basis before subtraction")
+        return {"K":"delta_K","degC":"delta_degC"}[a]
+    if x[3]=="absolute" and y[3]=="difference": return a
+    if y[3]=="absolute" and x[3]=="difference" and op=="add": return b
+    if a==b and x[3]!="absolute": return a
+    raise DataError("Incompatible additive quantity kinds")
+
+def product_unit(a,b,op):
+    x,y=unit(a),unit(b)
+    if "absolute" in {x[3],y[3]} or "%" in {a,b}:
+        raise DataError("Explicit ratio conversion required; absolute temperature products forbidden")
+    if b=="1": return a
+    if a=="1" and op=="mul": return b
+    if a==b and op=="div": return "1"
+    if a==b=="m" and op=="mul": return "m2"
+    name=a+"^2" if a==b and op=="mul" else a+("*" if op=="mul" else "/")+b
+    if name in UNITS: return name
+    raise DataError("Derived unit outside finite registry")
+
+def squared_unit(a):
+    if a is None: return None
+    if a in {"K","degC"}: a={"K":"delta_K","degC":"delta_degC"}[a]
+    return product_unit(a,a,"mul")

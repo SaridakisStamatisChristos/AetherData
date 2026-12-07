@@ -9,7 +9,7 @@ from .contracts import Dataset, DatasetSchema, Field, DataError, canonical, enco
 from .expressions import NUMERIC
 from .quality import _compatible
 from .profile import _numbers, _q
-from .units import to_storage
+from .units import to_storage, squared_unit
 
 RESHAPE={
  "group_by":{"version":1,"parameters":{"keys":"field list","aggregates":"typed aggregation definitions","null_group":"separate/drop"},"order":"first encounter","units":"preserve or derived variance"},
@@ -26,9 +26,7 @@ def _fields(s,names,empty=False):
     return [s[n] for n in names]
 
 def _variance_unit(u):
-    if u is None or u=="1": return u
-    if u in {"degC","K","delta_K","delta_degC"}: return "delta_K^2"
-    return u+"^2"
+    return squared_unit(u)
 
 def _agg_field(s,a):
     _params(a,{"op","name"},{"field","dtype","precision","scale","rounding","p","semantics"})
@@ -47,6 +45,7 @@ def _agg_field(s,a):
         if old.categories is not None and not old.ordered: raise DataError("Unordered category has no min/max")
         if set(a)!={"op","name","field"}: raise DataError("Min/max preserves input type")
         return replace(old,name=a["name"],id=None,nullable=True,role="derived")
+    if op=="sum" and old.unit in {"K","degC"}: raise DataError("Absolute temperature sum forbidden")
     if op=="sum" and (type(a.get("semantics")) is not str or not a["semantics"]):
         raise DataError("Sum requires user-declared quantity semantics")
     if op=="quantile":
@@ -86,7 +85,7 @@ def reshape_shape(s,op,p):
             raise DataError("Invalid explicit pivot labels")
         if c.categories is not None and not set(labels)<=set(c.categories): raise DataError("Pivot label outside category domain")
         policy=p.get("duplicates","reject")
-        if policy not in {"reject","sum"} or policy=="sum" and (v.dtype not in NUMERIC or not p.get("semantics")):
+        if policy not in {"reject","sum"} or policy=="sum" and (v.dtype not in NUMERIC or v.unit in {"K","degC"} or not p.get("semantics")):
             raise DataError("Duplicate aggregation requires explicit numeric sum semantics")
         ids_map=p.get("field_ids",{})
         if type(ids_map) is not dict or set(ids_map)-set(labels): raise DataError("Invalid pivot field ID mapping")

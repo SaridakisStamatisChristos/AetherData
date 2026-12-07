@@ -4,6 +4,8 @@ from decimal import Decimal, localcontext
 import math
 from .contracts import Field, DataError, validate_value
 
+from .units import additive_unit, product_unit
+
 NUMERIC = {"int64","uint64","float64","decimal128"}
 COMPARE = {"eq","ne","lt","le","gt","ge"}
 ARITH = {"add","sub","mul","div"}
@@ -51,6 +53,18 @@ def compile_expr(schema, expr):
                 validate_value(result,f)
                 return result
             return f,text_value
+        if op in {"log","exp"}:
+            if set(node)!={"op","arg"}: raise DataError("Invalid function")
+            f,a=visit(node["arg"],depth+1)
+            if f.dtype!="float64" or f.unit!="1": raise DataError("Dimensionless float64 required")
+            def evaluate(row):
+                v=a(row)
+                if v is None: return None
+                try: result=(math.log if op=="log" else math.exp)(v)
+                except (ValueError,OverflowError) as exc: raise DataError("Function domain/range error") from exc
+                validate_value(result,f)
+                return result
+            return f,evaluate
         if op in {"not","is_null"}:
             if set(node)!={"op","arg"}: raise DataError("Invalid unary expression")
             f,a=visit(node["arg"],depth+1)
@@ -69,11 +83,13 @@ def compile_expr(schema, expr):
                 if op=="and": return False if x is False or y is False else None if x is None or y is None else True
                 return True if x is True or y is True else None if x is None or y is None else False
             return f,evaluate
-        if (l.dtype,l.precision,l.scale,l.timezone,l.unit,l.categories,l.ordered)!=(r.dtype,r.precision,r.scale,r.timezone,r.unit,r.categories,r.ordered):
+        if (l.dtype,l.precision,l.scale,l.timezone,l.categories,l.ordered)!=(r.dtype,r.precision,r.scale,r.timezone,r.categories,r.ordered):
             raise DataError("Explicit type/unit/domain alignment required")
         if op=="coalesce":
+            if l.unit!=r.unit: raise DataError("Common unit basis required")
             return replace(l,nullable=l.nullable and r.nullable),lambda row: b(row) if (v:=a(row)) is None else v
         if op in COMPARE:
+            if l.unit!=r.unit: raise DataError("Common unit basis required")
             if l.categories is not None and op not in {"eq","ne"}:
                 raise DataError("Category order comparisons not admitted")
             if l.dtype in NUMERIC and l.unit is None and op not in {"eq","ne"}:
@@ -81,12 +97,15 @@ def compile_expr(schema, expr):
             f=Field("result","bool",nullable=l.nullable or r.nullable)
         else:
             if l.dtype not in NUMERIC: raise DataError("Arithmetic requires matching numeric types")
-            if l.unit != "1": raise DataError("Only explicit dimensionless arithmetic admitted before unit gate")
+            out_unit=additive_unit(l.unit,r.unit,op) if op in {"add","sub"} else product_unit(l.unit,r.unit,op)
             if op=="div" and l.dtype in {"int64","uint64"}: raise DataError("Integer division requires explicit conversion")
-            f=replace(l,nullable=l.nullable or r.nullable)
+            f=replace(l,nullable=l.nullable or r.nullable,unit=out_unit)
         def evaluate(row):
             x,y=a(row),b(row)
             if x is None or y is None: return None
+            if op in COMPARE and l.dtype=="timestamp_us" and l.timezone:
+                from datetime import timezone
+                x,y=x.astimezone(timezone.utc),y.astimezone(timezone.utc)
             try:
                 if op=="eq": z=x==y
                 elif op=="ne": z=x!=y
