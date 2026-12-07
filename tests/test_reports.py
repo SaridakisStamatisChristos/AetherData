@@ -14,3 +14,13 @@ def test_report(tmp_path):
     c=json.loads((p/"chart-01.json").read_bytes())
     assert sum(c["histogram"]["counts"])==1
     assert (p/"chart-01.png").read_bytes().startswith(b"\x89PNG")
+
+
+def test_empty_and_all_null_report(tmp_path):
+    for i,rows in enumerate([[],[{"x":None},{"x":None}]]):
+        d=Dataset(DatasetSchema([Field("x","int64",unit="m")]),rows,source="empty")
+        p=tmp_path/str(i);write_report(d,p,charts=[{"kind":"histogram","field":"x"},{"kind":"missingness"}])
+        c=json.loads((p/"chart-01.json").read_bytes())
+        assert sum(c["histogram"]["counts"])==0
+        assert read_export(p/"dataset.arrow").digest==d.digest
+        assert (p/"chart-02.png").read_bytes().startswith(b"\x89PNG")

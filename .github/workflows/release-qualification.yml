@@ -1,5 +1,15 @@
 name: F5 native release qualification
 on:
+  push:
+    branches: [feature/aetherdata-af]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'examples/**'
+      - 'pyproject.toml'
+      - 'constraints.txt'
+      - '.github/workflows/release-qualification.yml'
   workflow_dispatch:
 permissions:
   contents: read
