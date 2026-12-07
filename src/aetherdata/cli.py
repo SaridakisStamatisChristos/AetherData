@@ -7,6 +7,9 @@ from .contracts import DataError
 from .storage import Project, Conflict, _read, _json
 from .ingest import ImportSpec, import_dataset
 from .planner import execute, validate_plan
+from .profile import profile
+from .quality import validate_quality
+from .catalog import catalog, compare
 
 def _file(path):
     return _json(_read(Path(path).absolute(),16*1024**2))
@@ -24,13 +27,16 @@ def main(argv=None):
     imp.add_argument("source"); imp.add_argument("--spec",required=True); imp.add_argument("--output",required=True)
     imp.add_argument("--dataset",default="observations"); imp.add_argument("--expected-revision")
     ins=sub.add_parser("inspect"); ins.add_argument("project"); ins.add_argument("--dataset",required=True); ins.add_argument("--revision")
-    val=sub.add_parser("validate"); val.add_argument("project"); val.add_argument("--dataset",required=True)
+    val=sub.add_parser("validate"); val.add_argument("project"); val.add_argument("--dataset",required=True); val.add_argument("--rules")
     plan=sub.add_parser("plan"); plan.add_argument("action",choices=["validate"]); plan.add_argument("plan")
     plan.add_argument("--project",required=True); plan.add_argument("--dataset",required=True)
     run=sub.add_parser("run"); run.add_argument("project"); run.add_argument("--plan",required=True)
     run.add_argument("--dataset",required=True); run.add_argument("--output-dataset",required=True)
     run.add_argument("--expected-revision",required=True)
-    for p in (imp,ins,val,plan,run): p.add_argument("--json",action="store_true")
+    prof=sub.add_parser("profile"); prof.add_argument("project"); prof.add_argument("--dataset",required=True); prof.add_argument("--bins",type=int,default=10)
+    cat=sub.add_parser("catalog"); cat.add_argument("project"); cat.add_argument("--query",default=""); cat.add_argument("--offset",type=int,default=0)
+    cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+")
+    for p in (imp,ins,val,plan,run,prof,cat,cmp): p.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
@@ -47,6 +53,17 @@ def main(argv=None):
         elif command in {"inspect","validate"}:
             d=Project(args.project).load(args.dataset,revision=getattr(args,"revision",None))
             result=_summary(d)
+            if command=="validate" and args.rules:
+                result=validate_quality(d,_file(args.rules))
+                if not result["accepted"]:
+                    print(json.dumps(result,ensure_ascii=True,allow_nan=False)); return 3
+        elif command=="profile":
+            result=profile(Project(args.project).load(args.dataset),bins=args.bins)
+        elif command=="catalog":
+            result=catalog(Project(args.project),query=args.query,offset=args.offset)
+        elif command=="compare":
+            p=Project(args.project)
+            result=compare(p.load(args.dataset,revision=args.left),p.load(args.dataset,revision=args.right),alignment=args.alignment,keys=args.keys)
         elif command=="plan":
             d=Project(args.project).load(args.dataset)
             nodes,last=validate_plan(d.schema,_file(args.plan))
