@@ -1,0 +1,25 @@
+{
+  "format": "csv",
+  "schema": {
+    "fields": [
+      {
+        "name": "station",
+        "dtype": "utf8",
+        "nullable": false
+      },
+      {
+        "name": "value",
+        "dtype": "int64",
+        "unit": "1"
+      },
+      {
+        "name": "keep",
+        "dtype": "bool",
+        "nullable": false
+      }
+    ]
+  },
+  "null_tokens": [
+    "NA"
+  ]
+}

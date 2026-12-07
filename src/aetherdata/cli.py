@@ -1,21 +1,76 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 from .foundation import doctor, capabilities
+from .contracts import DataError
+from .storage import Project, Conflict, _read, _json
+from .ingest import ImportSpec, import_dataset
+from .planner import execute, validate_plan
+
+def _file(path):
+    return _json(_read(Path(path).absolute(),16*1024**2))
+
+def _summary(d):
+    return {"status":"ok","rows":d.row_count,"schema":d.schema.to_dict(),
+            "digest":d.digest,"values_digest":d.values_digest}
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="aetherdata")
-    sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "capabilities"):
-        sub.add_parser(name).add_argument("--json", action="store_true")
-    args = parser.parse_args(argv)
+    parser=argparse.ArgumentParser(prog="aetherdata")
+    sub=parser.add_subparsers(dest="command",required=True)
+    for name in ("doctor","capabilities"):
+        sub.add_parser(name).add_argument("--json",action="store_true")
+    imp=sub.add_parser("import")
+    imp.add_argument("source"); imp.add_argument("--spec",required=True); imp.add_argument("--output",required=True)
+    imp.add_argument("--dataset",default="observations"); imp.add_argument("--expected-revision")
+    ins=sub.add_parser("inspect"); ins.add_argument("project"); ins.add_argument("--dataset",required=True); ins.add_argument("--revision")
+    val=sub.add_parser("validate"); val.add_argument("project"); val.add_argument("--dataset",required=True)
+    plan=sub.add_parser("plan"); plan.add_argument("action",choices=["validate"]); plan.add_argument("plan")
+    plan.add_argument("--project",required=True); plan.add_argument("--dataset",required=True)
+    run=sub.add_parser("run"); run.add_argument("project"); run.add_argument("--plan",required=True)
+    run.add_argument("--dataset",required=True); run.add_argument("--output-dataset",required=True)
+    run.add_argument("--expected-revision",required=True)
+    for p in (imp,ins,val,plan,run): p.add_argument("--json",action="store_true")
+    args=parser.parse_args(argv)
     try:
-        result = doctor() if args.command == "doctor" else capabilities()
-        print(json.dumps(result, ensure_ascii=True, allow_nan=False, sort_keys=True))
+        command=args.command
+        if command=="doctor": result=doctor()
+        elif command=="capabilities": result=capabilities()
+        elif command=="import":
+            spec=ImportSpec(**_file(args.spec))
+            r=import_dataset(args.source,spec)
+            p=Project(args.output)
+            revision=p.commit(args.dataset,r.dataset,expected_revision=args.expected_revision,
+                              raw_bytes=r.raw_bytes,raw_hash=r.raw_hash,
+                              lineage={"import":spec.to_dict(),"rejected":r.rejected,"locations":r.locations})
+            result={**_summary(r.dataset),"revision":revision,"raw_hash":r.raw_hash,"records":r.records,"rejected":len(r.rejected)}
+        elif command in {"inspect","validate"}:
+            d=Project(args.project).load(args.dataset,revision=getattr(args,"revision",None))
+            result=_summary(d)
+        elif command=="plan":
+            d=Project(args.project).load(args.dataset)
+            nodes,last=validate_plan(d.schema,_file(args.plan))
+            result={"status":"ok","nodes":[{"id":n[0],"schema":n[4].to_dict()} for n in nodes],"output":last}
+        else:
+            p=Project(args.project)
+            if p.head()!=args.expected_revision: raise Conflict("Expected revision mismatch")
+            d=p.load(args.dataset,revision=args.expected_revision)
+            plan=_file(args.plan)
+            r=execute(d,plan)
+            if r.status!="ok":
+                print(json.dumps({"status":r.status,"diagnostics":r.diagnostics}),file=sys.stderr)
+                return 3
+            revision=p.commit(args.output_dataset,r.dataset,expected_revision=args.expected_revision,
+                              lineage={"parent":d.digest,"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
+            result={**_summary(r.dataset),"revision":revision,"plan_digest":r.plan_digest}
+        print(json.dumps(result,ensure_ascii=True,allow_nan=False,sort_keys=True))
         return 0
-    except (ValueError, RuntimeError) as exc:
-        print(json.dumps({"status": "invalid_input", "message": str(exc)}), file=sys.stderr)
-        return 2
+    except Conflict as exc:
+        print(json.dumps({"status":"conflict","message":str(exc)}),file=sys.stderr); return 4
+    except (ValueError,TypeError,KeyError,RuntimeError,OSError) as exc:
+        print(json.dumps({"status":"invalid_input","message":str(exc)}),file=sys.stderr); return 2
+    except KeyboardInterrupt:
+        return 130
 
-if __name__ == "__main__":
+if __name__=="__main__":
     raise SystemExit(main())
