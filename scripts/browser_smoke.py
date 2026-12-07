@@ -39,7 +39,7 @@ def main():
                     page.locator("#quality").click();expect(page.locator("#quality-result")).to_contain_text('"failed": 1')
                     page.locator("#chart-kind").select_option("histogram");page.locator("#chart-field").fill("x")
                     page.locator("#chart").click();expect(page.locator("#figure")).to_have_attribute("src",__import__("re").compile("^data:image/svg"))
-                    page.locator("#chart-info").scroll_into_view_if_needed();page.screenshot(path=str(out/"workbench.png"),full_page=True)
+                    page.locator("#chart-info").scroll_into_view_if_needed();page.screenshot(path=str(out/"workbench.png"),full_page=False)
                     plan=[{"id":"cast","op":"cast","params":{"field":"x","dtype":"float64"}},{"id":"filter","op":"filter","params":{"predicate":{"op":"field","name":"keep"}}},{"id":"join","op":"join","inputs":["filter","dim"],"params":{"left_keys":["station"],"right_keys":["station"],"how":"left","cardinality":"m:1","right_names":{"station":"dim_station"}}},{"id":"group","op":"group_by","params":{"keys":["zone"],"null_group":"separate","aggregates":[{"op":"sum","field":"x","name":"total","semantics":"synthetic counts"}]}}]
                     expected=execute(d,plan,inputs={"dim":dim},quality_rules=[])
                     assert expected.status=="ok"
@@ -49,7 +49,7 @@ def main():
                     page.locator("#commit").click();expect(page.locator("#dataset option")).to_have_count(3)
                     page.reload();expect(page.locator("#dataset option")).to_have_count(3);page.locator("#dataset").select_option("summary");page.locator("#load").click();expect(page.locator("#page-info")).to_contain_text(expected.dataset.digest)
                     assert project.load("summary").digest==expected.dataset.digest and not external,external
-                    page.screenshot(path=str(out/"pipeline.png"),full_page=True)
+                    page.screenshot(path=str(out/"pipeline.png"),full_page=False)
                     browser.close()
             finally:server.shutdown();thread.join()
     print(json.dumps({"status":"ok","input_digest":d.digest,"output_digest":expected.dataset.digest,"external_requests":external,"screenshots":["workbench.png","pipeline.png"]}))
