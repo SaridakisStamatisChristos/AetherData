@@ -2,7 +2,7 @@
 
 **Local-first scientific data engineering workstation** · typed data · immutable revisions · deterministic transformations
 
-> Previous native matrix green (4/4); closure candidate has passed scoped CI, with new native and benchmark qualification in progress. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
+> Closure native matrix green (4/4), 87 tests and 36 gallery entries per cell. New full-scale benchmark qualification pending; strict individual acceptance not yet certified. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
 
 ![Actual AetherData workbench, captured by Playwright on Ubuntu](docs/evidence/visuals/workbench.png)
 

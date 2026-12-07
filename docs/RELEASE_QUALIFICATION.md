@@ -32,3 +32,7 @@ This development branch may be evaluated and used as a candidate, but it does no
 ## Closure candidate
 
 `218b4f09eef547872de230b7bb273e6ecf5c1adc` scoped run [47916317239](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239) successful. New [F5](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317201) and [F4](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663) initiated. See the updated individual register for repaired functions, independent tests and residual boundaries. Prior qualification does not automatically transfer to this candidate. No release authorization.
+
+## Verified closure native results
+
+Exact source `218b4f09eef547872de230b7bb273e6ecf5c1adc`: all four Windows/Ubuntu × Python 3.11/3.12 cells passed, each 87 tests, zero skips/errors/failures, 36 installed gallery entries, browser smoke including actual export/reimport, keyboard preflight, row selection and offline report. All four ZIP hashes match GitHub's reported hashes; independently verified 450 members per archive (1,800 total), zero mismatches/extra members. Browser external requests zero. See [closure-native-qualification.json](evidence/closure-native-qualification.json). The superseded candidate failed a fixture that omitted the required explicit category domain; the final run passed after declaring it. F4 benchmark still completed. Individual residual boundaries remain explicit; no strict 30/30 or release authorization.
