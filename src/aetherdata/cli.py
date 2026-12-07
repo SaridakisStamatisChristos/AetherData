@@ -45,6 +45,7 @@ def main(argv=None):
     for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd,env,ev): p.add_argument("--json",action="store_true")
     server=sub.add_parser("serve"); server.add_argument("project"); server.add_argument("--port",type=int,default=8765)
     gal=sub.add_parser("gallery"); gal.add_argument("--example"); gal.add_argument("--json",action="store_true")
+    report=sub.add_parser("report"); report.add_argument("project"); report.add_argument("output"); report.add_argument("--dataset",required=True); report.add_argument("--rules"); report.add_argument("--charts"); report.add_argument("--previous"); report.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
@@ -54,6 +55,10 @@ def main(argv=None):
         if command=="gallery":
             from .gallery import gallery,run_example
             result=run_example(args.example) if args.example else gallery()
+        elif command=="report":
+            from .reports import write_report
+            p=Project(args.project); rev=p.head(); d=p.load(args.dataset); entry=p.manifest(rev)["datasets"][args.dataset]
+            result=write_report(d,args.output,rules=_file(args.rules) if args.rules else [],charts=_file(args.charts) if args.charts else [],previous=p.load(args.dataset,revision=args.previous) if args.previous else None,lineage={"revision":rev,"entry":entry})
         elif command=="doctor": result=doctor()
         elif command=="capabilities": result=capabilities()
         elif command=="import":
