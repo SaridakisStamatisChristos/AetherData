@@ -1,0 +1,46 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const token=document.querySelector('meta[name="aether-token"]').content;
+const state={head:null,offset:0,operators:{},preview:null};
+const pretty=v=>JSON.stringify(v,null,2);
+function report(v){$("status").textContent=v;}
+async function api(path,body={}){
+  const res=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":"application/json","X-Aether-Token":token},body:JSON.stringify(body)});
+  const data=await res.json(); if(!res.ok)throw Error(data.error||res.status); return data;
+}
+function action(id,fn){$(id).addEventListener("click",async()=>{try{report("Working…");await fn();report("Ready");}catch(e){report(e.message);}});}
+function value(v){if(v===null)return "∅";if(typeof v==="object")return Object.values(v)[0];return String(v);}
+function showPage(p){
+ const table=$("table");table.replaceChildren();let h=table.createTHead().insertRow();
+ for(const f of p.schema.fields){let t=document.createElement("th");t.textContent=f.name+(f.unit?" ["+f.unit+"]":"");h.append(t);}
+ let body=table.createTBody();for(const r of p.records){let tr=body.insertRow();tr.dataset.rowId=r.id;for(const f of p.schema.fields)tr.insertCell().textContent=value(r.cells[f.name]);}
+ $("page-info").textContent=p.rows+" rows · offset "+p.offset+" · digest "+p.digest;
+ $("metadata").textContent=pretty(p.schema);
+}
+function selection(){return {name:$("dataset").value,revision:$("revision").value||null};}
+function operators(){let q=$("operator-search").value.toLowerCase();$("operators").textContent=pretty(Object.fromEntries(Object.entries(state.operators).filter(([k])=>k.includes(q))));}
+async function refresh(){
+ let r=await api("catalog");state.head=r.head;state.operators=r.operators;$("head").textContent=r.head?"HEAD "+r.head.slice(0,12):"Empty project";
+ let previous=$("dataset").value;$("dataset").replaceChildren();
+ const entries=r.catalog.datasets||r.catalog.entries||[];
+ for(const item of entries){let o=document.createElement("option");o.value=item.name;o.textContent=item.name;$("dataset").append(o);}
+ if([...$("dataset").options].some(o=>o.value===previous))$("dataset").value=previous;
+ operators();
+}
+async function load(){showPage(await api("page",{...selection(),offset:state.offset,query:$("search").value}));}
+async function source(){
+ const file=$("source").files[0];if(!file)throw Error("Select a local file");
+ if(file.size>128*1024*1024)throw Error("File exceeds 128 MiB limit");
+ const raw=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(",")[1]);r.onerror=reject;r.readAsDataURL(file);});
+ return {raw,spec:JSON.parse($("spec").value),name:$("name").value,head:state.head};
+}
+for(const id of ["source","spec","name"])$(id).addEventListener("input",()=>{state.preview=null;$("accept").disabled=true;});
+action("refresh",refresh);action("load",async()=>{state.offset=0;await load();});
+action("search-button",async()=>{state.offset=0;await load();});action("prev",async()=>{state.offset=Math.max(0,state.offset-50);await load();});action("next",async()=>{state.offset+=50;await load();});
+action("preview",async()=>{let p=await source(),r=await api("import-preview",p);state.preview={...p,digest:r.preview.digest};$("import-result").textContent=pretty({raw_hash:r.raw_hash,records:r.records,rejected:r.rejected,digest:r.preview.digest});showPage(r.preview);$("accept").disabled=false;});
+action("accept",async()=>{if(!state.preview)throw Error("Preview required");let r=await api("import",{...state.preview,confirmed:true});state.preview=null;$("accept").disabled=true;$("import-result").textContent=pretty({revision:r.revision,raw_hash:r.raw_hash});await refresh();await load();});
+action("profile",async()=>{$("metadata").textContent=pretty(await api("profile",selection()));});
+action("quality",async()=>{$("quality-result").textContent=pretty(await api("quality",{...selection(),rules:JSON.parse($("rules").value)}));});
+action("lineage",async()=>{$("metadata").textContent=pretty(await api("lineage",selection()));});
+$("operator-search").addEventListener("input",operators);
+refresh().catch(e=>report(e.message));

@@ -43,9 +43,13 @@ def main(argv=None):
     env=sub.add_parser("envelope"); env.add_argument("project"); env.add_argument("output"); env.add_argument("--dataset",required=True)
     ev=sub.add_parser("read-envelope"); ev.add_argument("path")
     for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd,env,ev): p.add_argument("--json",action="store_true")
+    server=sub.add_parser("serve"); server.add_argument("project"); server.add_argument("--port",type=int,default=8765)
     args=parser.parse_args(argv)
     try:
         command=args.command
+        if command=="serve":
+            from .workbench import serve
+            serve(args.project,args.port); return 0
         if command=="doctor": result=doctor()
         elif command=="capabilities": result=capabilities()
         elif command=="import":
