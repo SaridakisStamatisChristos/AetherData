@@ -33,3 +33,17 @@ def test_quality_no_publish(tmp_path):
     assert result.status=="constraint_failed" and rev is None and p.head()==r
     result,rev=execute_and_commit(p,"a","out",plan(),expected_revision=r,inputs={"right":"b"})
     assert result.status=="ok" and p.load("out").digest==result.dataset.digest
+
+
+def test_cache_diagnostic_integrity_and_preflight():
+    from aetherdata.planner import preflight_plan
+    a,b=make(2,"a"),make(3,"b")
+    estimates=preflight_plan(a,plan(),inputs={"right":b})
+    assert estimates["nodes"][-1]["output_rows_upper"]==3
+    cache=ExecutionCache()
+    r=execute(a,plan(),inputs={"right":b},cache=cache)
+    assert r.status=="ok"
+    k=r.diagnostics[0]["cache_key"]
+    digest,d,details=cache._entries[k]
+    cache._entries[k]=(digest,d,details[:-1]+b"x")
+    assert execute(a,plan(),inputs={"right":b},cache=cache).status=="invalid_input"

@@ -37,7 +37,7 @@ def main(argv=None):
     run.add_argument("--expected-revision",required=True); run.add_argument("--input",action="append",default=[]); run.add_argument("--quality-rules")
     prof=sub.add_parser("profile"); prof.add_argument("project"); prof.add_argument("--dataset",required=True); prof.add_argument("--bins",type=int,default=10)
     cat=sub.add_parser("catalog"); cat.add_argument("project"); cat.add_argument("--query",default=""); cat.add_argument("--offset",type=int,default=0)
-    cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+")
+    cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+"); cmp.add_argument("--output")
     ex=sub.add_parser("export"); ex.add_argument("project"); ex.add_argument("output"); ex.add_argument("--dataset",required=True); ex.add_argument("--format",required=True,choices=["arrow","parquet","csv","tsv","jsonl"]); ex.add_argument("--spreadsheet",action="store_true")
     rd=sub.add_parser("read-export"); rd.add_argument("path")
     env=sub.add_parser("envelope"); env.add_argument("project"); env.add_argument("output"); env.add_argument("--dataset",required=True)
@@ -100,6 +100,12 @@ def main(argv=None):
         elif command=="compare":
             p=Project(args.project)
             result=compare(p.load(args.dataset,revision=args.left),p.load(args.dataset,revision=args.right),alignment=args.alignment,keys=args.keys)
+            if args.output:
+                from .storage import _safe,_atomic
+                from .contracts import canonical
+                dest=_safe(Path(args.output).absolute())
+                if ".." in Path(args.output).parts or dest.exists():raise DataError("Unsafe or existing drift report destination")
+                _atomic(dest,canonical(result))
         elif command=="export":
             d=Project(args.project).load(args.dataset)
             result=export_dataset(d,args.output,format=args.format,spreadsheet=args.spreadsheet)

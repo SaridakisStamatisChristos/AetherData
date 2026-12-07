@@ -44,7 +44,8 @@ def main():
                     expected=execute(d,plan,inputs={"dim":dim},quality_rules=[])
                     assert expected.status=="ok"
                     page.locator("#rules").fill("[]");page.locator("#plan").fill(json.dumps(plan));page.locator("#inputs").fill('{"dim":"dimension"}');page.locator("#output").fill("summary")
-                    page.locator("#preflight").click();expect(page.locator("#plan-result")).to_contain_text('"last": "group"')
+                    page.locator("#preflight").focus();page.keyboard.press("Enter");expect(page.locator("#plan-result")).to_contain_text('"last": "group"')
+                    expect(page.locator("#plan-result")).to_contain_text("output_rows_upper")
                     page.locator("#review").click();expect(page.locator("#commit")).to_be_enabled();expect(page.locator("#plan-result")).to_contain_text(expected.dataset.digest)
                     page.locator("#commit").click();expect(page.locator("#dataset option")).to_have_count(3)
                     page.reload();expect(page.locator("#dataset option")).to_have_count(3);page.locator("#dataset").select_option("summary");page.locator("#load").click();expect(page.locator("#page-info")).to_contain_text(expected.dataset.digest)
@@ -61,6 +62,16 @@ def main():
                     with zipfile.ZipFile(downloaded.value.path()) as z:
                         restored=read_bytes(z.read("dataset.arrow"),json.loads(z.read("dataset.arrow.aether.json")))
                     assert restored.digest==expected.dataset.digest
+                    from aetherdata.reports import write_report
+                    report=Path(tmp)/"offline-report"
+                    write_report(restored,report,charts=[{"kind":"missingness"}])
+                    offline=browser.new_context(offline=True)
+                    reportpage=offline.new_page();requests=[]
+                    reportpage.on("request",lambda req:requests.append(req.url) if req.url.startswith(("http:","https:")) else None)
+                    reportpage.goto((report/"report.html").resolve().as_uri())
+                    expect(reportpage.locator("body")).to_contain_text(restored.digest)
+                    assert not requests
+                    offline.close()
                     assert not external,external
                     page.screenshot(path=str(out/"pipeline.png"),full_page=False)
                     browser.close()

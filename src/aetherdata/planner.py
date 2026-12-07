@@ -90,6 +90,28 @@ def validate_plan(schema,plan,*,input_schemas=None):
     for ident in nodes: visit(ident)
     return order,previous
 
+def preflight_plan(dataset,plan,*,inputs=None):
+    """Conservative output row bounds, not a memory or runtime guarantee."""
+    extra=inputs or {}
+    nodes,last=validate_plan(dataset.schema,plan,input_schemas={k:v.schema for k,v in extra.items()})
+    bounds={"input":dataset.row_count,**{k:v.row_count for k,v in extra.items()}}
+    estimates=[]
+    for ident,parents,op,params,s,_ in nodes:
+        parent=[bounds[x] for x in parents]; n=parent[0]
+        if op=="join":
+            a,b=parent
+            # Include unmatched rows for outer joins; actual cardinality checked by join.
+            n=None if a is None or b is None else a*b+a+b
+        elif op=="append": n=None if any(x is None for x in parent) else sum(parent)
+        elif op in {"melt","resample","pivot","group_by"}:
+            n=None
+        bounds[ident]=n
+        estimates.append({"id":ident,"input_rows_upper":parent,"output_rows_upper":n,
+                          "output_columns":len(s.fields),"row_limit":MAX_ROWS,
+                          "upper_exceeds_limit":n is not None and n>MAX_ROWS})
+    return {"nodes":estimates,"last":last,"input_bytes":sum(_size(x) for x in [dataset,*extra.values()]),
+            "live_bytes_limit":MAX_LIVE_BYTES,"policy":"Conservative bounds; unknown means data-dependent. Execution enforces exact limits."}
+
 def _size(dataset):
     return dataset.table.nbytes+64*dataset.row_count
 
@@ -103,13 +125,15 @@ class ExecutionCache:
     def get(self,key):
         if key not in self._entries: return None
         digest,dataset,details=self._entries[key]
+        if len(details)<32 or sha256(details[32:]).digest()!=details[:32]: raise DataError("Cache diagnostics tampered")
         fresh=Dataset.from_arrow(dataset.schema,dataset.table,source=dataset.source,row_ids=dataset.row_ids)
         if fresh.digest!=digest or dataset.digest!=digest: raise DataError("Cache artifact tampered")
         self._entries.move_to_end(key)
-        return fresh,json.loads(details)
+        return fresh,json.loads(details[32:])
     def put(self,key,dataset,details):
         if _size(dataset)>self.max_bytes: return
-        self._entries[key]=(dataset.digest,dataset,canonical(details))
+        encoded=canonical(details)
+        self._entries[key]=(dataset.digest,dataset,sha256(encoded).digest()+encoded)
         self._entries.move_to_end(key)
         while len(self._entries)>self.max_entries or sum(_size(x[1])+len(x[2]) for x in self._entries.values())>self.max_bytes:
             self._entries.popitem(last=False)

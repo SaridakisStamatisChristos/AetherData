@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from decimal import Decimal
 from fractions import Fraction
-import re
+import re,json
 from .contracts import Dataset, DataError, encode_value, validate_value, canonical
 from .expressions import compile_expr, NUMERIC
 from .profile import _numbers, _q
@@ -185,7 +185,7 @@ def validate_quality(dataset,rules,*,references=None):
         failed=[j for j,s in enumerate(states) if s is False or s is None and unknown=="fail"]
         unknown_n=sum(s is None for s in states)
         reports.append({"id":rid,"op":op,"version":1,"severity":severity,"unknown_policy":unknown,
-                        "rows":len(rows),"failed":len(failed),"unknown":unknown_n,
+                        "definition":json.loads(canonical(rule)),"rows":len(rows),"failed":len(failed),"unknown":unknown_n,
                         "example_row_ids":[dataset.row_ids[j] for j in failed[:MAX_EXAMPLES]],
                         "passed":len(rows)-len(failed)-(unknown_n if unknown=="report" else 0)})
     return {"version":1,"dataset_digest":dataset.digest,"rules":reports,

@@ -13,7 +13,7 @@ from .ingest import ImportSpec,import_bytes
 from .profile import profile,wire
 from .quality import validate_quality
 from .catalog import catalog,compare
-from .planner import OP_REGISTRY,validate_plan,execute,preview_plan
+from .planner import OP_REGISTRY,validate_plan,execute,preview_plan,preflight_plan
 
 BODY_LIMIT=RAW_LIMIT*4//3+8*1024**2
 RESPONSE_LIMIT=32*1024**2
@@ -130,7 +130,7 @@ class Handler(BaseHTTPRequestHandler):
             plan=p["plan"]; rules=p.get("rules")
             if path=="/api/preflight":
                 nodes,last=validate_plan(d.schema,plan,input_schemas={k:v.schema for k,v in inputs.items()})
-                return {"nodes":[{"id":n[0],"inputs":n[1],"op":n[2],"schema":n[4].to_dict()} for n in nodes],"last":last,"input_rows":d.row_count,"budget":"Exact join expansion checked at execution; preview is not a full cardinality guarantee"}
+                return {"nodes":[{"id":n[0],"inputs":n[1],"op":n[2],"schema":n[4].to_dict()} for n in nodes],"last":last,"input_rows":d.row_count,"estimates":preflight_plan(d,plan,inputs=inputs),"budget":"Exact join expansion checked at execution; preview is not a full cardinality guarantee"}
             if path=="/api/plan-preview":
                 r=preview_plan(d,plan,inputs=inputs)["result"]
                 return {"nonfinal":True,"status":r.status,"diagnostics":r.diagnostics,"after":page(r.dataset) if r.dataset is not None else None}
