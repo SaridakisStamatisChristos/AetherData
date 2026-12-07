@@ -1,0 +1,30 @@
+# AetherData native qualification report
+
+## Verdict
+
+Native candidate `f700812b7a7ef29e3a3ed1f0557e109b34de71a6`: **4/4 native cells successful**. All 61 tests, zero skips/failures/errors, 36 installed CLI gallery examples and browser workflow per cell. All four ZIPs downloaded and SHA-256 matched GitHub's recorded digests; each internal 32-member hash manifest independently checked, zero mismatches. F4 actual screenshots, figure sources and full benchmark log are preserved in `docs/evidence/visuals/`.
+
+| Native platform | Python | Tests | Gallery | Status |
+|---|---:|---:|---:|---|
+| Ubuntu 24.04 | 3.11 | 61 | 36 | PASS |
+| Ubuntu 24.04 | 3.12 | 61 | 36 | PASS |
+| Windows Server 2022 | 3.11 | 61 | 36 | PASS |
+| Windows Server 2022 | 3.12 | 61 | 36 | PASS |
+
+[Native run](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47910676288) · [F4 benchmark run](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47909756092) · [Artifact manifest](evidence/native-qualification.json).
+
+The native matrix is real regression evidence, not blanket certification of all original hard criteria. The individual audit records residual obligations for A1–F4 and F5 has executed with unresolved acceptance requirements. No 30/30 strict qualification claim. No release authorization. No standalone binary redistribution rights opinion.
+
+## Repair evidence
+
+F4 first acquisition failed because Ubuntu 26.04 was unsupported by pinned Playwright. Runner pinned to Ubuntu 24.04, actual browser and full benchmarks passed. Initial F5 matrix passed both Linux cells, failed both Windows cells on the archive fsync read-only file handle. Repaired by opening the temporary file read/write, flushing then fsyncing. Full matrix rerun on repaired candidate. No weakened assertions or skipped required tests.
+
+## Exact revision
+
+The graphical README descendant `d76dfb522aa1bfe85c191aa5d6564d99db1d8718` changes README and visual evidence only relative to the candidate. This report, requirements register and checkpoint are further documentation-only additions; no application, test, script, dependency or workflow changes. No merge, tag or release. Original main bootstrap remains untouched. G–L frozen.
+
+## Boundaries and deviations
+
+See individual [requirement register](REQUIREMENTS.md) and original [master specification](MASTER_HANDOFF_V1.md). In particular, native binary decoder memory isolation, comprehensive crash/restart and path alias testing, full linked visualization and row-level missingness, worker process interruption, exhaustive independent oracles, and equivalent baseline timing/allocation measurements remain open. Offline guards are Python socket audit hooks and browser route filtering rather than OS-level network isolation. Dependency inventories record actual resolved packages and available license metadata; no mandatory external Aether projects.
+
+This development branch may be evaluated and used as a candidate, but it does not meet a claim of complete acceptance of all 30 original hard gates.

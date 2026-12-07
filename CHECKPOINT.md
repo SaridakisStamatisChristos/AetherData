@@ -1,5 +1,3 @@
 # Durable checkpoint
 
-Development branch: feature/aetherdata-af. Original main bootstrap remains untouched. Full master handoff and G–L roadmap preserved; no G–L executed.
-
-A1–F4 implementation and F5 harness committed. F5 candidate: 5ae886502296753575e2524f38b22f4dc4118d50. Native qualification run: https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47910198065. F4 visual/benchmark run: https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47909756092. Final evidence and verdict are pending. All 30 individually mapped with residual obligations in docs/requirements.json. No release, merge, or tag.
+Branch `feature/aetherdata-af`. Exact qualified regression candidate `f700812b7a7ef29e3a3ed1f0557e109b34de71a6`. Native run 47910676288: all four native cells passed, 61 tests and 36 gallery examples per cell, zero skips. F4 full benchmark and visual run 47909756092 passed. Actual graphical README and artifact integrity register committed. Original handoff and all G–L advanced requirements preserved, not executed. Strict individual acceptance remains incomplete: see `docs/requirements.json` for each residual obligation. Next work is closure of those original hard anchors, followed by new exact-revision F5 if code changes. No release, tag, or merge.

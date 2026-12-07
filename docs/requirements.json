@@ -18,9 +18,18 @@
         "run_id": 47903045446,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903045446"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "Native matrix and explicit unsupported-Python diagnostic pending final observation."
+    "next": "All four fresh wheel installations, pip checks, doctor and installed CLI passed; unsupported Python rejection is defined by Requires-Python, not independently exercised against a third interpreter."
   },
   {
     "id": "A2",
@@ -41,6 +50,15 @@
         "run_id": 47903363855,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903363855"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Randomized typed-table coverage is not exhaustive; field annotations and multiple candidate-key contracts are not fully represented."
@@ -63,6 +81,15 @@
         "run_id": 47903496630,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903496630"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Concurrent CAS and injected pre-publish fault exercised; native path alias, symlink, crash-restart and version-migration cases not comprehensively qualified."
@@ -87,6 +114,15 @@
         "run_id": 47903554696,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903554696"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Exhaustive expression operator/type and divide-by-zero policy evidence incomplete."
@@ -109,9 +145,18 @@
         "run_id": 47903747566,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903747566"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "SDK/CLI digest and Unicode path tested; full native installed/offline evidence pending."
+    "next": "Native SDK/CLI and 36 installed gallery examples passed in all four cells; explicit third-party process-level air gap is outside the tested guard boundary."
   },
   {
     "id": "B1",
@@ -132,6 +177,15 @@
         "run_id": 47903743499,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903743499"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Full preview-vs-parse and rejected source mapping equivalence not exhaustively demonstrated."
@@ -152,6 +206,15 @@
       {
         "kind": "implementation_commit_prefix",
         "sha_prefix": "3ad5a1e"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Compressed/dictionary IPC rejected rather than admitted; independent native decoder hard-memory containment and comprehensive malformed-metadata evidence unresolved."
@@ -172,6 +235,15 @@
       {
         "kind": "implementation_commit_prefix",
         "sha_prefix": "5739f81"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "R1/R2 and independent numerical oracles present; explicit positive-correlation and categorical tie fixtures not individually evidenced."
@@ -191,6 +263,15 @@
       {
         "kind": "implementation_commit_prefix",
         "sha_prefix": "ccb4ddd"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Full independent scalar enumeration of all rule boundaries and budgets not evidenced."
@@ -210,6 +291,15 @@
       {
         "kind": "implementation_commit_prefix",
         "sha_prefix": "dd91025"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Explicit comparisons implemented; comprehensive reordered/schema-drift/restart matrix and exported report evidence incomplete."
@@ -234,6 +324,15 @@
         "run_id": 47904941803,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904941803"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Randomized independent multi-operation plan oracle coverage incomplete."
@@ -257,6 +356,15 @@
         "run_id": 47904656054,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904656054"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Fit and masks tested; all requested no-op, persistence and invalid group/order combinations not independently evidenced."
@@ -280,6 +388,15 @@
         "run_id": 47904929679,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904929679"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "R4 and independent small nested-loop oracles implemented; complete empty-schema/type-unit pair matrix not separately evidenced."
@@ -302,6 +419,15 @@
         "run_id": 47905063055,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47905063055"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Exact grouping and reshaping implemented; full original row-identity/order inverse proof and independent per-group reference matrix incomplete."
@@ -326,6 +452,15 @@
         "run_id": 47905281098,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47905281098"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Cache and quality failure tested; complete cache corruption/cancellation/restart and operator schema conformance not independently established."
@@ -349,6 +484,15 @@
         "run_id": 47906035332,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906035332"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Finite audited registry; all roundtrip tolerance, currency and heterogeneous aggregation cases not independently mapped."
@@ -373,6 +517,15 @@
         "run_id": 47906199739,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906199739"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Fixed UTC and calendar bins supported, unsupported calendar modes rejected; all calendar boundaries and independent bin fixtures not fully qualified."
@@ -396,6 +549,15 @@
         "run_id": 47906414125,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906414125"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "R7 reference and train-only fit; comprehensive causal perturbation, partition and independent rolling-loop suite incomplete."
@@ -419,6 +581,15 @@
         "run_id": 47906628691,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906628691"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "R8 and sidecar parity implemented; all filesystem/sidecar fault cases not individually exercised."
@@ -442,6 +613,15 @@
         "run_id": 47906761533,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906761533"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Independent consumer reads Arrow and metadata but does not independently recompute the full semantic digest; complete neutral schema consumer cases pending."
@@ -465,9 +645,18 @@
         "run_id": 47907093919,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907093919"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "Real browser smoke observed on repaired Ubuntu runner; full accessible-keyboard audit and native matrix pending."
+    "next": "Real browser smoke passed all four native cells; comprehensive accessibility and keyboard audit remains open."
   },
   {
     "id": "E2",
@@ -488,9 +677,18 @@
         "run_id": 47907336680,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907336680"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "Missingness summary rather than full row-level heatmap; row-ID drill-down rather than full interactive linked point selection; full browser visual evidence pending."
+    "next": "Actual figures and browser screenshots generated and preserved; full row-level missingness matrix and linked selection remain open."
   },
   {
     "id": "E3",
@@ -512,6 +710,15 @@
         "run_id": 47907477392,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907477392"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Validated editable JSON plan, reviewed commit; complete keyboard workflow and UI resource estimate evidence incomplete."
@@ -534,6 +741,15 @@
         "run_id": 47907673631,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907673631"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Bounded threaded worker and cooperative cancellation; no hard native-call interruption or process isolation; comprehensive native fault/kill and restart proof unresolved."
@@ -557,9 +773,18 @@
         "run_id": 47907925659,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907925659"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "Gallery operator coverage tested; full CLI run pending native gate; individual actual report/figure links and adversarial no-commit fixtures not complete for each example."
+    "next": "All 36 gallery entries executed via installed CLI per native cell; individual example report/figure links and adversarial no-commit fixtures not complete for every entry."
   },
   {
     "id": "F1",
@@ -579,6 +804,15 @@
         "run_id": 47908082359,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908082359"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Offline report implemented; full report browser/no-network and all-null/empty chart independent coverage incomplete."
@@ -601,6 +835,15 @@
         "run_id": 47908256498,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908256498"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Raw-to-digest replay and traversal test; all malicious ZIP/interrupt/migration branches not independently exercised."
@@ -624,6 +867,15 @@
         "run_id": 47908537508,
         "conclusion": "success",
         "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908537508"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
     "next": "Independent scalar/NumPy checks and retained counterexamples; full failure-branch and hard-anchor evidence coverage remains incomplete."
@@ -661,9 +913,24 @@
         "run_id": 47909756092,
         "sha": "795c21089902347624a883fe3fd0462ecb15b6ff",
         "conclusion": null
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "benchmark_and_visual_evidence",
+        "run_id": 47909756092,
+        "conclusion": "success",
+        "path": "docs/evidence/visuals/manifest.json"
       }
     ],
-    "next": "Repaired native visual run in progress; full benchmark evidence and graphical README pending; equivalent end-to-end timed baselines limited and Python allocation peak not measured."
+    "next": "Full-scale workloads and three measured repetitions observed; actual graphical README, MIT license, notices and native dependency inventories committed. Equivalent timed end-to-end baselines and Python allocation peak remain incomplete; benchmark predates Windows handle-mode correction."
   },
   {
     "id": "F5",
@@ -671,7 +938,7 @@
     "dependencies": "F1–F4.  ",
     "implementation": "freeze candidate SHA, full Windows/Ubuntu × Python 3.11/3.12 matrix, clean wheel install via local wheelhouse/no-index after acquisition, pip check, actual installed import, guarded offline SDK/CLI/browser workflow, critical fixture reruns, report/bundle replay, dependency inventories and artifact hashes. Audit 30 individually against original hard criteria, final report, release notes and checkpoint.  ",
     "acceptance": "all four native cells pass mandatory suite and browser smoke; no mandatory skip or stale SHA. Offline scope explicitly described (socket guards/browser routing not OS air gap). Verify artifact hashes and capture logs/commands/environment. Record optional unavailable capabilities honestly. If code or test changes after candidate, rerun affected qualification and full final gate at new SHA; documentation-only descendants checked for equivalence and reported. All 30 VERIFIED or explicit unresolved blockers/deviations; no false 100%. No merge/tag or G–L execution without explicit approval.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "GATE_EXECUTED_WITH_OPEN_ACCEPTANCE",
     "paths": [
       ".github/workflows/release-qualification.yml",
       "scripts/qualify.py",
@@ -687,9 +954,18 @@
         "sha": "5ae886502296753575e2524f38b22f4dc4118d50",
         "run_id": 47910198065,
         "conclusion": null
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
       }
     ],
-    "next": "Four native cells executing; no release qualification claim until exact-SHA completed evidence and individual acceptance review."
+    "next": "Four exact-SHA native cells passed 61 tests and 36 gallery entries each; independently downloaded all four artifacts and verified ZIP SHA-256 and 32 internal file hashes per archive. Gate executed with unresolved individual acceptance deviations; not authorized or certified as release-complete."
   },
   {
     "id": "G1",
