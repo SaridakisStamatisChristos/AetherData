@@ -18,7 +18,7 @@ def schema_diff(left,right):
         if change: changes.append({"field_id":f.id,"changes":change})
     return {"added":added,"removed":removed,"changed":changes,
             "order_changed":[f.id for f in left.fields]!=[f.id for f in right.fields],
-            "keys_changed":left.keys!=right.keys,"time_axis_changed":left.time_axis!=right.time_axis,
+            "keys_changed":left.keys!=right.keys,"candidate_keys_changed":left.candidate_keys!=right.candidate_keys,"annotations_changed":left.annotations!=right.annotations,"dataset_identity_changed":(left.dataset_id,left.dataset_version)!=(right.dataset_id,right.dataset_version),"time_axis_changed":left.time_axis!=right.time_axis,
             "license_changed":left.license!=right.license}
 
 def catalog(project,*,revision=None,query="",offset=0,limit=100):
@@ -33,7 +33,7 @@ def catalog(project,*,revision=None,query="",offset=0,limit=100):
         e=m["datasets"][n]
         entries.append({"name":n,"digest":e["digest"],"rows":e["rows"],"source":e["source"],
                         "raw":e.get("raw"),"license":e["schema"].get("license"),"schema":e["schema"],
-                        "quality":(e.get("lineage") or {}).get("quality") if isinstance(e.get("lineage"),dict) else None})
+                        "lineage":e.get("lineage"),"quality":(e.get("lineage") or {}).get("quality") if isinstance(e.get("lineage"),dict) else None})
     return {"revision":revision,"parent":m["parent"],"total":len(names),"offset":offset,"datasets":entries}
 
 def _index(dataset,keys):

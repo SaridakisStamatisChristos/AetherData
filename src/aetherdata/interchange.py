@@ -79,7 +79,13 @@ def _arrow(raw,spec,source):
         file,rows=_ipc_preflight(raw)
         reader=pa.ipc.open_file(pa.BufferReader(raw)) if file else pa.ipc.open_stream(pa.BufferReader(raw))
         _schema(spec.schema,reader.schema)
-        table=reader.read_all()
+        batches=[];size=0;actual=0
+        iterator=(reader.get_batch(i) for i in range(reader.num_record_batches)) if file else iter(reader)
+        for batch in iterator:
+            actual+=batch.num_rows;size+=batch.nbytes
+            if actual>MAX_ROWS or size>MAX_BYTES:raise DataError("IPC decoded batch budget")
+            batch.validate(full=True);batches.append(batch)
+        table=pa.Table.from_batches(batches,schema=reader.schema)
         if table.num_rows!=rows: raise DataError("IPC footer/message row count mismatch")
         return Dataset.from_arrow(spec.schema,table,source=source)
     except (pa.ArrowException,ValueError,TypeError) as exc:
@@ -92,15 +98,26 @@ def _parquet(raw,spec,source):
         meta=reader.metadata
         if meta.num_rows>MAX_ROWS or meta.num_columns!=len(spec.schema.fields):
             raise DataError("Parquet shape budget")
-        size=0
+        size=0;declared_rows=0
         for i in range(meta.num_row_groups):
             rg=meta.row_group(i)
+            declared_rows+=rg.num_rows
+            if rg.num_rows<0 or rg.total_byte_size<0:raise DataError("Invalid Parquet row group metadata")
             size+=rg.total_byte_size
             if size>MAX_BYTES: raise DataError("Parquet uncompressed metadata budget")
             for j in range(rg.num_columns):
-                if rg.column(j).file_path:
-                    raise DataError("External Parquet column file rejected")
-        return Dataset.from_arrow(spec.schema,reader.read(),source=source)
+                col=rg.column(j)
+                if col.file_path:raise DataError("External Parquet column file rejected")
+                if col.total_uncompressed_size<0 or col.total_compressed_size<0 or col.total_compressed_size>len(raw):raise DataError("Invalid Parquet column metadata")
+            if sum(rg.column(j).total_uncompressed_size for j in range(rg.num_columns))>MAX_BYTES:raise DataError("Parquet column size budget")
+        if declared_rows!=meta.num_rows:raise DataError("Parquet row count mismatch")
+        batches=[];actual=0;size=0
+        for batch in reader.iter_batches(batch_size=4096):
+            actual+=batch.num_rows;size+=batch.nbytes
+            if actual>MAX_ROWS or size>MAX_BYTES:raise DataError("Parquet decoded batch budget")
+            batch.validate(full=True);batches.append(batch)
+        if actual!=declared_rows:raise DataError("Parquet decoded row count mismatch")
+        return Dataset.from_arrow(spec.schema,pa.Table.from_batches(batches,schema=reader.schema_arrow),source=source)
     except (pa.ArrowException,ValueError,TypeError) as exc:
         raise DataError("Parquet import rejected: "+str(exc)) from exc
 

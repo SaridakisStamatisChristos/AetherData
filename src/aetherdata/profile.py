@@ -75,7 +75,9 @@ def _numeric_profile(values,f,bins):
             with localcontext() as ctx:
                 ctx.prec=50
                 y=(Decimal(x.numerator)/Decimal(x.denominator)).sqrt()
-            return _approx(float(y))
+            result=float(y)
+            if result==0 and y!=0:return {"value":None,"reason":"underflow","exact":False}
+            return _approx(result)
         except (OverflowError,ArithmeticError): return {"value":None,"reason":"numerical_failure","exact":False}
     return {"sum":_rat(Fraction(total,den)),"mean":_rat(Fraction(total,n*den)),
             "sample_variance":None if sample is None else _rat(sample),"population_variance":_rat(pop),
@@ -121,10 +123,20 @@ def profile(dataset,*,bins=10,correlations=None):
         n=len(observed); missing=len(values)-n
         if missing!=col.null_count: raise DataError("Null count mismatch")
         if f.name in columns: columns[f.name]=values
+        if f.dtype=="timestamp_us" and f.timezone:
+            from datetime import timezone
+            observed=[v.astimezone(timezone.utc) for v in observed]
         distinct=len(set(observed))
+        def order(v):return f.categories.index(v) if f.ordered else v
+        def extreme(fn):
+            v=fn(observed,key=order)
+            if f.dtype=="timestamp_us" and f.timezone:
+                from zoneinfo import ZoneInfo
+                v=v.astimezone(ZoneInfo(f.timezone))
+            return wire(v)
         record={"field":f.name,"dtype":f.dtype,"unit":f.unit,"rows":len(values),"observed":n,"missing":missing,
                 "missing_fraction":None if not values else missing/len(values),"distinct":distinct,
-                "min":None if not observed else wire(min(observed)),"max":None if not observed else wire(max(observed))}
+                "min":None if not observed else extreme(min),"max":None if not observed else extreme(max)}
         if f.dtype in NUMERIC: record.update(_numeric_profile(observed,f,bins))
         if f.dtype in {"utf8","bool"}:
             freq=Counter(observed)

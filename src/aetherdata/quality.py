@@ -4,7 +4,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from fractions import Fraction
 import re
-from .contracts import Dataset, DataError, encode_value, validate_value
+from .contracts import Dataset, DataError, encode_value, validate_value, canonical
 from .expressions import compile_expr, NUMERIC
 from .profile import _numbers, _q
 
@@ -51,7 +51,7 @@ def _compatible(a,b):
     return (a.dtype,a.precision,a.scale,a.unit,a.timezone,a.categories,a.ordered)==(b.dtype,b.precision,b.scale,b.unit,b.timezone,b.categories,b.ordered)
 
 def validate_quality(dataset,rules,*,references=None):
-    if not isinstance(dataset,Dataset) or type(rules) is not list or len(rules)>MAX_RULES:
+    if not isinstance(dataset,Dataset) or type(rules) is not list or len(rules)>MAX_RULES or len(canonical(rules))>4*1024**2:
         raise DataError("Invalid quality request")
     if dataset.row_count*max(1,len(rules))*max(1,len(dataset.schema.fields))>MAX_RULE_CELLS:
         raise DataError("Quality work budget exceeded")

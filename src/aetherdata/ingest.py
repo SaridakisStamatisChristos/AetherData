@@ -194,4 +194,4 @@ def preview(path,spec,limit=200):
     from itertools import islice
     return {"rows":list(islice(result.dataset.rows(),limit)),"count":result.dataset.row_count,
             "records":result.records,"rejected":result.rejected,"raw_hash":result.raw_hash,
-            "schema":result.dataset.schema.to_dict()}
+            "schema":result.dataset.schema.to_dict(),"digest":result.dataset.digest,"row_ids":result.dataset.row_ids[:limit],"locations":result.locations[:limit]}
