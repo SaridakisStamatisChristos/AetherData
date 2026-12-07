@@ -54,7 +54,9 @@ def write_bundle(dataset,path,*,plan,inputs=None,quality_rules=None,raw=None,imp
                 info=zipfile.ZipInfo(n,date_time=(1980,1,1,0,0,0));info.external_attr=0o600<<16;z.writestr(info,b)
         evidence=replay_bundle(tmp)
         if evidence["output_digest"]!=r.dataset.digest:raise DataError("Archive replay mismatch")
-        with tmp.open("rb") as stream:os.fsync(stream.fileno())
+        with tmp.open("r+b") as stream:
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(tmp,p);_sync_dir(p.parent)
     finally:tmp.unlink(missing_ok=True)
     return {"status":"ok","path":str(p),"manifest_sha256":sha256(artifacts["manifest.json"]).hexdigest(),**evidence}
