@@ -48,7 +48,20 @@ def main():
                     page.locator("#review").click();expect(page.locator("#commit")).to_be_enabled();expect(page.locator("#plan-result")).to_contain_text(expected.dataset.digest)
                     page.locator("#commit").click();expect(page.locator("#dataset option")).to_have_count(3)
                     page.reload();expect(page.locator("#dataset option")).to_have_count(3);page.locator("#dataset").select_option("summary");page.locator("#load").click();expect(page.locator("#page-info")).to_contain_text(expected.dataset.digest)
-                    assert project.load("summary").digest==expected.dataset.digest and not external,external
+                    assert project.load("summary").digest==expected.dataset.digest
+                    page.locator("#chart-kind").select_option("missingness")
+                    page.locator("#chart").click()
+                    expect(page.locator("#chart-row option")).to_have_count(expected.dataset.row_count)
+                    page.locator("#chart-row-open").click()
+                    expect(page.locator("#row-detail")).to_contain_text(expected.dataset.row_ids[0])
+                    page.on("dialog",lambda dialog:dialog.accept())
+                    with page.expect_download() as downloaded:page.locator("#export").click()
+                    import zipfile
+                    from aetherdata.exports import read_bytes
+                    with zipfile.ZipFile(downloaded.value.path()) as z:
+                        restored=read_bytes(z.read("dataset.arrow"),json.loads(z.read("dataset.arrow.aether.json")))
+                    assert restored.digest==expected.dataset.digest
+                    assert not external,external
                     page.screenshot(path=str(out/"pipeline.png"),full_page=False)
                     browser.close()
             finally:server.shutdown();thread.join()

@@ -156,11 +156,25 @@ class Handler(BaseHTTPRequestHandler):
             from .contracts import Dataset
             row=next(Dataset.from_arrow(d.schema,d.table.slice(i,1),source=d.source,row_ids=[d.row_ids[i]]).rows())
             return {"id":p["id"],"ordinal":i,"cells":{k:wire(v) for k,v in row.items()}}
+        if path=="/api/export":
+            if p.get("confirmed") is not True: raise DataError("Confirm local export")
+            from .exports import export_bytes,read_bytes
+            import io,zipfile
+            d=project.load(p["name"],revision=p.get("revision"))
+            fmt=p["format"];data,meta=export_bytes(d,fmt,spreadsheet=p.get("spreadsheet",False))
+            if meta["profile"]=="lossless":read_bytes(data,meta)
+            side=canonical(meta)
+            if len(data)+len(side)>16*1024**2:raise DataError("Browser export exceeds 16 MiB; use CLI export")
+            sink=io.BytesIO()
+            with zipfile.ZipFile(sink,"w",compression=zipfile.ZIP_STORED) as z:
+                z.writestr("dataset."+fmt,data);z.writestr("dataset."+fmt+".aether.json",side)
+            return {"filename":"aetherdata-export.zip","base64":b64encode(sink.getvalue()).decode("ascii"),"digest":d.digest,"loss":meta["loss"],"profile":meta["profile"]}
         if path=="/api/chart":
             from .visualization import chart_data,render_chart
-            d=project.load(p["name"],revision=p.get("revision"))
+            rev=p.get("revision") or project.head()
+            d=project.load(p["name"],revision=rev)
             chart=chart_data(d,p["kind"],field=p.get("field"),other=p.get("other"),limit=p.get("limit",1000))
-            return {"chart":chart,"svg":b64encode(render_chart(chart,"svg")).decode("ascii")}
+            return {"chart":chart,"revision":rev,"name":p["name"],"svg":b64encode(render_chart(chart,"svg")).decode("ascii")}
         if path in {"/api/page","/api/profile","/api/quality","/api/lineage"}:
             d=project.load(p["name"],revision=p.get("revision"))
             if path=="/api/page": return page(d,p.get("offset",0),p.get("limit",50),p.get("query",""))

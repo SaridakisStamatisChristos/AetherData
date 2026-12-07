@@ -21,6 +21,17 @@ def chart_data(d,kind,*,field=None,other=None,limit=1000):
         p=profile(d)
         if kind=="missingness":
             result["columns"]=[{"field":x["field"],"missing":x["missing"],"observed":x["observed"]} for x in p["columns"]]
+            matrix_limit=min(limit,max(1,100000//len(d.schema.fields)))
+            indices=range(d.row_count)
+            if d.row_count>matrix_limit:
+                import heapq
+                indices=sorted(heapq.nsmallest(matrix_limit,indices,key=lambda i:sha256(d.row_ids[i].encode()).digest()))
+                result["sampled"]=True;result["sampling"]="lowest SHA-256(row_id), original order"
+            indices=list(indices)
+            import pyarrow as pa
+            table=d.table.take(pa.array(indices,type=pa.int64()))
+            masks=[table[f.name].is_null().to_pylist() for f in d.schema.fields]
+            result["matrix"]={"fields":list(d.schema.names),"row_ids":[d.row_ids[i] for i in indices],"missing":[[col[i] for col in masks] for i in range(len(indices))],"full_summary":True}
         elif kind=="correlation":
             result["fields"]=p["correlation_fields"];result["pairs"]=p["correlations"]
         else:
@@ -92,6 +103,14 @@ def render_chart(c,format="svg"):
         elif kind=="missingness":
             cols=c["columns"];x=range(len(cols));obs=[v["observed"] for v in cols]
             ax.bar(x,obs,label="Observed",color="#347e99");ax.bar(x,[v["missing"] for v in cols],bottom=obs,label="Missing",color="#e3a34b");ax.set_xticks(x,[v["field"] for v in cols],rotation=45,ha="right");ax.legend()
+            matrix=c.get("matrix",{})
+            if matrix.get("missing"):
+                from matplotlib.colors import ListedColormap
+                ax.set_position([.1,.62,.85,.25])
+                mx=fig.add_axes([.1,.12,.85,.38])
+                mx.imshow(matrix["missing"],aspect="auto",interpolation="nearest",cmap=ListedColormap(["#347e99","#e3a34b"]),vmin=0,vmax=1)
+                mx.set_xticks(range(len(cols)),matrix["fields"],rotation=45,ha="right",fontsize=7)
+                mx.set_ylabel("Matrix row (sampled)" if c["sampled"] else "Row ordinal")
         elif kind=="correlation":
             import numpy as np
             names=c["fields"]
@@ -104,7 +123,7 @@ def render_chart(c,format="svg"):
                 im=ax.imshow(np.ma.masked_invalid(mat),vmin=-1,vmax=1,cmap="coolwarm")
                 ax.set_xticks(range(n),names,rotation=45,ha="right");ax.set_yticks(range(n),names)
                 for i in range(n):
-                    for j in range(n):ax.text(j,i,"—" if np.isnan(mat[i,j]) else f"{mat[i,j]:.2f}",ha="center",va="center",fontsize=8)
+                    for j in range(n):ax.text(j,i,"—" if np.isnan(mat[i,j]) else f"{mat[i,j]:.2f}\n(n={counts[i,j]})",ha="center",va="center",fontsize=8)
                 fig.colorbar(im,ax=ax,label="Pearson r")
         else:
             pts=c["points"];ys=[_numeric(p["y"]) for p in pts]
