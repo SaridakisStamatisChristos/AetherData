@@ -23,6 +23,8 @@ def test_R9(tmp_path):
     assert graph["complete"] and graph["raw_hashes"]==[sha256(raw).hexdigest()]
     assert graph["nodes"][1]["digest"]==r.dataset.digest
     assert result.dataset.digest==expected.digest
+    assert p.replay_lineage("clean")["source_replay_complete"]
+    assert p.recovery_report()["unpublished_revisions"] and p.head()==after
     out=tmp_path/"replay.zip"
     write_bundle(r.dataset,out,plan=plan,raw=raw,import_spec=spec,confirm_raw=True)
     assert replay_bundle(out)["output_digest"]==expected.digest

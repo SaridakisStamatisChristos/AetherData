@@ -266,6 +266,48 @@ class Project:
         return {"version":1,"root":root,"nodes":list(nodes.values()),"complete":complete,
                 "raw_hashes":sorted({n["raw_hash"] for n in nodes.values() if n["raw_hash"] is not None})}
 
+    def replay_lineage(self,name,*,revision=None,max_nodes=256):
+        from .ingest import ImportSpec,import_bytes
+        from .planner import execute
+        graph=self.lineage_graph(name,revision=revision,max_nodes=max_nodes)
+        if not graph["complete"]:raise DataError("Legacy lineage has no exact parent references")
+        checked={};statuses=[]
+        def replay(ref):
+            key=(ref["revision"],ref["name"])
+            if key in checked:return checked[key]
+            d=self.load(key[1],revision=key[0]);entry=self.manifest(key[0])["datasets"][key[1]]
+            l=entry.get("lineage") or {};parents=l.get("parent_refs",{})
+            mode="normalized_snapshot"
+            if parents:
+                inputs={k:replay(p) for k,p in parents.items()}
+                if "rollback_to" in l:expected=inputs["input"]
+                else:
+                    recipe=l.get("recipe",l);plan=recipe["plan"]
+                    result=execute(inputs.pop("input"),plan,inputs=inputs,quality_rules=recipe.get("quality_rules",recipe.get("rules")))
+                    if result.status!="ok":raise DataError("Lineage plan replay failed")
+                    if l.get("plan_digest") is not None and l["plan_digest"]!=result.plan_digest:raise DataError("Lineage plan digest mismatch")
+                    expected=result.dataset
+                if expected.digest!=d.digest:raise DataError("Lineage semantic replay mismatch")
+                mode="transformation_replay"
+            elif entry["raw"] is not None and "import" in l:
+                expected=import_bytes(self.raw(entry["raw"]),ImportSpec(**l["import"])).dataset
+                if expected.digest!=d.digest:raise DataError("Raw lineage replay mismatch")
+                mode="raw_replay"
+            checked[key]=d;statuses.append({**ref,"verification":mode})
+            return d
+        result=replay(graph["root"])
+        return {"status":"ok","digest":result.digest,"nodes":statuses,"raw_hashes":graph["raw_hashes"],
+                "source_replay_complete":all(x["verification"]!="normalized_snapshot" for x in statuses)}
+
     def recovery_report(self):
-        return {"head": self.head(), "lock_present": self._p("LOCK").exists(),
-                "staged_files": sorted(str(p.relative_to(self.root)) for folder in (self.root,self._p("raw"),self._p("objects"),self._p("revisions")) for p in folder.glob(".stage-*"))}
+        head=self.head();accepted=set();rev=head
+        while rev is not None:
+            if rev in accepted or len(accepted)>=100000:raise DataError("Invalid or oversized revision history")
+            accepted.add(rev);rev=self.manifest(rev)["parent"]
+        orphan=[]
+        for path in self._p("revisions").iterdir():
+            if _HEX.fullmatch(path.name) and path.name not in accepted:
+                if len(orphan)>=10000:raise DataError("Recovery report budget")
+                orphan.append(path.name)
+        return {"head":head,"lock_present":self._p("LOCK").exists(),"unpublished_revisions":sorted(orphan),
+                "staged_files":sorted(str(p.relative_to(self.root)) for folder in (self.root,self._p("raw"),self._p("objects"),self._p("revisions")) for p in folder.glob(".stage-*"))}

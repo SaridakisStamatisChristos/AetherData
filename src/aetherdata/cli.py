@@ -48,6 +48,7 @@ def main(argv=None):
     report=sub.add_parser("report"); report.add_argument("project"); report.add_argument("output"); report.add_argument("--dataset",required=True); report.add_argument("--rules"); report.add_argument("--charts"); report.add_argument("--previous"); report.add_argument("--json",action="store_true")
     bun=sub.add_parser("bundle"); bun.add_argument("project"); bun.add_argument("output"); bun.add_argument("--dataset",required=True); bun.add_argument("--plan"); bun.add_argument("--include-raw",action="store_true"); bun.add_argument("--confirm-private-data",action="store_true"); bun.add_argument("--json",action="store_true")
     replay=sub.add_parser("replay"); replay.add_argument("bundle"); replay.add_argument("--json",action="store_true")
+    lin=sub.add_parser("lineage"); lin.add_argument("project"); lin.add_argument("--dataset",required=True); lin.add_argument("--revision"); lin.add_argument("--replay",action="store_true"); lin.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
@@ -71,6 +72,9 @@ def main(argv=None):
             from .reports import write_report
             p=Project(args.project); rev=p.head(); d=p.load(args.dataset); entry=p.manifest(rev)["datasets"][args.dataset]
             result=write_report(d,args.output,rules=_file(args.rules) if args.rules else [],charts=_file(args.charts) if args.charts else [],previous=p.load(args.dataset,revision=args.previous) if args.previous else None,lineage={"revision":rev,"entry":entry})
+        elif command=="lineage":
+            project=Project(args.project)
+            result=(project.replay_lineage if args.replay else project.lineage_graph)(args.dataset,revision=args.revision)
         elif command=="doctor": result=doctor()
         elif command=="capabilities": result=capabilities()
         elif command=="import":

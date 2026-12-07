@@ -141,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
             result["review"]=review
             if path=="/api/plan-commit":
                 if p.get("confirmed") is not True or p.get("review")!=review: raise DataError("Exact full result review required")
-                result["revision"]=project.commit(p["output"],r.dataset,expected_revision=rev,lineage={"parent_refs":{"input":project.lineage_ref(p["name"],rev),**{k:project.lineage_ref(v,rev) for k,v in p.get("inputs",{}).items()}},"parent":d.digest,"inputs":{k:x.digest for k,x in inputs.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
+                result["revision"]=project.commit(p["output"],r.dataset,expected_revision=rev,lineage={"parent_refs":{"input":project.lineage_ref(p["name"],rev),**{k:project.lineage_ref(v,rev) for k,v in p.get("inputs",{}).items()}},"parent":d.digest,"inputs":{k:x.digest for k,x in inputs.items()},"plan":plan,"quality_rules":rules,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics,"quality":next((x["quality"] for x in r.diagnostics if "quality" in x),None)})
             return result
         if path=="/api/compare":
             return compare(project.load(p["name"],revision=p["left"]),project.load(p["name"],revision=p["right"]),alignment=p["alignment"],keys=p.get("keys"))

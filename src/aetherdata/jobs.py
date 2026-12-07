@@ -25,6 +25,19 @@ class JobManager:
         try:
             for p in self.root.glob("*.json"):
                 r=_json(_read(p,META_LIMIT))
+                if r["status"]=="completed":
+                    # If HEAD publication succeeded but job-record write did not, recover the exact committed revision.
+                    rev=self.project.head();found=None;visited=set()
+                    while rev is not None:
+                        if rev in visited or len(visited)>=100000:raise DataError("Invalid revision history")
+                        visited.add(rev);m=self.project.manifest(rev);entry=m["datasets"].get(r["recipe"]["output"],{})
+                        if (entry.get("lineage") or {}).get("job")==r["id"] and entry.get("digest")==r.get("digest"):found=rev
+                        rev=m["parent"]
+                    if found is not None and r.get("revision")!=found:r["revision"]=found;self._save(r)
+                    try:
+                        if read_envelope(self.root/r["id"]).digest!=r["digest"]:raise DataError("Completed job artifact mismatch")
+                    except (DataError,OSError) as exc:
+                        r.update(status="failed",message=str(exc),progress="artifact verification failed");self._save(r)
                 if r["status"] in {"queued","running","cancel_requested"}:
                     r.update(status="interrupted",message="Previous manager stopped before completion")
                     self._save(r)
@@ -38,7 +51,10 @@ class JobManager:
         _safe(project.root/"jobs"/"MANAGER").unlink(missing_ok=True)
 
     def _path(self,id):return _safe(self.root/(_hex(id)+".json"))
-    def _save(self,r):_atomic(self._path(r["id"]),canonical(r))
+    def _save(self,r):
+        data=canonical(r)
+        if len(data)>META_LIMIT:raise DataError("Job record budget exceeded")
+        _atomic(self._path(r["id"]),data)
     def status(self,id):
         with self.guard:return _json(_read(self._path(id),META_LIMIT))
     def submit(self,p):
@@ -89,7 +105,7 @@ class JobManager:
                         r=self.status(id);r.update(status="cancelled" if ev.is_set() or self.stop.is_set() or result.status=="cancelled" else "failed",progress="not published",message=result.status,diagnostics=list(result.diagnostics));self._save(r)
             except Exception as exc:
                 with self.guard:
-                    r=self.status(id);r.update(status="failed",message=str(exc)[:2048],progress="not published");self._save(r)
+                    r=self.status(id);r.pop("diagnostics",None);r.pop("preview",None);r.update(status="failed",message=str(exc)[:2048],progress="not published");self._save(r)
             finally:
                 with self.guard:self.events.pop(id,None)
                 self.queue.task_done()
@@ -108,4 +124,11 @@ class JobManager:
         with self.guard:
             for ev in self.events.values():ev.set()
         self.thread.join()
+        with self.guard:
+            while True:
+                try:id=self.queue.get_nowait()
+                except Empty:break
+                r=self.status(id)
+                if r["status"]=="queued":r.update(status="interrupted",message="Manager closed",progress="not published");self._save(r)
+                self.events.pop(id,None);self.queue.task_done()
         os.close(self.fd);self.lock.unlink(missing_ok=True)
