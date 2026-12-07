@@ -47,3 +47,13 @@ refresh().catch(e=>report(e.message));
 
 action("chart",async()=>{let r=await api("chart",{...selection(),kind:$("chart-kind").value,field:$("chart-field").value,other:$("chart-other").value||null});$("figure").src="data:image/svg+xml;base64,"+r.svg;$("chart-info").textContent=pretty(r.chart);});
 action("find-row",async()=>{$("row-detail").textContent=pretty(await api("row",{...selection(),id:$("row-id").value}));});
+
+function planPayload(){return {name:$("dataset").value,head:state.head,output:$("output").value,plan:JSON.parse($("plan").value),inputs:JSON.parse($("inputs").value),rules:JSON.parse($("rules").value)};}
+function invalidate(){state.review=null;$("commit").disabled=true;}
+for(const id of ["plan","inputs","output","dataset","rules","revision"])$(id).addEventListener("input",invalidate);
+action("preflight",async()=>{invalidate();$("plan-result").textContent=pretty(await api("preflight",planPayload()));});
+action("plan-preview",async()=>{invalidate();$("plan-result").textContent=pretty(await api("plan-preview",planPayload()));});
+action("review",async()=>{invalidate();let p=planPayload(),r=await api("plan-review",p);$("plan-result").textContent=pretty(r);if(r.status==="ok"){state.review={...p,review:r.review};$("commit").disabled=false;}});
+action("commit",async()=>{if(!state.review)throw Error("Full review required");let r=await api("plan-commit",{...state.review,confirmed:true});invalidate();$("plan-result").textContent=pretty(r);await refresh();});
+action("compare",async()=>{$("comparison").textContent=pretty(await api("compare",{name:$("dataset").value,left:$("left").value,right:$("right").value,alignment:$("alignment").value,keys:JSON.parse($("keys").value)}));});
+action("rollback",async()=>{if(!$("revision").value)throw Error("Enter a historical revision");if(!window.confirm("Restore this dataset as a new immutable revision?"))return;let r=await api("rollback",{...selection(),head:state.head,confirmed:true});$("comparison").textContent=pretty(r);$("revision").value="";invalidate();await refresh();await load();});

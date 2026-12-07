@@ -12,8 +12,8 @@ from .storage import Project,Conflict,RAW_LIMIT,_json
 from .ingest import ImportSpec,import_bytes
 from .profile import profile,wire
 from .quality import validate_quality
-from .catalog import catalog
-from .planner import OP_REGISTRY
+from .catalog import catalog,compare
+from .planner import OP_REGISTRY,validate_plan,execute,preview_plan
 
 BODY_LIMIT=RAW_LIMIT*4//3+8*1024**2
 RESPONSE_LIMIT=32*1024**2
@@ -110,6 +110,33 @@ class Handler(BaseHTTPRequestHandler):
                 if p.get("confirmed") is not True or p.get("digest")!=r.dataset.digest: raise DataError("Confirm exact preview digest")
                 result["revision"]=project.commit(p["name"],r.dataset,expected_revision=p.get("head"),raw_bytes=raw,raw_hash=r.raw_hash,lineage={"import":spec.to_dict(),"rejected":r.rejected,"locations":r.locations})
             return result
+        if path in {"/api/preflight","/api/plan-preview","/api/plan-review","/api/plan-commit"}:
+            rev=p.get("head")
+            if rev!=project.head(): raise Conflict("HEAD changed; refresh and review again")
+            d=project.load(p["name"],revision=rev)
+            inputs={k:project.load(v,revision=rev) for k,v in p.get("inputs",{}).items()}
+            plan=p["plan"]; rules=p.get("rules")
+            if path=="/api/preflight":
+                nodes,last=validate_plan(d.schema,plan,input_schemas={k:v.schema for k,v in inputs.items()})
+                return {"nodes":[{"id":n[0],"inputs":n[1],"op":n[2],"schema":n[4].to_dict()} for n in nodes],"last":last,"input_rows":d.row_count,"budget":"Exact join expansion checked at execution; preview is not a full cardinality guarantee"}
+            if path=="/api/plan-preview":
+                r=preview_plan(d,plan,inputs=inputs)["result"]
+                return {"nonfinal":True,"status":r.status,"diagnostics":r.diagnostics,"after":page(r.dataset) if r.dataset is not None else None}
+            r=execute(d,plan,inputs=inputs,quality_rules=rules)
+            result={"nonfinal":False,"status":r.status,"diagnostics":r.diagnostics,"plan_digest":r.plan_digest,"before":page(d),"after":page(r.dataset) if r.dataset is not None else None}
+            if r.status!="ok": return result
+            review=sha256(canonical([rev,p["name"],p["output"],p.get("inputs",{}),plan,rules,r.dataset.digest])).hexdigest()
+            result["review"]=review
+            if path=="/api/plan-commit":
+                if p.get("confirmed") is not True or p.get("review")!=review: raise DataError("Exact full result review required")
+                result["revision"]=project.commit(p["output"],r.dataset,expected_revision=rev,lineage={"parent":d.digest,"inputs":{k:x.digest for k,x in inputs.items()},"plan":plan,"plan_digest":r.plan_digest,"diagnostics":r.diagnostics})
+            return result
+        if path=="/api/compare":
+            return compare(project.load(p["name"],revision=p["left"]),project.load(p["name"],revision=p["right"]),alignment=p["alignment"],keys=p.get("keys"))
+        if path=="/api/rollback":
+            if p.get("confirmed") is not True: raise DataError("Explicit rollback confirmation required")
+            d=project.load(p["name"],revision=p["revision"])
+            return {"revision":project.commit(p["name"],d,expected_revision=p.get("head"),lineage={"rollback_to":p["revision"],"digest":d.digest})}
         if path=="/api/row":
             d=project.load(p["name"],revision=p.get("revision"))
             try: i=d.row_ids.index(p["id"])
