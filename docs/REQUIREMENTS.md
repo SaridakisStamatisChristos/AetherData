@@ -1,41 +1,41 @@
 # AetherData requirement and evidence register
 
-**Native matrix: 4/4 green. Strict requirement closure: incomplete.** Every original implementation and acceptance clause is retained verbatim in `requirements.json`. All 30 A–F packages have implementation or qualification evidence; individual residual gaps are not waived by green CI. All G–L remain OPEN, frozen and unexecuted.
+Closure candidate `218b4f09eef547872de230b7bb273e6ecf5c1adc`: scoped suite successful. Final native and new full-scale benchmark evidence pending. Original implementation and acceptance clauses remain in `requirements.json`. Status CLOSURE_SCOPED_PASS is not full individual acceptance certification. G–L remain frozen.
 
-Candidate: `f700812b7a7ef29e3a3ed1f0557e109b34de71a6`. [Native CI](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47910676288). [Artifact integrity register](evidence/native-qualification.json).
+[Scoped CI](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239) · [Native F5](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317201) · [F4 benchmark](https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663)
 
-| ID | Status | Residual acceptance obligation |
+| ID | Status | Closure evidence and residual boundaries |
 |---|---|---|
-| A1 | IMPLEMENTED_PARTIAL_EVIDENCE | All four fresh wheel installations, pip checks, doctor and installed CLI passed; unsupported Python rejection is defined by Requires-Python, not independently exercised against a third interpreter. |
-| A2 | IMPLEMENTED_PARTIAL_EVIDENCE | Randomized typed-table coverage is not exhaustive; field annotations and multiple candidate-key contracts are not fully represented. |
-| A3 | IMPLEMENTED_PARTIAL_EVIDENCE | Concurrent CAS and injected pre-publish fault exercised; native path alias, symlink, crash-restart and version-migration cases not comprehensively qualified. |
-| A4 | IMPLEMENTED_PARTIAL_EVIDENCE | Exhaustive expression operator/type and divide-by-zero policy evidence incomplete. |
-| A5 | IMPLEMENTED_PARTIAL_EVIDENCE | Native SDK/CLI and 36 installed gallery examples passed in all four cells; explicit third-party process-level air gap is outside the tested guard boundary. |
-| B1 | IMPLEMENTED_PARTIAL_EVIDENCE | Full preview-vs-parse and rejected source mapping equivalence not exhaustively demonstrated. |
-| B2 | IMPLEMENTED_PARTIAL_EVIDENCE | Compressed/dictionary IPC rejected rather than admitted; independent native decoder hard-memory containment and comprehensive malformed-metadata evidence unresolved. |
-| B3 | IMPLEMENTED_PARTIAL_EVIDENCE | R1/R2 and independent numerical oracles present; explicit positive-correlation and categorical tie fixtures not individually evidenced. |
-| B4 | IMPLEMENTED_PARTIAL_EVIDENCE | Full independent scalar enumeration of all rule boundaries and budgets not evidenced. |
-| B5 | IMPLEMENTED_PARTIAL_EVIDENCE | Explicit comparisons implemented; comprehensive reordered/schema-drift/restart matrix and exported report evidence incomplete. |
-| C1 | IMPLEMENTED_PARTIAL_EVIDENCE | Randomized independent multi-operation plan oracle coverage incomplete. |
-| C2 | IMPLEMENTED_PARTIAL_EVIDENCE | Fit and masks tested; all requested no-op, persistence and invalid group/order combinations not independently evidenced. |
-| C3 | IMPLEMENTED_PARTIAL_EVIDENCE | R4 and independent small nested-loop oracles implemented; complete empty-schema/type-unit pair matrix not separately evidenced. |
-| C4 | IMPLEMENTED_PARTIAL_EVIDENCE | Exact grouping and reshaping implemented; full original row-identity/order inverse proof and independent per-group reference matrix incomplete. |
-| C5 | IMPLEMENTED_PARTIAL_EVIDENCE | Cache and quality failure tested; complete cache corruption/cancellation/restart and operator schema conformance not independently established. |
-| D1 | IMPLEMENTED_PARTIAL_EVIDENCE | Finite audited registry; all roundtrip tolerance, currency and heterogeneous aggregation cases not independently mapped. |
-| D2 | IMPLEMENTED_PARTIAL_EVIDENCE | Fixed UTC and calendar bins supported, unsupported calendar modes rejected; all calendar boundaries and independent bin fixtures not fully qualified. |
-| D3 | IMPLEMENTED_PARTIAL_EVIDENCE | R7 reference and train-only fit; comprehensive causal perturbation, partition and independent rolling-loop suite incomplete. |
-| D4 | IMPLEMENTED_PARTIAL_EVIDENCE | R8 and sidecar parity implemented; all filesystem/sidecar fault cases not individually exercised. |
-| D5 | IMPLEMENTED_PARTIAL_EVIDENCE | Independent consumer reads Arrow and metadata but does not independently recompute the full semantic digest; complete neutral schema consumer cases pending. |
-| E1 | IMPLEMENTED_PARTIAL_EVIDENCE | Real browser smoke passed all four native cells; comprehensive accessibility and keyboard audit remains open. |
-| E2 | IMPLEMENTED_PARTIAL_EVIDENCE | Actual figures and browser screenshots generated and preserved; full row-level missingness matrix and linked selection remain open. |
-| E3 | IMPLEMENTED_PARTIAL_EVIDENCE | Validated editable JSON plan, reviewed commit; complete keyboard workflow and UI resource estimate evidence incomplete. |
-| E4 | IMPLEMENTED_PARTIAL_EVIDENCE | Bounded threaded worker and cooperative cancellation; no hard native-call interruption or process isolation; comprehensive native fault/kill and restart proof unresolved. |
-| E5 | IMPLEMENTED_PARTIAL_EVIDENCE | All 36 gallery entries executed via installed CLI per native cell; individual example report/figure links and adversarial no-commit fixtures not complete for every entry. |
-| F1 | IMPLEMENTED_PARTIAL_EVIDENCE | Offline report implemented; full report browser/no-network and all-null/empty chart independent coverage incomplete. |
-| F2 | IMPLEMENTED_PARTIAL_EVIDENCE | Raw-to-digest replay and traversal test; all malicious ZIP/interrupt/migration branches not independently exercised. |
-| F3 | IMPLEMENTED_PARTIAL_EVIDENCE | Independent scalar/NumPy checks and retained counterexamples; full failure-branch and hard-anchor evidence coverage remains incomplete. |
-| F4 | IMPLEMENTED_PARTIAL_EVIDENCE | Full-scale workloads and three measured repetitions observed; actual graphical README, MIT license, notices and native dependency inventories committed. Equivalent timed end-to-end baselines and Python allocation peak remain incomplete; benchmark predates Windows handle-mode correction. |
-| F5 | GATE_EXECUTED_WITH_OPEN_ACCEPTANCE | Four exact-SHA native cells passed 61 tests and 36 gallery entries each; independently downloaded all four artifacts and verified ZIP SHA-256 and 32 internal file hashes per archive. Gate executed with unresolved individual acceptance deviations; not authorized or certified as release-complete. |
+| A1 | CLOSURE_SCOPED_PASS | Fresh installed-wheel diagnostic is gated; unsupported Python bounded by Requires-Python; no third interpreter executed. |
+| A2 | CLOSURE_SCOPED_PASS | Candidate keys and dataset annotations/version now represented and checked; canonical and independent typed fixtures passed scoped suite. |
+| A3 | CLOSURE_SCOPED_PASS | Actual job-process interruption, future revision rejection, reserved names, POSIX symlink, raw replay and unpublished revision recovery added. |
+| A4 | CLOSURE_SCOPED_PASS | Underflow now fails explicitly; divide-by-zero and failure-dependent diagnostics checked; exhaustive operator/type combinations not claimed. |
+| A5 | CLOSURE_SCOPED_PASS | SDK/CLI digest checks preserved; offline qualification guard is not an OS-level air gap. |
+| B1 | CLOSURE_SCOPED_PASS | Preview/full digest, raw hash, row IDs, rejection reasons and source locations verified. |
+| B2 | CLOSURE_SCOPED_PASS | Preflight compressed logical size and decoded batch caps; unsupported dictionary/compressed IPC rejected. No OS-level native decoder hard memory isolation. |
+| B3 | CLOSURE_SCOPED_PASS | Independent scalar moments, positive correlation, category ties and DST-instant distinctions added. |
+| B4 | CLOSURE_SCOPED_PASS | Independent boundary and unknown-policy enumeration; rule definition included in diagnostics. Full rule cross-product not claimed. |
+| B5 | CLOSURE_SCOPED_PASS | Schema drift metadata extended and explicit drift JSON export implemented. Full reorder/type/restart and CLI-output matrix not separately exercised. |
+| C1 | CLOSURE_SCOPED_PASS | Seeded independent filter/derive/stable-sort oracle; integer/decimal and unit failures covered. |
+| C2 | CLOSURE_SCOPED_PASS | No-op and all-null fit plus immutable lineage/raw reconstruction checked. |
+| C3 | CLOSURE_SCOPED_PASS | Independent randomized join enumerator and empty/type-unit conflict fixtures; expansion bounded before materialization. |
+| C4 | CLOSURE_SCOPED_PASS | Exact scalar aggregates and R10 end-to-end comparison; melt/pivot values/order tested, new derived IDs are not original IDs. |
+| C5 | CLOSURE_SCOPED_PASS | Cache diagnostics checksum, dependency invalidation, preflight row estimates, stale-head safeguards and lineage replay; bounded cache process-local. |
+| D1 | CLOSURE_SCOPED_PASS | Inverse units, explicit ratio conversion, temperature and exact decimal roundtrip plus divide-zero tests. |
+| D2 | CLOSURE_SCOPED_PASS | Leap day, month, elapsed gaps and independent R10 bin counts; timezone policy explicit. |
+| D3 | CLOSURE_SCOPED_PASS | Independent rolling loop, future perturbation, causal flag, deterministic disjoint split and zero/empty guard. |
+| D4 | CLOSURE_SCOPED_PASS | External Arrow and Parquet checks including negative epoch, binary, uint64, decimal; missing sidecar and archive faults tested. |
+| D5 | CLOSURE_SCOPED_PASS | Standalone stdlib/PyArrow consumer independently recomputes semantic digest and checks exact values/split/time metadata. |
+| E1 | CLOSURE_SCOPED_PASS | Browser import/raw preview, keyboard preflight, origin/token rejection and escaped data; full accessibility audit not performed. |
+| E2 | CLOSURE_SCOPED_PASS | Row-level missing mask matrix, deterministic sample with full summary, row selector drill-down, exact chart artifacts. |
+| E3 | CLOSURE_SCOPED_PASS | Preflight conservative row bounds, explicit full review and edit invalidation; browser representative successful pipeline, not every failure in browser. |
+| E4 | CLOSURE_SCOPED_PASS | Real interrupted subprocess recovery, durable completed record reconciliation, deterministic cancellation; native calls cooperative not forcibly interruptible. |
+| E5 | CLOSURE_SCOPED_PASS | All 36 gallery entries now produce per-example report or diagnostic-only artifacts via installed CLI; native export/reimport is tested. |
+| F1 | CLOSURE_SCOPED_PASS | All-null and empty reports, exact artifact parity, inert HTML and offline browser report loading. |
+| F2 | CLOSURE_SCOPED_PASS | Strict exact archive members, external raw hash reference, duplicate/symlink/oversize/version/hash/compression rejection and injected publication failure. |
+| F3 | CLOSURE_SCOPED_PASS | R1–R10, independent numerical and relational oracles, new counterexamples; no claim of exhaustive failure-branch coverage. |
+| F4 | QUALIFICATION_PENDING | Full-scale new run includes tracemalloc outside timings and digest-matched Arrow/Polars/scalar baselines. Final raw evidence pending. |
+| F5 | QUALIFICATION_PENDING | New exact-candidate native run in progress. Prior successful matrix remains historical; do not certify new SHA until observed. |
 | G1 | OPEN | Frozen: not authorized |
 | G2 | OPEN | Frozen: not authorized |
 | G3 | OPEN | Frozen: not authorized |

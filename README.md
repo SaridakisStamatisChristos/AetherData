@@ -2,7 +2,7 @@
 
 **Local-first scientific data engineering workstation** · typed data · immutable revisions · deterministic transformations
 
-> Native matrix green (4/4); strict individual acceptance remains incomplete. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
+> Previous native matrix green (4/4); closure candidate has passed scoped CI, with new native and benchmark qualification in progress. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
 
 ![Actual AetherData workbench, captured by Playwright on Ubuntu](docs/evidence/visuals/workbench.png)
 
@@ -67,7 +67,7 @@ aetherdata serve ./project
 
 The gallery contains 36 deterministic examples covering ingest, quality, transformations, relational operations, units, temporal preparation, export and replay. The browser binds to loopback; explicitly confirm schema and null handling before import and review a plan before committing a revision. SDK and CLI share the same engine. The [master handoff](docs/MASTER_HANDOFF_V1.md) provides the original scope.
 
-## Observed benchmark evidence
+## Historical observed benchmark evidence
 
 Ubuntu 24.04 hosted runner; Python 3.11; fixed seed, one warmup, three measured repetitions, parity assertions. These timings are medians, not throughput promises or equivalent speedup claims.
 

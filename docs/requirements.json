@@ -5,11 +5,12 @@
     "dependencies": "none.  ",
     "implementation": "src-layout package, Python 3.11/3.12, qualified direct constraints and lock/inventory policy; capability registry and doctor including Arrow/Polars versions, threading and optional capabilities. Minimal synthetic diagnostic dataset. Native wheel build, clean install and CLI entry points. No ecosystem or cloud dependency. Establish AGENTS.md, CLAUDE.md, requirement ledger and checkpoint.  ",
     "acceptance": "installed wheel imported from fresh venv; SDK/CLI diagnostic returns typed schema and count; native matrix exercised at F5. Inspect manifests for forbidden ecosystem dependencies; reject unsupported Python with actionable diagnostic. Offline runtime after dependency acquisition. Record dependency versions, install commands and notices. No pretending source checkout equals wheel installation.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "pyproject.toml",
       "src/aetherdata/foundation.py",
-      "tests/test_foundation.py"
+      "tests/test_foundation.py",
+      "scripts/qualify.py"
     ],
     "evidence": [
       {
@@ -27,9 +28,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "All four fresh wheel installations, pip checks, doctor and installed CLI passed; unsupported Python rejection is defined by Requires-Python, not independently exercised against a third interpreter."
+    "next": "Fresh installed-wheel diagnostic is gated; unsupported Python bounded by Requires-Python; no third interpreter executed."
   },
   {
     "id": "A2",
@@ -37,11 +46,12 @@
     "dependencies": "A1.  ",
     "implementation": "typed fields, units, category/time/key metadata, Arrow representation and strict validation of values and nullability; stable IDs; canonical logical hashing independent of chunk boundaries; bounded plan and result schema. Reject duplicate names/keys, unsupported nested/extensions, unknown fields, bool-as-int, float nonfinite and unrepresentable decimal/timestamp. Explicit conversion only.  ",
     "acceptance": "int64 max/min, uint64 max, decimal 0.1 exact, empty UTF-8, null vs false, Unicode variants and timezone roundtrip. Same logical rows/schema with two chunk layouts hash equally; one-bit valid value or unit/order/identity change changes digest. Test invalid values and schema versions; property tests on small typed tables. Schema serialization does not erase logical nullability or category domains.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/contracts.py",
       "tests/test_contracts.py",
-      "tests/test_independent_oracles.py"
+      "tests/test_independent_oracles.py",
+      "tests/test_schema_closure.py"
     ],
     "evidence": [
       {
@@ -59,9 +69,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Randomized typed-table coverage is not exhaustive; field annotations and multiple candidate-key contracts are not fully represented."
+    "next": "Candidate keys and dataset annotations/version now represented and checked; canonical and independent typed fixtures passed scoped suite."
   },
   {
     "id": "A3",
@@ -69,10 +87,12 @@
     "dependencies": "A2.  ",
     "implementation": "staged bounded import, raw content hashes, artifact files with checksums, versioned project manifests, expected-revision atomic commits, raw/normalized distinction, locks, recovery and migration dispatch. Original source never overwritten.  ",
     "acceptance": "byte-identical raw roundtrip, tampered manifest/artifact rejection, symlink/traversal rejection, concurrent expected-head writers exactly one accepted, simulated pre-replace crash leaves prior HEAD readable, reopen recovers completed snapshot and marks incomplete transaction, unsupported future schema fails without modifying data. Test Windows path aliases/reserved names and POSIX links where supported.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/storage.py",
-      "tests/test_storage.py"
+      "tests/test_storage.py",
+      "tests/test_closure_recovery.py",
+      "tests/test_reference_r9_r10.py"
     ],
     "evidence": [
       {
@@ -90,9 +110,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Concurrent CAS and injected pre-publish fault exercised; native path alias, symlink, crash-restart and version-migration cases not comprehensively qualified."
+    "next": "Actual job-process interruption, future revision rejection, reserved names, POSIX symlink, raw replay and unpublished revision recovery added."
   },
   {
     "id": "A4",
@@ -100,12 +128,14 @@
     "dependencies": "A2,A3.  ",
     "implementation": "bounded typed expression AST, static type/unit checking, allowlist registry, plan validation and topological scheduling; cancellation hooks, failure taxonomy and deterministic semantic result digest. Checked scalar arithmetic including integer overflow and decimal scale; null propagation and three-valued predicates. Resource preflight and dependency version recording.  ",
     "acceptance": "truth-table exhaustive tests, arithmetic and overflow against Python int/Decimal, divide-by-zero policy, incompatible dimensions, invalid field reference, cycle, excessive depth and forbidden expression injection rejected. Plan deterministic replay; failed node cannot publish downstream artifact. Schema predicted equals actual schema, including empty dataset; immutable input hash unchanged.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/expressions.py",
       "src/aetherdata/planner.py",
       "tests/test_expressions.py",
-      "tests/test_dag.py"
+      "tests/test_dag.py",
+      "tests/test_closure_integrity.py",
+      "tests/test_closure_scientific.py"
     ],
     "evidence": [
       {
@@ -123,9 +153,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Exhaustive expression operator/type and divide-by-zero policy evidence incomplete."
+    "next": "Underflow now fails explicitly; divide-by-zero and failure-dependent diagnostics checked; exhaustive operator/type combinations not claimed."
   },
   {
     "id": "A5",
@@ -133,10 +171,11 @@
     "dependencies": "A1–A4.  ",
     "implementation": "typed SDK and CLI registry/doctor/import/inspect/validate/plan/run; user-facing diagnostics and stable machine-readable results, documented examples and fixture project. No independent CLI transformation implementation.  ",
     "acceptance": "SDK/CLI same import and operation digest, CLI nonzero exit on invalid input, no partial accepted artifact, clean-wheel import and offline fixture execution. Test spaces/Unicode in local paths, Windows and Ubuntu path handling at F5. Record reproducible commands.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/cli.py",
-      "tests/test_cli.py"
+      "tests/test_cli.py",
+      "scripts/qualify.py"
     ],
     "evidence": [
       {
@@ -154,9 +193,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Native SDK/CLI and 36 installed gallery examples passed in all four cells; explicit third-party process-level air gap is outside the tested guard boundary."
+    "next": "SDK/CLI digest checks preserved; offline qualification guard is not an OS-level air gap."
   },
   {
     "id": "B1",
@@ -164,11 +211,12 @@
     "dependencies": "A5.  ",
     "implementation": "strict dialect/encoding schema mapping, bounded preview, quoted delimiters/newlines, escaped quotes, BOM, missing tokens, numeric decimal/grouping, explicit dates, duplicate headers, rejected records and error policy. Streaming or bounded read, raw original hash and row locations. No guessing conversion from data samples without user confirmation.  ",
     "acceptance": "UTF-8 BOM fixture, CRLF/LF, embedded newline and quote, empty string vs null sentinel, leading-zero ID, decimal comma with semicolon, int64 overflow, malformed rows, invalid encoding, duplicate header. `reject_all` no revision; `quarantine_rows` counts parsed + rejected = logical records and preserves reasons. Preview mapping equals full parse. No implicit date locale.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/ingest.py",
       "tests/test_ingest.py",
-      "tests/test_cli.py"
+      "tests/test_cli.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -186,9 +234,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Full preview-vs-parse and rejected source mapping equivalence not exhaustively demonstrated."
+    "next": "Preview/full digest, raw hash, row IDs, rejection reasons and source locations verified."
   },
   {
     "id": "B2",
@@ -196,11 +252,12 @@
     "dependencies": "B1.  ",
     "implementation": "local Arrow IPC file/stream and Parquet single-file reader with metadata/row-group preflight and explicit supported types; bounded flat JSONL parser rejecting duplicate keys, nonfinite values, unsupported nested values and inconsistent schema. Import Arrow nullability, decimal, binary, timestamps and categories faithfully or explicitly reject unsupported conversion. No arbitrary extension execution or remote file references.  ",
     "acceptance": "independent PyArrow fixture roundtrip values/schema, compressed-size vs logical budget rejection, unsupported extension/nested field and malformed metadata errors, decimal precision and timestamps including negative epoch, JSONL duplicate field and overflow rejection. Compare equivalent normalized datasets with values-only digest, retaining distinct original provenance. Do not compare byte hashes of different formats as semantic identity.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/interchange.py",
       "tests/test_interchange.py",
-      "tests/test_exports.py"
+      "tests/test_exports.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -215,9 +272,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Compressed/dictionary IPC rejected rather than admitted; independent native decoder hard-memory containment and comprehensive malformed-metadata evidence unresolved."
+    "next": "Preflight compressed logical size and decoded batch caps; unsupported dictionary/compressed IPC rejected. No OS-level native decoder hard memory isolation."
   },
   {
     "id": "B3",
@@ -225,11 +290,12 @@
     "dependencies": "B1,B2.  ",
     "implementation": "per-column counts, null fraction, distinct counts, min/max, mean, variance, standard deviation, exact quantiles, histogram with explicit edges, categorical frequencies and pairwise numeric correlation (bounded number of fields). Stable algorithm and recorded observed counts; finite and all-null handling. UI plot data derives from profile.  ",
     "acceptance": "fixture R1 exact counts/quantiles, R2 cancellation/large values, constant/all-null/empty columns; histogram count conservation with edge inclusion, category ties deterministic; Pearson known ±1, zero variance undefined and pairwise n visible. Compare stable formulas to independent Decimal or NumPy/SciPy oracle, not wrapper parity alone. No automatic normality or causal claims.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/profile.py",
       "tests/test_profile.py",
-      "tests/test_independent_oracles.py"
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -244,9 +310,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "R1/R2 and independent numerical oracles present; explicit positive-correlation and categorical tie fixtures not individually evidenced."
+    "next": "Independent scalar moments, positive correlation, category ties and DST-instant distinctions added."
   },
   {
     "id": "B4",
@@ -254,10 +328,11 @@
     "dependencies": "B3.  ",
     "implementation": "explicit nonnull, uniqueness, key, range, category, pattern (bounded safe subset), monotonicity/time regularity, referential integrity and row-level cross-field rule constraints. Severity, unknown handling, rule version, counts and bounded example row IDs; quality report separates failed constraints from parse failure. Advisory robust outlier flags using IQR/MAD with recorded definition and zero-spread handling. Never automatically delete anomaly.  ",
     "acceptance": "composite uniqueness with declared null semantics, duplicate rows and keys distinct, missing foreign keys, boundary equality, outlier labels not removals, failed rule leaves dataset unchanged; deterministic counts match independent scalar enumeration. Reject invalid or malicious pattern and unbounded rule budgets. Blocking vs advisory rule policy explicit.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/quality.py",
-      "tests/test_quality.py"
+      "tests/test_quality.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -272,9 +347,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Full independent scalar enumeration of all rule boundaries and budgets not evidenced."
+    "next": "Independent boundary and unknown-policy enumeration; rule definition included in diagnostics. Full rule cross-product not claimed."
   },
   {
     "id": "B5",
@@ -282,10 +365,11 @@
     "dependencies": "B1–B4.  ",
     "implementation": "local catalog of named snapshots, source/license, metadata and quality status, schema diff (added/removed/type/nullability/units/category/time), row-count drift and bounded value-level comparison by explicitly declared unique key. No implicit row alignment. Search/paginate metadata and dataset preview; import and profile reproducible independently of filename.  ",
     "acceptance": "compare reordered fields and rows with documented exact vs key-aligned semantics, added field, type narrowing, unit mismatch and duplicate key refusal; identical snapshot report zero differences. Import repeat with same plan preserves normalized hash. Export drift report with exact counts and bounded example IDs. Catalog reload after restart retains versions and lineage.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/catalog.py",
-      "tests/test_catalog.py"
+      "tests/test_catalog.py",
+      "src/aetherdata/cli.py"
     ],
     "evidence": [
       {
@@ -300,9 +384,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Explicit comparisons implemented; comprehensive reordered/schema-drift/restart matrix and exported report evidence incomplete."
+    "next": "Schema drift metadata extended and explicit drift JSON export implemented. Full reorder/type/restart and CLI-output matrix not separately exercised."
   },
   {
     "id": "C1",
@@ -310,12 +402,13 @@
     "dependencies": "A5,B5.  ",
     "implementation": "projection, explicit rename, typed cast, filter, stable sort with null placement, derive AST expressions, conditional, coalesce, string trim/case/prefix, explicit unit conversion and categorical recoding. Preserve row IDs/order except declared sort. Show before/after schema and dropped row counts.  ",
     "acceptance": "null truth-table filter, stable tied sorting and null placement, cast failure counts, decimal scale changes and rounding, no wrap at integer bounds, leading-zero ID preserved unless explicit cast; temperature and dimension conversion fixture R3, incompatible units rejected. Compare small randomized plans with independent scalar oracle; no arbitrary script execution.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/transforms.py",
       "src/aetherdata/expressions.py",
       "tests/test_transforms.py",
-      "tests/test_expressions.py"
+      "tests/test_expressions.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -333,9 +426,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Randomized independent multi-operation plan oracle coverage incomplete."
+    "next": "Seeded independent filter/derive/stable-sort oracle; integer/decimal and unit failures covered."
   },
   {
     "id": "C2",
@@ -343,11 +444,13 @@
     "dependencies": "C1.  ",
     "implementation": "explicit drop-null subset, constant fill, bounded forward fill by entity/order/limit, numeric mean/median fit and apply with stored fit artifact, duplicate detection and deterministic keep-first/last policy on declared key or full row. Annotate imputed values and parent lineage. Preview changes and quarantine/error reasons; preserve original nulls in prior snapshot.  ",
     "acceptance": "no-op clean preserves values, fill count and mask exact, all-null fit fails, duplicates with null handling and tie order verified; train-only fit fixture R7 unchanged when holdout perturbed. Invalid group/time order rejected; no hidden fill or extrapolation. Reopening original snapshot shows original observations unchanged.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/cleaning.py",
       "tests/test_cleaning.py",
-      "tests/test_preprocess.py"
+      "tests/test_preprocess.py",
+      "tests/test_closure_scientific.py",
+      "tests/test_reference_r9_r10.py"
     ],
     "evidence": [
       {
@@ -365,9 +468,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Fit and masks tested; all requested no-op, persistence and invalid group/order combinations not independently evidenced."
+    "next": "No-op and all-null fit plus immutable lineage/raw reconstruction checked."
   },
   {
     "id": "C3",
@@ -375,11 +486,12 @@
     "dependencies": "C1,C2.  ",
     "implementation": "inner/left/right/full outer and semi/anti equijoins, explicit key mapping and cardinality contract (1:1, 1:m, m:1, m:m opt-in), null match policy default never, collision resolution and deterministic output order. Union/append requires compatible schema and explicit conversions. Preflight output cardinality, preserve row-level parent identity. No cross joins in core.  ",
     "acceptance": "R4 duplicates and unmatched/null keys; exact count formula for each join; fail declared m:1 on duplicated right; many-to-many over budget rejected before materialization; incompatible units/key types rejected; independently enumerate small tables with repeated keys and nulls; input order and output identities deterministic, schema correct on empty results. No silent loss of left rows or conflation of unknown keys.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/joins.py",
       "tests/test_joins.py",
-      "tests/test_independent_oracles.py"
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -397,9 +509,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "R4 and independent small nested-loop oracles implemented; complete empty-schema/type-unit pair matrix not separately evidenced."
+    "next": "Independent randomized join enumerator and empty/type-unit conflict fixtures; expansion bounded before materialization."
   },
   {
     "id": "C4",
@@ -407,10 +527,11 @@
     "dependencies": "C3.  ",
     "implementation": "group-by count rows/count nonnull, sum/min/max/mean/sample variance, exact median/quantiles within budget, explicit null-group policy, wide-to-long and pivot with duplicate-cell policy (reject default, explicit aggregation alternative), deterministic labels/order and unit propagation. Preserve group lineage and conservation checks when algebraically appropriate.  ",
     "acceptance": "R5 grouped sums/counts and null groups; all-null sum undefined by default, not zero; independent per-group scalar reduction; mean not average of group means without weighting; pivot duplicate rejected; lossless supported pivot/melt inverse under unique keys and homogeneous types/units with explicit original ordering; incompatible field types/units rejected; preflight wide-column limit. Distinguish row-count vs observed-count.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/reshape.py",
-      "tests/test_reshape.py"
+      "tests/test_reshape.py",
+      "tests/test_reference_r9_r10.py"
     ],
     "evidence": [
       {
@@ -428,9 +549,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Exact grouping and reshaping implemented; full original row-identity/order inverse proof and independent per-group reference matrix incomplete."
+    "next": "Exact scalar aggregates and R10 end-to-end comparison; melt/pivot values/order tested, new derived IDs are not original IDs."
   },
   {
     "id": "C5",
@@ -438,12 +567,14 @@
     "dependencies": "C1–C4.  ",
     "implementation": "validated multi-input plan, intermediate artifact caching by semantic plan/input identity, explicit invalidation, topological evaluation and preview sample labeled nonfinal. Output only after required quality gates; branch revisions, compare output schema/data and reconstruct dependency lineage. Cancel before publish; no partial success promotion.  ",
     "acceptance": "equivalent DAG replay with same settings and seed yields same semantic output; change one parent invalidates dependent cache but not unrelated node; stale revision conflict, cache tampering, failed intermediate and cancellation retain original HEAD; cycle and resource-limit plans reject; every admitted operator has registry schema/docs and an executable example. Prove deterministic ordering on repeated runs; no claimed algebraic optimization if semantic equivalence not tested.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/planner.py",
       "src/aetherdata/gallery.py",
       "tests/test_dag.py",
-      "tests/test_gallery.py"
+      "tests/test_gallery.py",
+      "tests/test_reference_r9_r10.py",
+      "tests/test_closure_recovery.py"
     ],
     "evidence": [
       {
@@ -461,9 +592,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Cache and quality failure tested; complete cache corruption/cancellation/restart and operator schema conformance not independently established."
+    "next": "Cache diagnostics checksum, dependency invalidation, preflight row estimates, stale-head safeguards and lineage replay; bounded cache process-local."
   },
   {
     "id": "D1",
@@ -471,11 +610,12 @@
     "dependencies": "C5.  ",
     "implementation": "bounded versioned registry, dimension/scale/offset validation, explicit absolute vs difference temperature, derived unit propagation, dataset role and intensive/extensive metadata. Unit-aware arithmetic, comparisons, joins, aggregation and unit conversion operations. No currency-rate fabrication. Audit every admitted unit-related operation, not just standalone converter.  ",
     "acceptance": "R3 metre/centimetre, °C/K and differences, dimensional multiplication/division and ratio/log rules; reject ambiguous unknown-unit combination, two absolute temperatures added, percent/ratio mismatch until conversion, incompatible currency/nominal basis; numerical conversion roundtrip within declared tolerance, metadata exact. Unit registry revision included in digest. Test unit-aware joins and heterogeneous aggregation rejection.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/units.py",
       "tests/test_units.py",
-      "tests/test_joins.py"
+      "tests/test_joins.py",
+      "tests/test_closure_scientific.py"
     ],
     "evidence": [
       {
@@ -493,9 +633,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Finite audited registry; all roundtrip tolerance, currency and heterogeneous aggregation cases not independently mapped."
+    "next": "Inverse units, explicit ratio conversion, temperature and exact decimal roundtrip plus divide-zero tests."
   },
   {
     "id": "D2",
@@ -503,12 +651,14 @@
     "dependencies": "C5,D1.  ",
     "implementation": "declared date/timestamp/entity keys, timezone localization with explicit DST policy, ordered unique observations, fixed UTC interval and date calendar bins, resample sum/count/mean/last with declared anchor/closure/label, missing-bin retention and elapsed-time gap diagnostics. Preserve timestamps and source lineage.  ",
     "acceptance": "R6 bin boundaries and missing interval, leap day/month transition, DST ambiguous/nonexistent fixture, naive/aware mismatch and duplicates rejected; exact UTC epoch microseconds and timezone metadata roundtrip on both OS; independently enumerate bins; sum/count conservation for appropriate extensive inputs; no default fill. Reject unsupported calendar options instead of guessed behavior.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/temporal.py",
       "tests/test_temporal.py",
       "tests/test_ingest.py",
-      "tests/test_independent_oracles.py"
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_scientific.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -526,9 +676,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Fixed UTC and calendar bins supported, unsupported calendar modes rejected; all calendar boundaries and independent bin fixtures not fully qualified."
+    "next": "Leap day, month, elapsed gaps and independent R10 bin counts; timezone policy explicit."
   },
   {
     "id": "D3",
@@ -536,11 +694,12 @@
     "dependencies": "D2,C2.  ",
     "implementation": "bounded linear interpolation with max gap, no extrapolation, per-entity forward fill, lag/difference/rolling descriptive operations with explicit alignment/window/min periods, deterministic row-ID hash split with seed, time cutoff split and fitted mean/median/standardization artifacts on training subset. No forecasting estimator or model fitting beyond preprocessing.  ",
     "acceptance": "R7 interpolation endpoints, long-gap preserved, null window policy and lag group isolation; future perturbation never changes causal lag/rolling or fitted train parameters; zero variance standardization explicit failure/declared convention, empty train/test refusal; deterministic split replay and disjoint/exhaustive partitions. Centered windows marked noncausal; no leakage-safe claim for arbitrary user plan. Compare independent loop implementation.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/preprocess.py",
       "tests/test_preprocess.py",
-      "tests/test_cleaning.py"
+      "tests/test_cleaning.py",
+      "tests/test_closure_scientific.py"
     ],
     "evidence": [
       {
@@ -558,9 +717,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "R7 reference and train-only fit; comprehensive causal perturbation, partition and independent rolling-loop suite incomplete."
+    "next": "Independent rolling loop, future perturbation, causal flag, deterministic disjoint split and zero/empty guard."
   },
   {
     "id": "D4",
@@ -568,11 +735,12 @@
     "dependencies": "B2,C5,D1,D2,D3.  ",
     "implementation": "canonical Arrow/Parquet exports and JSONL/CSV/TSV supported scalar subsets; schema/unit/time/row-ID sidecar, loss policy `reject` default or explicit lossy report. Null-token collision escaping with reversible sidecar rules; decimal/timestamp exact encoding; binary CSV unsupported by default. Safe spreadsheet profile distinct from lossless mode; formula-like strings escaped with visible change report. Atomic output and hash verification.  ",
     "acceptance": "R8 mixed typed dataset through Parquet/IPC and supported CSV sidecar; null/empty distinction, decimal and uint64 exact, negative epoch, Unicode/quotes/newlines and formula-like text. External reader confirms file validity; reimport semantic parity including metadata and row IDs where promised. Missing/tampered sidecar fails parity claim; unsupported loss rejected unless explicit. Output path and archive traversal tests. No remote dependencies.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/exports.py",
       "tests/test_exports.py",
-      "tests/test_interchange.py"
+      "tests/test_interchange.py",
+      "tests/test_bundle.py"
     ],
     "evidence": [
       {
@@ -590,9 +758,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "R8 and sidecar parity implemented; all filesystem/sidecar fault cases not individually exercised."
+    "next": "External Arrow and Parquet checks including negative epoch, binary, uint64, decimal; missing sidecar and archive faults tested."
   },
   {
     "id": "D5",
@@ -600,11 +776,12 @@
     "dependencies": "D1–D4.  ",
     "implementation": "versioned neutral `DatasetEnvelope` containing schema, ordered data artifact references, file and semantic hashes, provenance/quality/license, optional split membership and transformation history. Document independent reader contract; no project-specific imports/adapters. Validate neutral artifact with small independent Arrow/Python consumer and SDK/CLI parity.  ",
     "acceptance": "standalone consumer using only documented neutral envelope and common libraries recovers values, units, timestamps and split labels. Tamper and unknown version rejected. Replay clean fixture from raw bytes through transforms to export; failed quality plan remains visible but not accepted. No dependency on AetherStatistics/Economics/Experiment or other Aether repos; test installed package dependency and source boundary.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/envelope.py",
       "examples/neutral_consumer.py",
-      "tests/test_envelope.py"
+      "tests/test_envelope.py",
+      "tests/test_reference_r9_r10.py"
     ],
     "evidence": [
       {
@@ -622,9 +799,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Independent consumer reads Arrow and metadata but does not independently recompute the full semantic digest; complete neutral schema consumer cases pending."
+    "next": "Standalone stdlib/PyArrow consumer independently recomputes semantic digest and checks exact values/split/time metadata."
   },
   {
     "id": "E1",
@@ -632,7 +817,7 @@
     "dependencies": "A5,B5,C5,D5.  ",
     "implementation": "accessible offline local workbench with project catalog, upload/preview/schema confirmation, unit/key/time metadata forms, dataset paging/search, profile/quality panel and saved revisions. User runs every admitted core operation without source editing, via generated schema forms or validated structured plan editor. Shared engine, no independent JS transforms. UI prevents unsafe markup from cell values.  ",
     "acceptance": "native Playwright smoke with CSV including BOM, explicit schema confirmation and null token, raw hash identity, preview and SDK/CLI output parity, invalid schema actionable error, save/reload unchanged hash. No external browser requests, strict CSP; test malicious text appears escaped, Host/Origin/CSRF reject. Rendered pagination bounded; keyboard focus and accessible labels.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/workbench.py",
       "scripts/browser_smoke.py",
@@ -654,9 +839,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Real browser smoke passed all four native cells; comprehensive accessibility and keyboard audit remains open."
+    "next": "Browser import/raw preview, keyboard preflight, origin/token rejection and escaped data; full accessibility audit not performed."
   },
   {
     "id": "E2",
@@ -664,11 +857,13 @@
     "dependencies": "E1,B3,B4.  ",
     "implementation": "histogram, box/quantile plot with defined whisker policy, category frequency, scatter, correlation heatmap with pairwise n, missingness matrix/summary, time plot with actual timestamp and null breaks, quality violation drill-down. Units, data counts, exact vs sampled marks and plot source artifact. Interactive selection links to row IDs; sampling deterministic, visible and never alters computation.  ",
     "acceptance": "chart data equals profile output, histogram and category counts conserve observed count, missing heatmap counts match source, null gap not connected, scatter sample reproducible and labeled, correlation undefined shown missing not zero. Every chart supported by exportable data and real rendered SVG/PNG. UI uses engine-provided bins/statistics, not unverified independent calculations. Browser screenshot actual dataset, no synthetic decoration masquerading as evidence.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/visualization.py",
       "scripts/figure_evidence.py",
-      "tests/test_visualization.py"
+      "tests/test_visualization.py",
+      "tests/test_closure_visuals.py",
+      "scripts/browser_smoke.py"
     ],
     "evidence": [
       {
@@ -686,9 +881,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Actual figures and browser screenshots generated and preserved; full row-level missingness matrix and linked selection remain open."
+    "next": "Row-level missing mask matrix, deterministic sample with full summary, row selector drill-down, exact chart artifacts."
   },
   {
     "id": "E3",
@@ -696,12 +899,14 @@
     "dependencies": "E1,E2,C5.  ",
     "implementation": "editable ordered/DAG plan builder, operator search, typed parameters, schema and budget preflight, before/after table and quality comparison, explicit commit/rollback to new revision, lineage view. Preview sample labeled; full run can differ. Display failed node and skipped dependents. Compare by declared key or ordinal with incompatibility refusal.  ",
     "acceptance": "browser import -> cast/filter -> join -> aggregate -> save -> reopen -> replay, compare against SDK output hash; failed many-to-many/invalid cast preserves prior HEAD; edit plan invalidates affected preview; keyboard operation and accessible errors. No silent auto-clean or commit of unreviewed preview. Support all core operation schemas through form or validated plan editor.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/workbench.py",
       "src/aetherdata/web/",
       "scripts/browser_smoke.py",
-      "tests/test_workbench.py"
+      "tests/test_workbench.py",
+      "tests/test_workbench_plan.py",
+      "tests/test_dag.py"
     ],
     "evidence": [
       {
@@ -719,9 +924,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Validated editable JSON plan, reviewed commit; complete keyboard workflow and UI resource estimate evidence incomplete."
+    "next": "Preflight conservative row bounds, explicit full review and edit invalidation; browser representative successful pipeline, not every failure in browser."
   },
   {
     "id": "E4",
@@ -729,10 +942,11 @@
     "dependencies": "E1,E3.  ",
     "implementation": "queued/running/completed/failed/cancelled/interrupted jobs, bounded workers and queue, progress at safe checkpoints, cancellation, persistent job record and artifact validation before publication. Shared root lock, revision compare-and-swap, restart recovers completed and marks interrupted jobs; user can rerun exact plan. Native noninterruptible calls honestly reported.  ",
     "acceptance": "queue saturation rejected, cancel queued and active between chunks, worker failure and process restart, parallel revision conflict, stale lock recovery path, no partial output referenced by HEAD, completed artifacts preserved. Windows and Ubuntu native tests, bounded messages/log size, responsive browser progress; no time estimate guarantee. Explicit tests using process or fault injection, not sleep-only fragile assertions.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/jobs.py",
-      "tests/test_jobs.py"
+      "tests/test_jobs.py",
+      "tests/test_closure_recovery.py"
     ],
     "evidence": [
       {
@@ -750,9 +964,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Bounded threaded worker and cooperative cancellation; no hard native-call interruption or process isolation; comprehensive native fault/kill and restart proof unresolved."
+    "next": "Real interrupted subprocess recovery, durable completed record reconciliation, deterministic cancellation; native calls cooperative not forcibly interruptible."
   },
   {
     "id": "E5",
@@ -760,11 +982,13 @@
     "dependencies": "E1–E4.  ",
     "implementation": ">=20 guided offline synthetic examples covering each core operation family and all supported interchange paths. Suggested gallery: sensor CSV, locale decimal, missing tokens, duplicate keys, foreign key quality, calibration unit conversion, thermal differences, categorized observations, precision/uint64, Arrow/Parquet, JSONL, null-safe filter, checked cast, missing-data fit, left/full join, pivot/melt, UTC resampling, month aggregation, interpolation, causal lag, train/test split, export/replay. Each has expected numeric or schema reference, limitations and editable plan.  ",
     "acceptance": "gallery registry covers every operator (may combine examples), all successful examples produce asserted reference values; adversarial examples explicitly expected failure and no commit. Run SDK/CLI across gallery; native browser representative import/quality/transform/reload/export flows. Actual graph/report outputs linked to example hashes. Examples offline and redistributable.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/gallery.py",
       "tests/test_gallery.py",
-      "scripts/browser_smoke.py"
+      "scripts/browser_smoke.py",
+      "tests/test_gallery_artifacts.py",
+      "scripts/qualify.py"
     ],
     "evidence": [
       {
@@ -782,9 +1006,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "All 36 gallery entries executed via installed CLI per native cell; individual example report/figure links and adversarial no-commit fixtures not complete for every entry."
+    "next": "All 36 gallery entries now produce per-example report or diagnostic-only artifacts via installed CLI; native export/reimport is tested."
   },
   {
     "id": "F1",
@@ -792,10 +1024,12 @@
     "dependencies": "E5,D4.  ",
     "implementation": "canonical quality/profile/transform JSON, typed table exports, chart CSV/JSON/SVG/PNG and self-contained HTML reports with schema, units, missing/invalid counts, plan, assumptions, warnings, hashes and lineage. Escape user text, no remote links/resources required to render. Provide data-dictionary and data-quality report, before/after comparison.  ",
     "acceptance": "report chart data reproduces figure statistics, deterministic semantic roundtrip (do not require identical PNG bytes across renderers), unsafe HTML escaped, formula safety policy visible, all-null/empty data report valid, offline report loads with no network. Compare report numbers to independent fixture and source data. Export failed jobs only as diagnostic reports, not accepted datasets.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/reports.py",
-      "tests/test_reports.py"
+      "tests/test_reports.py",
+      "tests/test_gallery_artifacts.py",
+      "scripts/browser_smoke.py"
     ],
     "evidence": [
       {
@@ -813,9 +1047,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Offline report implemented; full report browser/no-network and all-null/empty chart independent coverage incomplete."
+    "next": "All-null and empty reports, exact artifact parity, inert HTML and offline browser report loading."
   },
   {
     "id": "F2",
@@ -823,10 +1065,12 @@
     "dependencies": "F1,C5,D5.  ",
     "implementation": "bounded ZIP with strict manifest, raw source optional explicit inclusion, normalized input/output, plans, quality/profiles, chart sources, dependency/environment metadata, hashes and replay recipe. Distinguish self-contained replay from external raw source required; no false complete claim. Atomic creation and staged import, archive budgets and schema migration. Include private-data warning and explicit selection before raw export.  ",
     "acceptance": "import/replay self-contained fixture from raw to expected semantic digest; missing raw references reported, tampered file/manifest, duplicate entries, traversal, symlink, excessive uncompressed size rejected. Recovery from interrupted export/import; no data disclosed by default beyond user-selected bundle. Verify every included artifact hash and reject extra unexpected entries. Replay version mismatch reports unsupported or explicit migration; never claims equality when semantics differ.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "src/aetherdata/bundle.py",
-      "tests/test_bundle.py"
+      "tests/test_bundle.py",
+      "tests/test_closure_integrity.py",
+      "tests/test_reference_r9_r10.py"
     ],
     "evidence": [
       {
@@ -844,9 +1088,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Raw-to-digest replay and traversal test; all malicious ZIP/interrupt/migration branches not independently exercised."
+    "next": "Strict exact archive members, external raw hash reference, duplicate/symlink/oversize/version/hash/compression rejection and injected publication failure."
   },
   {
     "id": "F3",
@@ -854,11 +1106,13 @@
     "dependencies": "A5,B5,C5,D5,E5,F1,F2.  ",
     "implementation": "comprehensive reference fixtures R1–R10, randomized differential checks vs scalar Python/Decimal and independent PyArrow/NumPy, property tests for nulls, joins, grouping, hashing, units, temporal boundaries, leakage and provenance; malformed input/fuzz seeds and regression witnesses. Offline guards, installed-wheel native test script, independent oracle subset rerun. No extra full matrix until F5.  ",
     "acceptance": "every hard criterion mapped to observed test/command/artifact; counterexamples preserved; no skipped mandatory tests or xfail masking failures; numeric tolerances justified per metric. Exact integer/decimal/key/null/hash parity; relative + scale-aware absolute tolerance for floating reductions. Independent oracle not just second call to same backend. Test all failure branches and optional absence. Source and installed dependency scan confirms independence. Native qualification script ready, executed fully at F5.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "CLOSURE_SCOPED_PASS",
     "paths": [
       "tests/test_independent_oracles.py",
       "docs/NEGATIVE_EVIDENCE.md",
-      "scripts/qualify.py"
+      "scripts/qualify.py",
+      "tests/test_reference_r9_r10.py",
+      "tests/test_closure_oracles.py"
     ],
     "evidence": [
       {
@@ -876,9 +1130,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Independent scalar/NumPy checks and retained counterexamples; full failure-branch and hard-anchor evidence coverage remains incomplete."
+    "next": "R1–R10, independent numerical and relational oracles, new counterexamples; no claim of exhaustive failure-branch coverage."
   },
   {
     "id": "F4",
@@ -886,14 +1148,15 @@
     "dependencies": "F1–F3.  ",
     "implementation": "reproducible benchmark harness for import/profile/filter/group/join/time resample/Parquet roundtrip and export; fixed seeds, thread settings, warmups, >=3 measured repeats, raw times, median and spread, process RSS where available and Python allocations labeled separately. Compare against credible equivalent baseline (direct Polars or Arrow and scalar reference for small cases), verify semantic parity before timing. Produce graphical README from actual computed outputs, architecture diagrams, native install/doctor guidance, MIT or justified license, notices, SBOM/inventories and limits.  ",
     "acceptance": "benchmark fixtures and workload definitions in §7; no performance claim without execution, no benchmark gaming by skipping checks or changing null semantics; preserve raw logs and machine config. Bounded join overflow preflight tested. README links real outputs and data, no invented screenshots; dependency redistribution scope explicit. Clean wheel build includes static assets and examples or documented example install method. Native installer deferred; no binaries bundled without rights review.",
-    "status": "IMPLEMENTED_PARTIAL_EVIDENCE",
+    "status": "QUALIFICATION_PENDING",
     "paths": [
       "scripts/benchmark.py",
       "scripts/browser_smoke.py",
       "scripts/figure_evidence.py",
       "docs/BENCHMARKS.md",
       "LICENSE",
-      "THIRD_PARTY_NOTICES.md"
+      "THIRD_PARTY_NOTICES.md",
+      "scripts/emit_visual_evidence.py"
     ],
     "evidence": [
       {
@@ -928,9 +1191,17 @@
         "run_id": 47909756092,
         "conclusion": "success",
         "path": "docs/evidence/visuals/manifest.json"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Full-scale workloads and three measured repetitions observed; actual graphical README, MIT license, notices and native dependency inventories committed. Equivalent timed end-to-end baselines and Python allocation peak remain incomplete; benchmark predates Windows handle-mode correction."
+    "next": "Full-scale new run includes tracemalloc outside timings and digest-matched Arrow/Polars/scalar baselines. Final raw evidence pending."
   },
   {
     "id": "F5",
@@ -938,7 +1209,7 @@
     "dependencies": "F1–F4.  ",
     "implementation": "freeze candidate SHA, full Windows/Ubuntu × Python 3.11/3.12 matrix, clean wheel install via local wheelhouse/no-index after acquisition, pip check, actual installed import, guarded offline SDK/CLI/browser workflow, critical fixture reruns, report/bundle replay, dependency inventories and artifact hashes. Audit 30 individually against original hard criteria, final report, release notes and checkpoint.  ",
     "acceptance": "all four native cells pass mandatory suite and browser smoke; no mandatory skip or stale SHA. Offline scope explicitly described (socket guards/browser routing not OS air gap). Verify artifact hashes and capture logs/commands/environment. Record optional unavailable capabilities honestly. If code or test changes after candidate, rerun affected qualification and full final gate at new SHA; documentation-only descendants checked for equivalence and reported. All 30 VERIFIED or explicit unresolved blockers/deviations; no false 100%. No merge/tag or G–L execution without explicit approval.",
-    "status": "GATE_EXECUTED_WITH_OPEN_ACCEPTANCE",
+    "status": "QUALIFICATION_PENDING",
     "paths": [
       ".github/workflows/release-qualification.yml",
       "scripts/qualify.py",
@@ -963,9 +1234,17 @@
         "tests_per_cell": 61,
         "gallery_per_cell": 36,
         "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
       }
     ],
-    "next": "Four exact-SHA native cells passed 61 tests and 36 gallery entries each; independently downloaded all four artifacts and verified ZIP SHA-256 and 32 internal file hashes per archive. Gate executed with unresolved individual acceptance deviations; not authorized or certified as release-complete."
+    "next": "New exact-candidate native run in progress. Prior successful matrix remains historical; do not certify new SHA until observed."
   },
   {
     "id": "G1",
