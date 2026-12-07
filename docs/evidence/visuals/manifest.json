@@ -1,0 +1,63 @@
+{
+  "source_sha": "795c21089902347624a883fe3fd0462ecb15b6ff",
+  "run_id": 47909756092,
+  "job_id": 146943705014,
+  "artifacts": [
+    {
+      "id": 16101475513,
+      "name": "f4-evidence",
+      "digest": "sha256:11e9126d87eab231b7ea4f4b647693cd1cd1fa06228cdcb2050f855be707d5d6"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/visuals/workbench.png",
+      "bytes": 54617,
+      "sha256": "09cc95aa64b872d7b54802ee284295596662d8d8b27b5aa947c3b054b4a0e987",
+      "git_blob": "6bc805707de7e3a2dedafbea9d5b7a10b03c3789"
+    },
+    {
+      "path": "docs/evidence/visuals/pipeline.png",
+      "bytes": 116191,
+      "sha256": "157f047c828fc81f3dc930d341c38840a776f19cdee8f7776d08167d9645d131",
+      "git_blob": "309c1f8f9a5811871c44b18f38f11612f652d7dc"
+    },
+    {
+      "path": "docs/evidence/visuals/histogram.svg",
+      "bytes": 32959,
+      "sha256": "d2e8e9962bf62cbe90ccb2738a2638c73a71c9163e4b944a552455589fbbfac2",
+      "git_blob": "808d19072077e7117645edd3659157fdde7e88af"
+    },
+    {
+      "path": "docs/evidence/visuals/missingness.svg",
+      "bytes": 26981,
+      "sha256": "6c2312546d2f5e1e89bd3bf6c7f1dc18b3bb2ddbcbdccb77c3033c8f6d7d6ce8",
+      "git_blob": "c54056f4c45d92b6d4b654df317413f8f33b2011"
+    },
+    {
+      "path": "docs/evidence/visuals/scatter.svg",
+      "bytes": 46036,
+      "sha256": "829d1449cea0a535f751f789f806b2c03402bd2ab755c119cf33b44cdccb4a83",
+      "git_blob": "53fc527c47af97f354478da8c76616023e215a08"
+    },
+    {
+      "path": "docs/evidence/visuals/figures.json",
+      "bytes": 632,
+      "sha256": "3d6921b7cc0dbba688a09f78956539839695e47d33c436e0b9bff01d5e7d1843",
+      "git_blob": "4fd6cff3ba187c810b12daf2f7178c72e8436420"
+    },
+    {
+      "path": "docs/evidence/visuals/browser.json",
+      "bytes": 261,
+      "sha256": "3dac9a7714e7e80034831f006a425c3d814d1b60759ab6ac65398cfe270e5add",
+      "git_blob": "f9312f5ede58e4a670a1a0f7b5e7b63133a55762"
+    },
+    {
+      "path": "docs/evidence/visuals/benchmarks.jsonl",
+      "bytes": 5400,
+      "sha256": "922aee4211b61a3313f3cf1d20333139bf8b25d2268bc9d284496e81bdc26c48",
+      "git_blob": "71fbd4630405952ea08d56c94b06cac4d67967fe"
+    }
+  ],
+  "transport": "Actual runner output bytes, reconstructed from complete base64 log records with matching length; SHA-256 recorded by runner."
+}
