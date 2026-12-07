@@ -7,9 +7,14 @@ import polars as pl
 import numpy as np
 import scipy
 
+def versions():
+    return {n: md.version(n) for n in ("pyarrow", "polars", "numpy", "scipy", "tzdata")}
+
 def capabilities():
+    from .planner import OP_REGISTRY
     return {"schema_version": 1, "operations": [
-        {"id": "doctor", "version": 1, "parameters": {}, "description": "Typed local diagnostic"}
+        {"id": "doctor", "version": 1, "parameters": {}, "description": "Typed local diagnostic"},
+        *[{"id":name,**spec} for name,spec in OP_REGISTRY.items()]
     ], "runtime": {"network_required": False, "gpu_required": False}}
 
 def doctor():
@@ -19,8 +24,7 @@ def doctor():
                       "count": pa.array([1, None], type=pa.int64())})
     frame = pl.from_arrow(table)
     return {"status": "ok", "python": platform.python_version(),
-            "platform": platform.platform(),
-            "versions": {n: md.version(n) for n in ("pyarrow", "polars", "numpy", "scipy", "tzdata")},
+            "platform": platform.platform(), "versions": versions(),
             "threads": {"arrow_cpu": pa.cpu_count(), "polars": pl.thread_pool_size()},
             "diagnostic": {"rows": table.num_rows, "fields": [{"name": f.name, "type": str(f.type),
                           "nullable": f.nullable} for f in table.schema],

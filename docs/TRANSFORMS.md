@@ -1,0 +1,3 @@
+# Transformation engine (initial)
+
+A bounded ordered/DAG plan has up to 64 nodes and explicit IDs/inputs. The initial operation registry admits projection, filter and derived column. The typed expression AST admits field and typed literal, null predicate, Boolean operations, comparisons, coalesce and conservative dimensionless arithmetic. Decimal literals are strings with explicit decimal type and precision/scale. Unsupported type combinations are rejected. No implicit cast or unrestricted execution. The static output schema is determined before rows are processed. Cancellation prevents an accepted result. Multi-input joins, scientific units, cache, full cost models and remaining operation families are not yet qualified.
