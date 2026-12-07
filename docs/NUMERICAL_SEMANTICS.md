@@ -1,0 +1,3 @@
+# Descriptive numerical semantics (candidate)
+
+Counts are exact; nulls are excluded from observed metrics. Numeric profiles use aligned integer numerators for finite binary64 values, exact integers and scaled decimals. Sums, means, variances, quantiles and histogram edges are reported as exact rational numerator/denominator decimal strings. Square roots and Pearson correlation use a 50-digit Decimal calculation and explicitly labeled binary64 result; undefined cases remain null. Histograms use exact comparisons, final right edge inclusive. Profiles and correlations are bounded by admitted cell/field counts. This conservative implementation is not benchmark-qualified. It does not infer a distribution, causality or measurement error.
