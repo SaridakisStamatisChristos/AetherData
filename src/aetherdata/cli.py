@@ -44,13 +44,17 @@ def main(argv=None):
     ev=sub.add_parser("read-envelope"); ev.add_argument("path")
     for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd,env,ev): p.add_argument("--json",action="store_true")
     server=sub.add_parser("serve"); server.add_argument("project"); server.add_argument("--port",type=int,default=8765)
+    gal=sub.add_parser("gallery"); gal.add_argument("--example"); gal.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
         if command=="serve":
             from .workbench import serve
             serve(args.project,args.port); return 0
-        if command=="doctor": result=doctor()
+        if command=="gallery":
+            from .gallery import gallery,run_example
+            result=run_example(args.example) if args.example else gallery()
+        elif command=="doctor": result=doctor()
         elif command=="capabilities": result=capabilities()
         elif command=="import":
             spec=ImportSpec(**_file(args.spec))

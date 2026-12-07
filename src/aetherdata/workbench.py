@@ -115,6 +115,9 @@ class Handler(BaseHTTPRequestHandler):
                 if p.get("confirmed") is not True or p.get("digest")!=r.dataset.digest: raise DataError("Confirm exact preview digest")
                 result["revision"]=project.commit(p["name"],r.dataset,expected_revision=p.get("head"),raw_bytes=raw,raw_hash=r.raw_hash,lineage={"import":spec.to_dict(),"rejected":r.rejected,"locations":r.locations})
             return result
+        if path=="/api/gallery":
+            from .gallery import gallery,run_example
+            return run_example(p["example"]) if p.get("example") else gallery()
         if path=="/api/job-submit": return self.server.jobs.submit(p)
         if path=="/api/job-status": return self.server.jobs.status(p["id"])
         if path=="/api/job-cancel": return self.server.jobs.cancel(p["id"])

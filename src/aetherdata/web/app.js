@@ -64,3 +64,7 @@ action("submit-job",async()=>{let r=await api("job-submit",planPayload());$("job
 action("job-status",async()=>showJob(await api("job-status",{id:$("job-id").value})));
 action("job-cancel",async()=>showJob(await api("job-cancel",{id:$("job-id").value})));
 action("job-commit",async()=>{if(!state.job||state.job.id!==$("job-id").value)throw Error("Review job first");showJob(await api("job-commit",{id:state.job.id,review:state.job.review,confirmed:true}));await refresh();});
+
+action("gallery-load",async()=>{let r=await api("gallery");$("gallery-example").replaceChildren();for(const e of r.examples){let o=document.createElement("option");o.value=e.id;o.textContent=e.title;$("gallery-example").append(o);}$("gallery-result").textContent=pretty(r);});
+action("gallery-run",async()=>{state.example=await api("gallery",{example:$("gallery-example").value});$("gallery-result").textContent=pretty(state.example);});
+action("gallery-edit",async()=>{if(!state.example||!state.example.plan)throw Error("Run a plan example first");$("plan").value=pretty(state.example.plan);invalidate();});
