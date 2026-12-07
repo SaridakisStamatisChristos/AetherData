@@ -1,0 +1,3 @@
+# Neutral scientific dataset envelope
+
+Version 1 is a directory containing envelope.json, data.arrow and schema.json. The manifest lists both artifacts in fixed order with byte counts and SHA-256, full schema, license, semantic digest, source provenance, quality, history and optional split field. schema.json carries stable row IDs and typed scalar metadata. The independent consumer in examples/neutral_consumer.py uses only Python and PyArrow, validates artifact hashes, and exposes the native table and schema. It does not independently recompute the Aether semantic digest; AetherData read-envelope does. No cross-repository imports are required. The envelope is not a signature or evidence of source authenticity.

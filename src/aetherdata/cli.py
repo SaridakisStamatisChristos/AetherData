@@ -11,6 +11,7 @@ from .profile import profile
 from .quality import validate_quality
 from .catalog import catalog, compare
 from .exports import export_dataset, read_export
+from .envelope import write_envelope, read_envelope
 
 def _file(path):
     return _json(_read(Path(path).absolute(),16*1024**2))
@@ -39,7 +40,9 @@ def main(argv=None):
     cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+")
     ex=sub.add_parser("export"); ex.add_argument("project"); ex.add_argument("output"); ex.add_argument("--dataset",required=True); ex.add_argument("--format",required=True,choices=["arrow","parquet","csv","tsv","jsonl"]); ex.add_argument("--spreadsheet",action="store_true")
     rd=sub.add_parser("read-export"); rd.add_argument("path")
-    for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd): p.add_argument("--json",action="store_true")
+    env=sub.add_parser("envelope"); env.add_argument("project"); env.add_argument("output"); env.add_argument("--dataset",required=True)
+    ev=sub.add_parser("read-envelope"); ev.add_argument("path")
+    for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd,env,ev): p.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
@@ -71,6 +74,10 @@ def main(argv=None):
             d=Project(args.project).load(args.dataset)
             result=export_dataset(d,args.output,format=args.format,spreadsheet=args.spreadsheet)
         elif command=="read-export": result=_summary(read_export(args.path))
+        elif command=="envelope":
+            project=Project(args.project); rev=project.head(); entry=project.manifest(rev)["datasets"][args.dataset]
+            result=write_envelope(project.load(args.dataset),args.output,provenance={"revision":rev,"raw":entry["raw"],"lineage":entry["lineage"]})
+        elif command=="read-envelope": result=_summary(read_envelope(args.path))
         elif command=="plan":
             d=Project(args.project).load(args.dataset)
             nodes,last=validate_plan(d.schema,_file(args.plan))
