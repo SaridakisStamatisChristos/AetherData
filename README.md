@@ -2,7 +2,7 @@
 
 **Local-first scientific data engineering workstation** · typed data · immutable revisions · deterministic transformations
 
-> Closure native matrix green (4/4), 87 tests and 36 gallery entries per cell; full-scale F4 benchmark successful. Individual acceptance boundaries remain explicit; not an authorized release. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
+> Closure native matrix green (4/4), 87 tests and 36 gallery entries per cell; full-scale F4 benchmark successful. Initial v0.1.0 prerelease authorized; individual acceptance boundaries remain explicit. Development candidate, not an authorized release. See the [requirement register](docs/REQUIREMENTS.md) and [qualification report](docs/RELEASE_QUALIFICATION.md) and [checkpoint](CHECKPOINT.md). Advanced G–L remain frozen.
 
 ![Actual AetherData workbench, captured by Playwright on Ubuntu](docs/evidence/closure-visuals/workbench.png)
 
@@ -35,6 +35,10 @@ flowchart LR
 ```
 
 Data processing is CPU-capable and local. PyArrow provides typed interchange; Polars supports bounded relational work; numerical routines use NumPy/SciPy and exact integer/rational paths where applicable. No mandatory external Aether repository, GPU, SQL execution, cloud service, or arbitrary user code execution.
+
+## Version and installation
+
+Initial release: [v0.1.0](https://github.com/SaridakisStamatisChristos/AetherData/releases/tag/v0.1.0). See [release notes](RELEASE_NOTES.md) for scope and known limitations.
 
 ## Install
 

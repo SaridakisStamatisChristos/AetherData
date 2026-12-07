@@ -1,0 +1,61 @@
+name: Publish AetherData v0.1.0 prerelease
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v0.1.0.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v0.1.0
+      CANDIDATE: 218b4f09eef547872de230b7bb273e6ecf5c1adc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify qualified source and gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$CANDIDATE" "$GITHUB_SHA"
+          git diff --name-only "$CANDIDATE" "$GITHUB_SHA" | while IFS= read -r path; do
+            case "$path" in
+              docs/*|README.md|CHECKPOINT.md|RELEASE_NOTES.md|.github/workflows/publish-v0.1.0.yml) ;;
+              *) echo "Unqualified change: $path"; exit 1 ;;
+            esac
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47916317201" --jq .head_sha)" = "$CANDIDATE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47916317201" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47915278663" --jq .conclusion)" = success
+          python -c 'import tomllib; assert tomllib.load(open("pyproject.toml","rb"))["project"]["version"]=="0.1.0"'
+      - name: Recover exact qualified wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download 47916317201 --repo "$GITHUB_REPOSITORY" --name native-ubuntu-24.04-py3.11 --dir release-evidence
+          cd release-evidence
+          echo '672e462b4339454cb746cb8c9229fb42a1d8811c58b2b96f2ce541e74606d86d  aetherdata-0.1.0-py3-none-any.whl' | sha256sum --check
+          sha256sum aetherdata-0.1.0-py3-none-any.whl > SHA256SUMS.txt
+      - name: Publish versioned GitHub prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite"; exit 1
+          fi
+          gh release create "$TAG" release-evidence/aetherdata-0.1.0-py3-none-any.whl release-evidence/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "AetherData v0.1.0 — initial scientific workstation" --notes-file RELEASE_NOTES.md
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,tagName,isPrerelease,isDraft,assets

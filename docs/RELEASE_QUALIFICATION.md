@@ -40,3 +40,7 @@ Exact source `218b4f09eef547872de230b7bb273e6ecf5c1adc`: all four Windows/Ubuntu
 ## Verified closure F4
 
 Run 47915278663 completed successfully. Artifact ZIP SHA-256 independently matched GitHub. All 11 workload records had asserted parity, one warmup and three measured repetitions; full-workload Python allocation peaks measured separately. Real screenshots/figures and raw benchmark log persisted at [closure-visuals](evidence/closure-visuals/manifest.json). Benchmark candidate `4d7e9ac6aa341dc245c1df5f9627932d299bb8a9`; final native candidate `218b4f09eef547872de230b7bb273e6ecf5c1adc`. Scope difference: Benchmark source predates final cache diagnostic checksum, workbench preflight estimates, quality definition serialization, drift export and independent neutral reader/test-only changes; timed operations do not use cache or nonempty quality rules. Native full gate on final candidate passed. Baseline scope is fixture-specific, not equivalent whole-product overhead. All later descendants are evidence/docs only. Individual qualification boundaries are not waived.
+
+## Authorized release disposition
+
+User authorized closure and release of the bounded initial version. Publish existing package version v0.1.0 as GitHub prerelease, retaining every residual boundary in the original requirement register. Historical no-release statements above describe the state before this authorization. No additional code changes; exact qualified wheel and evidence retained. No unconditional 30/30 acceptance claim.
