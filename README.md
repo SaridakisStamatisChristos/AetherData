@@ -1,3 +1,3 @@
 # AetherData
 
-Scientific data engineering workstation. Repository initialized for the A–F implementation campaign; development takes place on a separate feature branch. No release qualification or capability claims yet.
+Scientific data engineering workstation. Development branch; no release qualification yet. See [master handoff](docs/MASTER_HANDOFF_V1.md) and [requirement ledger](docs/REQUIREMENTS.md).
