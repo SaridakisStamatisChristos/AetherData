@@ -1,0 +1,3 @@
+# Relational operations
+
+Joins require explicit key mappings, cardinality contract and collision handling. Null never matches by default; null equality is opt-in. Independent exact key counts preflight output cardinality before Polars generates ordinal pairs. All values remain in the canonical typed engine. Match order is left ordinal then right ordinal; unmatched right rows follow. Ancestry uses bounded parent ordinal pairs, parent digests and operation ID. Append requires identical declared schema and creates deterministic child identities for repeated input rows. The SDK functions are available directly; multi-input planner integration follows C5.
