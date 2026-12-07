@@ -71,6 +71,7 @@ def temporal_shape(s,op,p):
 def temporal_apply(d,s,op,p,*,cancel=None):
     t,anchor=_validate(d.schema,p); idx,label=_grid(t,anchor,p)
     groups={}
+    gap_examples=[]; gap_count=0; max_elapsed=0
     for i,r in enumerate(d.rows()):
         if cancel and i%4096==0 and cancel(): raise InterruptedError("Cancelled")
         key=tuple(encode_value(r[g],d.schema[g]) for g in p["groups"])
@@ -78,7 +79,13 @@ def temporal_apply(d,s,op,p,*,cancel=None):
         state=groups.setdefault(key,{"last":None,"entity":{g:r[g] for g in p["groups"]},"bins":{}})
         v=instant(r[t.name])
         if state["last"] is not None and v<=state["last"]: raise DataError("Time axis must be strictly increasing within each entity")
-        state["last"]=v
+        if state["last"] is not None:
+            elapsed=v-state["last"];max_elapsed=max(max_elapsed,elapsed)
+            previous_bin=state["last_bin"]; current_bin=idx(r[t.name])
+            if current_bin>previous_bin+1:
+                gap_count+=1
+                if len(gap_examples)<20: gap_examples.append({"previous_row_id":state["last_id"],"row_id":d.row_ids[i],"elapsed":elapsed,"empty_bins":current_bin-previous_bin-1})
+        state["last"]=v; state["last_bin"]=idx(r[t.name]);state["last_id"]=d.row_ids[i]
         state["bins"].setdefault(idx(r[t.name]),[]).append(r)
     count=sum((max(g["bins"])-min(g["bins"])+1 if p["missing"]=="retain" else len(g["bins"])) for g in groups.values())
     if count>MAX_ROWS: raise DataError("Grid expansion exceeds row budget")
@@ -96,4 +103,4 @@ def temporal_apply(d,s,op,p,*,cancel=None):
                 row[f.name]=(values[-1] if values else None) if a["op"]=="last" else _aggregate(values,old,f,a,len(rs))
             out.append(row)
             ids.append(sha256(canonical([opid,[x.hex() for x in key],k])).hexdigest())
-    return Dataset(s,out,source=d.source,row_ids=ids),{"grid":p,"input_digest":d.digest,"generated_rows":count}
+    return Dataset(s,out,source=d.source,row_ids=ids),{"grid":p,"input_digest":d.digest,"generated_rows":count,"gap_diagnostics":{"elapsed_unit":"microseconds" if t.dtype=="timestamp_us" else "days","max_elapsed":max_elapsed,"gap_count":gap_count,"examples":gap_examples,"empty_bins":sum(max(g["bins"])-min(g["bins"])+1-len(g["bins"]) for g in groups.values())}}

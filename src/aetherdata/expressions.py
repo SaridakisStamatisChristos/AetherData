@@ -62,6 +62,7 @@ def compile_expr(schema, expr):
                 if v is None: return None
                 try: result=(math.log if op=="log" else math.exp)(v)
                 except (ValueError,OverflowError) as exc: raise DataError("Function domain/range error") from exc
+                if op=="exp" and result==0: raise DataError("Exponential underflow")
                 validate_value(result,f)
                 return result
             return f,evaluate
@@ -120,6 +121,9 @@ def compile_expr(schema, expr):
                     if y==0: raise DataError("Division by zero")
                     z=x/y
                 else: raise DataError("Unsupported operation")
+                if l.dtype=="float64" and op in ARITH and z==0.0:
+                    if (op=="mul" and x!=0 and y!=0) or (op=="div" and x!=0):
+                        raise DataError("Floating arithmetic underflow")
                 validate_value(z,f)
                 return z
             except (ArithmeticError, OverflowError) as exc: raise DataError("Arithmetic failure") from exc

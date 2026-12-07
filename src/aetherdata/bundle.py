@@ -1,5 +1,5 @@
 """Hash-checked bounded research archives and deterministic replay."""
-import io,os,stat,tempfile,zipfile,platform
+import io,os,stat,tempfile,zipfile,platform,re
 from pathlib import Path
 from hashlib import sha256
 from .contracts import DataError,canonical
@@ -90,8 +90,33 @@ def _load(path):
                 b=read(a["name"],META_LIMIT if a["name"].endswith(".json") else BUNDLE_LIMIT)
                 if len(b)!=a["size"] or sha256(b).hexdigest()!=a["sha256"]:raise DataError("Archive hash mismatch")
                 files[a["name"]]=b
+            _check_members(files)
             return files
     except (zipfile.BadZipFile,RuntimeError,KeyError,TypeError) as e:raise DataError("Invalid archive") from e
+
+def _check_members(files):
+    """The recipe and report schema, not a mutable manifest, define membership."""
+    recipe=_json(files["recipe.json"])
+    extra=recipe.get("extra")
+    if type(extra) is not dict or len(extra)>16 or any(type(k) is not str or not k or k=="input" for k in extra):
+        raise DataError("Invalid archive inputs")
+    if sorted(extra.values())!=[f"extra-{i:02d}" for i in range(len(extra))]:
+        raise DataError("Invalid archive input prefixes")
+    if type(recipe.get("raw_included")) is not bool:
+        raise DataError("Invalid raw inclusion flag")
+    required={"recipe.json","environment.json","input.arrow","input.json","output.arrow","output.json",
+              "report-report.json","report-report.html","report-profile.json","report-quality.json","report-dictionary.json"}
+    for prefix in extra.values(): required.update({prefix+".arrow",prefix+".json"})
+    if recipe["raw_included"]: required.add("raw.bin")
+    report=_json(files["report-report.json"])
+    charts=report.get("charts")
+    if type(charts) is not list or len(charts)>12: raise DataError("Invalid report charts")
+    for i,c in enumerate(charts,1):
+        prefix=f"chart-{i:02d}"
+        if type(c) is not dict or c.get("source")!=prefix+".json": raise DataError("Invalid chart reference")
+        required.update("report-"+prefix+ext for ext in (".json",".csv",".svg",".png"))
+        if sha256(files["report-"+prefix+".json"]).hexdigest()!=c.get("sha256"): raise DataError("Chart source mismatch")
+    if set(files)!=required: raise DataError("Unexpected or missing archive members")
 
 def replay_bundle(path):
     files=_load(path);recipe=_json(files["recipe.json"]);env=_json(files["environment.json"])

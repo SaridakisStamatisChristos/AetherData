@@ -37,6 +37,10 @@ for a in _atoms:
         UNITS.setdefault(a+"^2" if a==b else a+"*"+b,(_dims(x[0],y[0],1),x[1]*y[1],Fraction(0),"quantity"))
         UNITS.setdefault(a+"/"+b,(_dims(x[0],y[0],-1),x[1]/y[1],Fraction(0),"quantity"))
 
+for a in _atoms:
+    x=UNITS[a]
+    UNITS["1/"+a]=(_dims((),x[0],-1),1/x[1],Fraction(0),"quantity")
+
 def unit(name):
     if name not in UNITS: raise DataError("Unknown or unsupported physical unit: "+str(name))
     return UNITS[name]
@@ -93,6 +97,10 @@ def product_unit(a,b,op):
         raise DataError("Explicit ratio conversion required; absolute temperature products forbidden")
     if b=="1": return a
     if a=="1" and op=="mul": return b
+    if a=="1" and op=="div":
+        name="1/"+b
+        if name in UNITS: return name
+        raise DataError("Derived inverse unit outside registry")
     if a==b and op=="div": return "1"
     if a==b=="m" and op=="mul": return "m2"
     name=a+"^2" if a==b and op=="mul" else a+("*" if op=="mul" else "/")+b
