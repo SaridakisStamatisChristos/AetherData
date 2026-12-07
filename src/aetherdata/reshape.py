@@ -67,7 +67,7 @@ def reshape_shape(s,op,p):
         keys=_fields(s,p["keys"],empty=True)
         if p["null_group"] not in {"separate","drop"} or type(p["aggregates"]) is not list or not p["aggregates"] or len(p["aggregates"])>256:
             raise DataError("Invalid grouping policy")
-        return DatasetSchema(keys+[_agg_field(s,a) for a in p["aggregates"]],license=s.license)
+        return DatasetSchema(keys+[_agg_field(s,a) for a in p["aggregates"]],time_axis=s.time_axis if s.time_axis in p["keys"] else None,license=s.license)
     if op=="melt":
         _params(p,{"id_fields","value_fields","variable","value"})
         ids=_fields(s,p["id_fields"],empty=True); vals=_fields(s,p["value_fields"])
@@ -75,7 +75,7 @@ def reshape_shape(s,op,p):
             raise DataError("Melt requires disjoint keys and homogeneous value fields")
         f=replace(vals[0],name=p["value"],id=None,nullable=any(v.nullable for v in vals))
         v=Field(p["variable"],"utf8",False,categories=tuple(p["value_fields"]),ordered=True,role="label")
-        return DatasetSchema(ids+[v,f],license=s.license)
+        return DatasetSchema(ids+[v,f],time_axis=s.time_axis if s.time_axis in p["id_fields"] else None,license=s.license)
     if op=="pivot":
         _params(p,{"index_fields","column","value","labels"},{"duplicates","field_ids","semantics"})
         ids=_fields(s,p["index_fields"],empty=True)
@@ -89,7 +89,7 @@ def reshape_shape(s,op,p):
             raise DataError("Duplicate aggregation requires explicit numeric sum semantics")
         ids_map=p.get("field_ids",{})
         if type(ids_map) is not dict or set(ids_map)-set(labels): raise DataError("Invalid pivot field ID mapping")
-        return DatasetSchema(ids+[replace(v,name=x,id=ids_map.get(x),nullable=True) for x in labels],license=s.license)
+        return DatasetSchema(ids+[replace(v,name=x,id=ids_map.get(x),nullable=True) for x in labels],time_axis=s.time_axis if s.time_axis in p["index_fields"] else None,license=s.license)
     raise DataError("Unsupported reshape")
 
 def _aggregate(values,old,new,a,group_count):

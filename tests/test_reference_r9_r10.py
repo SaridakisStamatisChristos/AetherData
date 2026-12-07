@@ -37,12 +37,20 @@ def test_R10(tmp_path):
           {"id":"f","op":"filter","params":{"predicate":{"op":"field","name":"keep"}}},
           {"id":"j","op":"join","inputs":["f","dim"],"params":{"left_keys":["k"],"right_keys":["key"],"how":"left","cardinality":"m:1"}},
           {"id":"g","op":"group_by","params":{"keys":["zone","t"],"null_group":"separate","aggregates":[{"op":"sum","field":"v","name":"value","semantics":"total"}]}}]
-    # The group schema does not declare a time axis; resample the joined observation stream separately.
+    plan.append({"id":"r","op":"resample","params":{"time":"t","groups":["zone"],"interval":"fixed_us","step":600000000,"anchor":epoch.isoformat(),"aggregates":[{"op":"sum","field":"value","name":"total","semantics":"total"},{"op":"count_rows","name":"n"}],"closed":"left","label":"left","missing":"retain"}})
     cache=ExecutionCache()
     result=execute(left,plan,inputs={"dim":right},cache=cache)
     assert result.status=="ok",result.diagnostics
-    expected=[{"zone":str(r["k"]),"t":r["t"],"value":r["v"]} for r in rows if r["keep"]]
+    groups={}
+    for i,r in enumerate(rows):
+        if r["keep"]:groups.setdefault(str(r["k"]),{}).setdefault(i//10,[]).append(r["v"])
+    expected=[]
+    for zone,bins in groups.items():
+        for k in range(min(bins),max(bins)+1):
+            values=bins.get(k,[]);obs=[v for v in values if v is not None]
+            expected.append({"zone":zone,"t":epoch+timedelta(minutes=10*k),"total":sum(obs) if obs else None,"n":len(values)})
     assert list(result.dataset.rows())==expected
+    assert len(set(result.dataset.row_ids))==len(expected)
     again=execute(left,plan,inputs={"dim":right},cache=cache)
     assert again.dataset.digest==result.dataset.digest and all(x["cache_hit"] for x in again.diagnostics)
     altered=Dataset(s,[{**r,"v":Decimal("8.25")} if i==1 else r for i,r in enumerate(rows)],source="R10")

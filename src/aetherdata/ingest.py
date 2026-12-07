@@ -61,7 +61,7 @@ class ImportSpec:
             raise DataError("Explicit timestamp format required")
 
     def to_dict(self):
-        return asdict(self)
+        d=asdict(self);d["schema"]=self.schema.to_dict();return d
 
 @dataclass(frozen=True)
 class ImportResult:

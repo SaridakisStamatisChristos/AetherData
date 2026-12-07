@@ -45,7 +45,7 @@ def join_shape(a,b,p):
             raise DataError("Right-column collision; explicit right_names mapping required")
         rid=sha256(b"aetherdata-join-field-v1\0"+canonical([f.id,name,[x.id for x in a.fields]])).hexdigest()[:32]
         right.append(replace(f,name=name,id=rid,nullable=f.nullable or how in {"left","full"}))
-    return DatasetSchema(left+right,license=a.license if a.license==b.license else None)
+    return DatasetSchema(left+right,time_axis=a.time_axis if how in {"inner","left"} else None,license=a.license if a.license==b.license else None)
 
 def _key(row,fields,policy):
     if policy=="never" and any(row[f.name] is None for f in fields):

@@ -34,8 +34,8 @@ def _shape(schema,op,params):
         if set(params)!={"fields"} or type(params["fields"]) is not list: raise DataError("Invalid select parameters")
         fields=tuple(schema[n] for n in params["fields"])
         names={f.name for f in fields}
-        return DatasetSchema(fields,keys=schema.keys if set(schema.keys)<=names else (),
-                             time_axis=schema.time_axis if schema.time_axis in names else None,license=schema.license),None
+        return replace(schema,fields=fields,keys=schema.keys if set(schema.keys)<=names else (),candidate_keys=tuple(k for k in schema.candidate_keys if set(k)<=names),
+                             time_axis=schema.time_axis if schema.time_axis in names else None),None
     if op=="filter":
         if set(params)-{"predicate","keep_unknown"} or "predicate" not in params or type(params.get("keep_unknown",False)) is not bool:
             raise DataError("Invalid filter parameters")

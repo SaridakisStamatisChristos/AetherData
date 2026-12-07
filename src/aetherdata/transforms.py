@@ -40,7 +40,7 @@ def transform_shape(s,op,p):
         _params(p,{"mapping"})
         m=p["mapping"]
         if type(m) is not dict or not m or any(k not in s.names or type(v) is not str for k,v in m.items()): raise DataError("Invalid rename map")
-        return replace(s,fields=tuple(replace(f,name=m.get(f.name,f.name)) for f in s.fields),keys=tuple(m.get(k,k) for k in s.keys),time_axis=m.get(s.time_axis,s.time_axis))
+        return replace(s,fields=tuple(replace(f,name=m.get(f.name,f.name)) for f in s.fields),keys=tuple(m.get(k,k) for k in s.keys),candidate_keys=tuple(tuple(m.get(k,k) for k in key) for key in s.candidate_keys),time_axis=m.get(s.time_axis,s.time_axis))
     if op=="sort":
         _params(p,{"fields"})
         keys=p["fields"]

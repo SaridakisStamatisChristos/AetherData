@@ -94,6 +94,10 @@ class DatasetSchema:
     license: str | None = None
     schema_version: int = 1
     unit_registry_version: int = 1
+    candidate_keys: tuple[tuple[str,...],...] = ()
+    annotations: tuple[tuple[str,str],...] = ()
+    dataset_id: str | None = None
+    dataset_version: int | None = None
 
     def __post_init__(self):
         if type(self.schema_version) is not int or self.schema_version != 1:
@@ -114,6 +118,18 @@ class DatasetSchema:
         if any(type(k) is not str for k in keys) or len(set(keys)) != len(keys) or any(k not in self.names for k in keys):
             raise DataError("Invalid key declaration")
         object.__setattr__(self, "keys", keys)
+        if not isinstance(self.candidate_keys,(list,tuple)): raise DataError("Candidate keys must be a sequence")
+        if any(not isinstance(k,(list,tuple)) for k in self.candidate_keys): raise DataError("Invalid candidate key")
+        candidates=tuple(tuple(k) for k in self.candidate_keys)
+        if len(candidates)>16 or any(not k or any(type(n) is not str or n not in self.names for n in k) or len(set(k))!=len(k) for k in candidates) or len({frozenset(k) for k in candidates})!=len(candidates): raise DataError("Invalid candidate keys")
+        object.__setattr__(self,"candidate_keys",candidates)
+        annotations=self.annotations.items() if isinstance(self.annotations,dict) else self.annotations
+        if not isinstance(self.annotations,(dict,list,tuple)):raise DataError("Invalid annotations")
+        pairs=tuple(tuple(a) for a in annotations)
+        if len(pairs)>64 or any(len(a)!=2 or type(a[0]) is not str or type(a[1]) is not str or not a[0] or len(a[0].encode())>256 or len(a[1].encode())>4096 for a in pairs) or len({a[0] for a in pairs})!=len(pairs):raise DataError("Invalid annotations")
+        object.__setattr__(self,"annotations",tuple(sorted(pairs)))
+        if self.dataset_id is not None:_label(self.dataset_id)
+        if self.dataset_version is not None and (type(self.dataset_version) is not int or self.dataset_version<1 or self.dataset_id is None):raise DataError("Invalid dataset version")
         if self.time_axis is not None and (self.time_axis not in self.names or self[self.time_axis].dtype not in {"date32", "timestamp_us"}):
             raise DataError("Time axis must reference a date or timestamp")
         if self.license is not None:
@@ -130,7 +146,11 @@ class DatasetSchema:
         raise DataError("Unknown field: " + str(name))
 
     def to_dict(self):
-        return asdict(self)
+        d=asdict(self)
+        # Preserve version-1 identity for legacy schemas with no extended declarations.
+        for k in ("candidate_keys","annotations","dataset_id","dataset_version"):
+            if not d[k]:d.pop(k)
+        return d
 
     def arrow_schema(self):
         return pa.schema([pa.field(f.name, f.arrow_type(), nullable=f.nullable) for f in self.fields])
@@ -240,7 +260,9 @@ class Dataset:
         h = sha256(b"aetherdata-semantic-v1\0" + struct.pack("<Q", len(prefix)) + prefix)
         v = sha256(b"aetherdata-values-v1\0" + struct.pack("<Q", len(prefix)) + prefix)
         budget = len(prefix)
-        key_indices = [schema.names.index(k) for k in schema.keys]
+        declared_keys=([schema.keys] if schema.keys else [])+list(schema.candidate_keys)
+        key_indices=[[schema.names.index(k) for k in key] for key in declared_keys]
+        key_sets=[set() for _ in declared_keys]
         for i, row in enumerate(rows):
             if i >= MAX_ROWS:
                 raise DataError("Row budget exceeded")
@@ -257,13 +279,11 @@ class Dataset:
                 b = encode_value(val, f)
                 encoded.append(b)
                 col.append(val)
-            if key_indices:
-                if any(row[schema.fields[k].name] is None for k in key_indices):
-                    raise DataError("Null primary key")
-                key = tuple(encoded[k] for k in key_indices)
-                if key in seen_keys:
-                    raise DataError("Duplicate primary key")
-                seen_keys.add(key)
+            for indices,seen in zip(key_indices,key_sets):
+                if any(row[schema.fields[k].name] is None for k in indices):raise DataError("Null declared key")
+                key=tuple(encoded[k] for k in indices)
+                if key in seen:raise DataError("Duplicate declared key")
+                seen.add(key)
             payload = b"".join(encoded)
             budget += len(payload) + 32
             if budget > MAX_BYTES:
