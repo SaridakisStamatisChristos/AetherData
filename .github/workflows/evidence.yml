@@ -1,4 +1,4 @@
-name: F4 benchmark and visual evidence
+name: F4 closure benchmark and visual evidence
 on:
   push:
     branches: ['feature/aetherdata-af']
@@ -9,7 +9,7 @@ permissions:
 jobs:
   evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       POLARS_MAX_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
