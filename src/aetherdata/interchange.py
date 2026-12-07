@@ -137,7 +137,7 @@ def _jsonl(raw,spec,source):
     try: content=raw.decode(spec.encoding,errors="strict")
     except UnicodeError as exc: raise DataError("Invalid JSONL encoding") from exc
     rows,ids,rejected,locations=[],[],[],[]
-    for i,line in enumerate(content.splitlines()):
+    for i,line in enumerate(content.removesuffix("\n").split("\n") if content else []):
         if i>=MAX_ROWS: raise DataError("JSONL row limit")
         try:
             if len(line.encode())>MAX_CELL*len(spec.schema.fields)+4096: raise DataError("JSONL record size")

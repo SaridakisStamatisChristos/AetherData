@@ -10,6 +10,7 @@ from .planner import execute, validate_plan, execute_and_commit
 from .profile import profile
 from .quality import validate_quality
 from .catalog import catalog, compare
+from .exports import export_dataset, read_export
 
 def _file(path):
     return _json(_read(Path(path).absolute(),16*1024**2))
@@ -36,7 +37,9 @@ def main(argv=None):
     prof=sub.add_parser("profile"); prof.add_argument("project"); prof.add_argument("--dataset",required=True); prof.add_argument("--bins",type=int,default=10)
     cat=sub.add_parser("catalog"); cat.add_argument("project"); cat.add_argument("--query",default=""); cat.add_argument("--offset",type=int,default=0)
     cmp=sub.add_parser("compare"); cmp.add_argument("project"); cmp.add_argument("--dataset",required=True); cmp.add_argument("--left",required=True); cmp.add_argument("--right",required=True); cmp.add_argument("--alignment",choices=["ordinal","key"],required=True); cmp.add_argument("--keys",nargs="+")
-    for p in (imp,ins,val,plan,run,prof,cat,cmp): p.add_argument("--json",action="store_true")
+    ex=sub.add_parser("export"); ex.add_argument("project"); ex.add_argument("output"); ex.add_argument("--dataset",required=True); ex.add_argument("--format",required=True,choices=["arrow","parquet","csv","tsv","jsonl"]); ex.add_argument("--spreadsheet",action="store_true")
+    rd=sub.add_parser("read-export"); rd.add_argument("path")
+    for p in (imp,ins,val,plan,run,prof,cat,cmp,ex,rd): p.add_argument("--json",action="store_true")
     args=parser.parse_args(argv)
     try:
         command=args.command
@@ -64,6 +67,10 @@ def main(argv=None):
         elif command=="compare":
             p=Project(args.project)
             result=compare(p.load(args.dataset,revision=args.left),p.load(args.dataset,revision=args.right),alignment=args.alignment,keys=args.keys)
+        elif command=="export":
+            d=Project(args.project).load(args.dataset)
+            result=export_dataset(d,args.output,format=args.format,spreadsheet=args.spreadsheet)
+        elif command=="read-export": result=_summary(read_export(args.path))
         elif command=="plan":
             d=Project(args.project).load(args.dataset)
             nodes,last=validate_plan(d.schema,_file(args.plan))
