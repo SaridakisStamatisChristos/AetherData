@@ -1,0 +1,3 @@
+# Aggregation and reshape (candidate)
+
+Group order is first encounter; null keys require separate or drop policy. Counts are distinct row and observed counts. Exact integer/rational moments are converted to a declared output type, with explicit rounding for inexact decimal output and binary64 storage for explicitly selected float. All-null sums are undefined. Sum requires declared semantics and warns for unknown or non-extensive roles. Melt requires homogeneous values and explicit field order; pivot requires explicit labels and rejects duplicate cells unless a numeric sum is explicitly requested. Source mappings are reconstructable from parent digests and operation parameters.

@@ -10,8 +10,11 @@ from .units import conversion, convert, to_storage, fraction_value
 
 from .cleaning import CLEANING, cleaning_shape, cleaning_apply
 
+from .reshape import RESHAPE, reshape_shape, reshape_apply
+
 TRANSFORMS={
     **CLEANING,
+    **RESHAPE,
     "rename":{"version":1,"parameters":{"mapping":"old to new names"},"order":"stable","units":"preserve"},
     "cast":{"version":1,"parameters":{"field":"name","dtype":"target logical type","precision":"decimal precision","scale":"decimal scale","rounding":"optional half_even"},"order":"stable","units":"preserve"},
     "sort":{"version":1,"parameters":{"fields":"ordered list of {field,descending,nulls}"},"order":"stable ties","units":"preserve"},
@@ -24,6 +27,7 @@ def _params(p,required,optional=()):
 
 def transform_shape(s,op,p):
     if op in CLEANING: return cleaning_shape(s,op,p)
+    if op in RESHAPE: return reshape_shape(s,op,p)
     if op=="rename":
         _params(p,{"mapping"})
         m=p["mapping"]
@@ -86,6 +90,7 @@ def _cast(value,old,new,rounding):
 
 def transform_apply(dataset,schema,op,p,*,cancel=None):
     if op in CLEANING: return cleaning_apply(dataset,schema,op,p,cancel=cancel)
+    if op in RESHAPE: return reshape_apply(dataset,schema,op,p,cancel=cancel)
     pairs=[]
     for i,(rid,row) in enumerate(zip(dataset.row_ids,dataset.rows())):
         if cancel is not None and i%4096==0 and cancel(): raise InterruptedError("Cancelled")
