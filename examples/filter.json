@@ -1,0 +1,11 @@
+[
+  {
+    "op": "filter",
+    "params": {
+      "predicate": {
+        "op": "field",
+        "name": "keep"
+      }
+    }
+  }
+]

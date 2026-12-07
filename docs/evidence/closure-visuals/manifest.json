@@ -1,0 +1,45 @@
+{
+  "run_id": 47915278663,
+  "sha": "4d7e9ac6aa341dc245c1df5f9627932d299bb8a9",
+  "conclusion": "success",
+  "artifact_id": 16104220971,
+  "artifact_sha256": "6bf0ee8dbbe5a4faa4db2e14a6a3eb869717a27c1c0c61705f07a8286c63e15d",
+  "artifact_zip_independently_verified": true,
+  "files": {
+    "workbench.png": {
+      "sha256": "fbe337020a269f77adcefccda21f5b94756d0c7407a0973d8bddcd782d4c6ae5",
+      "bytes": 54613
+    },
+    "pipeline.png": {
+      "sha256": "f189a020c722da1436e41bf7a4ef7df9501666e39da7f257cea5d087f35fd79a",
+      "bytes": 72610
+    },
+    "histogram.svg": {
+      "sha256": "d2e8e9962bf62cbe90ccb2738a2638c73a71c9163e4b944a552455589fbbfac2",
+      "bytes": 32959
+    },
+    "missingness.svg": {
+      "sha256": "4b5477237c7add23cd56d1281865af0a0904325ffcbfa55663f6a60aa8a398a8",
+      "bytes": 31744
+    },
+    "scatter.svg": {
+      "sha256": "829d1449cea0a535f751f789f806b2c03402bd2ab755c119cf33b44cdccb4a83",
+      "bytes": 46036
+    },
+    "figures.json": {
+      "sha256": "f1fc0d0dd70fa634fa9bfb36a64761815add10fc49d5f0cc4de65b9c26513180",
+      "bytes": 632
+    },
+    "browser.json": {
+      "sha256": "3dac9a7714e7e80034831f006a425c3d814d1b60759ab6ac65398cfe270e5add",
+      "bytes": 261
+    },
+    "benchmarks.jsonl": {
+      "sha256": "0464af90a9c6fb6762907d9fca2f380307625659e6879c592361faf630eedabf",
+      "bytes": 7764
+    }
+  },
+  "scale": 1,
+  "measured_repeats": 3,
+  "scope": "Benchmark source predates final cache diagnostic checksum, workbench preflight estimates, quality definition serialization, drift export and independent neutral reader/test-only changes; timed operations do not use cache or nonempty quality rules. Native full gate on final candidate passed. Baseline scope is fixture-specific, not equivalent whole-product overhead."
+}

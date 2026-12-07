@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==75.8.2", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aetherdata"
+version = "0.1.0"
+description = "Local-first scientific data engineering"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "pyarrow==19.0.1",
+  "polars==1.26.0",
+  "numpy==2.2.4",
+  "scipy==1.15.2",
+  "tzdata==2025.2",
+  "matplotlib==3.10.1",
+]
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+browser = ["playwright==1.51.0"]
+[project.scripts]
+aetherdata = "aetherdata.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+aetherdata = ["web/*"]

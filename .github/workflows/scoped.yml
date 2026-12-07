@@ -1,0 +1,38 @@
+name: Scoped development
+on:
+  push:
+    branches: ['feature/aetherdata-af']
+    paths: ['src/**', 'tests/**', 'pyproject.toml', 'constraints.txt', '.github/workflows/scoped.yml', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ubuntu-py311:
+    runs-on: ubuntu-latest
+    env:
+      POLARS_MAX_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install build==1.2.2.post1
+      - run: python -m build --wheel
+      - run: python -m pip download --dest wheelhouse -c constraints.txt '.[test]'
+      - run: |
+          python -m venv /tmp/aetherdata-check
+          /tmp/aetherdata-check/bin/python -m pip install --no-index --find-links wheelhouse dist/*.whl pytest==8.3.5
+          /tmp/aetherdata-check/bin/python -m pip check
+          /tmp/aetherdata-check/bin/python -c 'import aetherdata; print(aetherdata.__file__); assert "site-packages" in aetherdata.__file__'
+          /tmp/aetherdata-check/bin/aetherdata doctor --json
+          /tmp/aetherdata-check/bin/python -m pytest -q --junitxml=tests.xml
+          /tmp/aetherdata-check/bin/python -m pip freeze > dependency-inventory.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-evidence
+          path: |
+            tests.xml
+            dependency-inventory.txt
+            dist/*.whl

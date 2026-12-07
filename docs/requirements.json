@@ -1,0 +1,1887 @@
+[
+  {
+    "id": "A1",
+    "title": "Installable scientific foundation",
+    "dependencies": "none.  ",
+    "implementation": "src-layout package, Python 3.11/3.12, qualified direct constraints and lock/inventory policy; capability registry and doctor including Arrow/Polars versions, threading and optional capabilities. Minimal synthetic diagnostic dataset. Native wheel build, clean install and CLI entry points. No ecosystem or cloud dependency. Establish AGENTS.md, CLAUDE.md, requirement ledger and checkpoint.  ",
+    "acceptance": "installed wheel imported from fresh venv; SDK/CLI diagnostic returns typed schema and count; native matrix exercised at F5. Inspect manifests for forbidden ecosystem dependencies; reject unsupported Python with actionable diagnostic. Offline runtime after dependency acquisition. Record dependency versions, install commands and notices. No pretending source checkout equals wheel installation.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "pyproject.toml",
+      "src/aetherdata/foundation.py",
+      "tests/test_foundation.py",
+      "scripts/qualify.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "b57d8d624da99521e8226e5bf795cb8de9fa00be",
+        "run_id": 47903045446,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903045446"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Fresh installed-wheel diagnostic is gated; unsupported Python bounded by Requires-Python; no third interpreter executed."
+  },
+  {
+    "id": "A2",
+    "title": "Strict canonical dataset and schema",
+    "dependencies": "A1.  ",
+    "implementation": "typed fields, units, category/time/key metadata, Arrow representation and strict validation of values and nullability; stable IDs; canonical logical hashing independent of chunk boundaries; bounded plan and result schema. Reject duplicate names/keys, unsupported nested/extensions, unknown fields, bool-as-int, float nonfinite and unrepresentable decimal/timestamp. Explicit conversion only.  ",
+    "acceptance": "int64 max/min, uint64 max, decimal 0.1 exact, empty UTF-8, null vs false, Unicode variants and timezone roundtrip. Same logical rows/schema with two chunk layouts hash equally; one-bit valid value or unit/order/identity change changes digest. Test invalid values and schema versions; property tests on small typed tables. Schema serialization does not erase logical nullability or category domains.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/contracts.py",
+      "tests/test_contracts.py",
+      "tests/test_independent_oracles.py",
+      "tests/test_schema_closure.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "ad0269434fe6df1a7294843dfbe7f369af758981",
+        "run_id": 47903363855,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903363855"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Candidate keys and dataset annotations/version now represented and checked; canonical and independent typed fixtures passed scoped suite."
+  },
+  {
+    "id": "A3",
+    "title": "Immutable local project and raw store",
+    "dependencies": "A2.  ",
+    "implementation": "staged bounded import, raw content hashes, artifact files with checksums, versioned project manifests, expected-revision atomic commits, raw/normalized distinction, locks, recovery and migration dispatch. Original source never overwritten.  ",
+    "acceptance": "byte-identical raw roundtrip, tampered manifest/artifact rejection, symlink/traversal rejection, concurrent expected-head writers exactly one accepted, simulated pre-replace crash leaves prior HEAD readable, reopen recovers completed snapshot and marks incomplete transaction, unsupported future schema fails without modifying data. Test Windows path aliases/reserved names and POSIX links where supported.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/storage.py",
+      "tests/test_storage.py",
+      "tests/test_closure_recovery.py",
+      "tests/test_reference_r9_r10.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "2abde105655622f5f03f5055c8d0685e523209e7",
+        "run_id": 47903496630,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903496630"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Actual job-process interruption, future revision rejection, reserved names, POSIX symlink, raw replay and unpublished revision recovery added."
+  },
+  {
+    "id": "A4",
+    "title": "Typed operation registry and execution semantics",
+    "dependencies": "A2,A3.  ",
+    "implementation": "bounded typed expression AST, static type/unit checking, allowlist registry, plan validation and topological scheduling; cancellation hooks, failure taxonomy and deterministic semantic result digest. Checked scalar arithmetic including integer overflow and decimal scale; null propagation and three-valued predicates. Resource preflight and dependency version recording.  ",
+    "acceptance": "truth-table exhaustive tests, arithmetic and overflow against Python int/Decimal, divide-by-zero policy, incompatible dimensions, invalid field reference, cycle, excessive depth and forbidden expression injection rejected. Plan deterministic replay; failed node cannot publish downstream artifact. Schema predicted equals actual schema, including empty dataset; immutable input hash unchanged.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/expressions.py",
+      "src/aetherdata/planner.py",
+      "tests/test_expressions.py",
+      "tests/test_dag.py",
+      "tests/test_closure_integrity.py",
+      "tests/test_closure_scientific.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "6dcf228fa5bee42dd0a9ae2daaab74f841ab03ae",
+        "run_id": 47903554696,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903554696"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Underflow now fails explicitly; divide-by-zero and failure-dependent diagnostics checked; exhaustive operator/type combinations not claimed."
+  },
+  {
+    "id": "A5",
+    "title": "Shared SDK and CLI gate",
+    "dependencies": "A1–A4.  ",
+    "implementation": "typed SDK and CLI registry/doctor/import/inspect/validate/plan/run; user-facing diagnostics and stable machine-readable results, documented examples and fixture project. No independent CLI transformation implementation.  ",
+    "acceptance": "SDK/CLI same import and operation digest, CLI nonzero exit on invalid input, no partial accepted artifact, clean-wheel import and offline fixture execution. Test spaces/Unicode in local paths, Windows and Ubuntu path handling at F5. Record reproducible commands.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/cli.py",
+      "tests/test_cli.py",
+      "scripts/qualify.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "af5a3ece03dbf9834c0dcf84724d9305f976093b",
+        "run_id": 47903747566,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903747566"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "SDK/CLI digest checks preserved; offline qualification guard is not an OS-level air gap."
+  },
+  {
+    "id": "B1",
+    "title": "Explicit CSV and TSV ingestion",
+    "dependencies": "A5.  ",
+    "implementation": "strict dialect/encoding schema mapping, bounded preview, quoted delimiters/newlines, escaped quotes, BOM, missing tokens, numeric decimal/grouping, explicit dates, duplicate headers, rejected records and error policy. Streaming or bounded read, raw original hash and row locations. No guessing conversion from data samples without user confirmation.  ",
+    "acceptance": "UTF-8 BOM fixture, CRLF/LF, embedded newline and quote, empty string vs null sentinel, leading-zero ID, decimal comma with semicolon, int64 overflow, malformed rows, invalid encoding, duplicate header. `reject_all` no revision; `quarantine_rows` counts parsed + rejected = logical records and preserves reasons. Preview mapping equals full parse. No implicit date locale.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/ingest.py",
+      "tests/test_ingest.py",
+      "tests/test_cli.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "123aad18b2a3236fa86827f807f64fb030341b04",
+        "run_id": 47903743499,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47903743499"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Preview/full digest, raw hash, row IDs, rejection reasons and source locations verified."
+  },
+  {
+    "id": "B2",
+    "title": "Arrow, Parquet and JSONL interchange import",
+    "dependencies": "B1.  ",
+    "implementation": "local Arrow IPC file/stream and Parquet single-file reader with metadata/row-group preflight and explicit supported types; bounded flat JSONL parser rejecting duplicate keys, nonfinite values, unsupported nested values and inconsistent schema. Import Arrow nullability, decimal, binary, timestamps and categories faithfully or explicitly reject unsupported conversion. No arbitrary extension execution or remote file references.  ",
+    "acceptance": "independent PyArrow fixture roundtrip values/schema, compressed-size vs logical budget rejection, unsupported extension/nested field and malformed metadata errors, decimal precision and timestamps including negative epoch, JSONL duplicate field and overflow rejection. Compare equivalent normalized datasets with values-only digest, retaining distinct original provenance. Do not compare byte hashes of different formats as semantic identity.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/interchange.py",
+      "tests/test_interchange.py",
+      "tests/test_exports.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "implementation_commit_prefix",
+        "sha_prefix": "3ad5a1e"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Preflight compressed logical size and decoded batch caps; unsupported dictionary/compressed IPC rejected. No OS-level native decoder hard memory isolation."
+  },
+  {
+    "id": "B3",
+    "title": "Descriptive profiles and distributions",
+    "dependencies": "B1,B2.  ",
+    "implementation": "per-column counts, null fraction, distinct counts, min/max, mean, variance, standard deviation, exact quantiles, histogram with explicit edges, categorical frequencies and pairwise numeric correlation (bounded number of fields). Stable algorithm and recorded observed counts; finite and all-null handling. UI plot data derives from profile.  ",
+    "acceptance": "fixture R1 exact counts/quantiles, R2 cancellation/large values, constant/all-null/empty columns; histogram count conservation with edge inclusion, category ties deterministic; Pearson known ±1, zero variance undefined and pairwise n visible. Compare stable formulas to independent Decimal or NumPy/SciPy oracle, not wrapper parity alone. No automatic normality or causal claims.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/profile.py",
+      "tests/test_profile.py",
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "implementation_commit_prefix",
+        "sha_prefix": "5739f81"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Independent scalar moments, positive correlation, category ties and DST-instant distinctions added."
+  },
+  {
+    "id": "B4",
+    "title": "Data quality rule engine",
+    "dependencies": "B3.  ",
+    "implementation": "explicit nonnull, uniqueness, key, range, category, pattern (bounded safe subset), monotonicity/time regularity, referential integrity and row-level cross-field rule constraints. Severity, unknown handling, rule version, counts and bounded example row IDs; quality report separates failed constraints from parse failure. Advisory robust outlier flags using IQR/MAD with recorded definition and zero-spread handling. Never automatically delete anomaly.  ",
+    "acceptance": "composite uniqueness with declared null semantics, duplicate rows and keys distinct, missing foreign keys, boundary equality, outlier labels not removals, failed rule leaves dataset unchanged; deterministic counts match independent scalar enumeration. Reject invalid or malicious pattern and unbounded rule budgets. Blocking vs advisory rule policy explicit.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/quality.py",
+      "tests/test_quality.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "implementation_commit_prefix",
+        "sha_prefix": "ccb4ddd"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Independent boundary and unknown-policy enumeration; rule definition included in diagnostics. Full rule cross-product not claimed."
+  },
+  {
+    "id": "B5",
+    "title": "Data catalog and schema-drift gate",
+    "dependencies": "B1–B4.  ",
+    "implementation": "local catalog of named snapshots, source/license, metadata and quality status, schema diff (added/removed/type/nullability/units/category/time), row-count drift and bounded value-level comparison by explicitly declared unique key. No implicit row alignment. Search/paginate metadata and dataset preview; import and profile reproducible independently of filename.  ",
+    "acceptance": "compare reordered fields and rows with documented exact vs key-aligned semantics, added field, type narrowing, unit mismatch and duplicate key refusal; identical snapshot report zero differences. Import repeat with same plan preserves normalized hash. Export drift report with exact counts and bounded example IDs. Catalog reload after restart retains versions and lineage.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/catalog.py",
+      "tests/test_catalog.py",
+      "src/aetherdata/cli.py"
+    ],
+    "evidence": [
+      {
+        "kind": "implementation_commit_prefix",
+        "sha_prefix": "dd91025"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Schema drift metadata extended and explicit drift JSON export implemented. Full reorder/type/restart and CLI-output matrix not separately exercised."
+  },
+  {
+    "id": "C1",
+    "title": "Selection, filtering, sorting and derived columns",
+    "dependencies": "A5,B5.  ",
+    "implementation": "projection, explicit rename, typed cast, filter, stable sort with null placement, derive AST expressions, conditional, coalesce, string trim/case/prefix, explicit unit conversion and categorical recoding. Preserve row IDs/order except declared sort. Show before/after schema and dropped row counts.  ",
+    "acceptance": "null truth-table filter, stable tied sorting and null placement, cast failure counts, decimal scale changes and rounding, no wrap at integer bounds, leading-zero ID preserved unless explicit cast; temperature and dimension conversion fixture R3, incompatible units rejected. Compare small randomized plans with independent scalar oracle; no arbitrary script execution.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/transforms.py",
+      "src/aetherdata/expressions.py",
+      "tests/test_transforms.py",
+      "tests/test_expressions.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "4b7bec55874761a2c615d8ce409ebffe2e97e167",
+        "run_id": 47904941803,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904941803"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Seeded independent filter/derive/stable-sort oracle; integer/decimal and unit failures covered."
+  },
+  {
+    "id": "C2",
+    "title": "Missing data, duplicates and reversible cleaning",
+    "dependencies": "C1.  ",
+    "implementation": "explicit drop-null subset, constant fill, bounded forward fill by entity/order/limit, numeric mean/median fit and apply with stored fit artifact, duplicate detection and deterministic keep-first/last policy on declared key or full row. Annotate imputed values and parent lineage. Preview changes and quarantine/error reasons; preserve original nulls in prior snapshot.  ",
+    "acceptance": "no-op clean preserves values, fill count and mask exact, all-null fit fails, duplicates with null handling and tie order verified; train-only fit fixture R7 unchanged when holdout perturbed. Invalid group/time order rejected; no hidden fill or extrapolation. Reopening original snapshot shows original observations unchanged.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/cleaning.py",
+      "tests/test_cleaning.py",
+      "tests/test_preprocess.py",
+      "tests/test_closure_scientific.py",
+      "tests/test_reference_r9_r10.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "0bd1bacc86ec1054bb521d0de4e221aa946e5a7a",
+        "run_id": 47904656054,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904656054"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "No-op and all-null fit plus immutable lineage/raw reconstruction checked."
+  },
+  {
+    "id": "C3",
+    "title": "Relational joins and concatenation",
+    "dependencies": "C1,C2.  ",
+    "implementation": "inner/left/right/full outer and semi/anti equijoins, explicit key mapping and cardinality contract (1:1, 1:m, m:1, m:m opt-in), null match policy default never, collision resolution and deterministic output order. Union/append requires compatible schema and explicit conversions. Preflight output cardinality, preserve row-level parent identity. No cross joins in core.  ",
+    "acceptance": "R4 duplicates and unmatched/null keys; exact count formula for each join; fail declared m:1 on duplicated right; many-to-many over budget rejected before materialization; incompatible units/key types rejected; independently enumerate small tables with repeated keys and nulls; input order and output identities deterministic, schema correct on empty results. No silent loss of left rows or conflation of unknown keys.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/joins.py",
+      "tests/test_joins.py",
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "7b03cd610bbb1cb3e5393a9caf221a4dcdafdcb6",
+        "run_id": 47904929679,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47904929679"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Independent randomized join enumerator and empty/type-unit conflict fixtures; expansion bounded before materialization."
+  },
+  {
+    "id": "C4",
+    "title": "Aggregation and reshaping",
+    "dependencies": "C3.  ",
+    "implementation": "group-by count rows/count nonnull, sum/min/max/mean/sample variance, exact median/quantiles within budget, explicit null-group policy, wide-to-long and pivot with duplicate-cell policy (reject default, explicit aggregation alternative), deterministic labels/order and unit propagation. Preserve group lineage and conservation checks when algebraically appropriate.  ",
+    "acceptance": "R5 grouped sums/counts and null groups; all-null sum undefined by default, not zero; independent per-group scalar reduction; mean not average of group means without weighting; pivot duplicate rejected; lossless supported pivot/melt inverse under unique keys and homogeneous types/units with explicit original ordering; incompatible field types/units rejected; preflight wide-column limit. Distinguish row-count vs observed-count.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/reshape.py",
+      "tests/test_reshape.py",
+      "tests/test_reference_r9_r10.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "11301f25fee9642d2f65beea3807566721d32820",
+        "run_id": 47905063055,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47905063055"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Exact scalar aggregates and R10 end-to-end comparison; melt/pivot values/order tested, new derived IDs are not original IDs."
+  },
+  {
+    "id": "C5",
+    "title": "Transformation DAG and reproducibility gate",
+    "dependencies": "C1–C4.  ",
+    "implementation": "validated multi-input plan, intermediate artifact caching by semantic plan/input identity, explicit invalidation, topological evaluation and preview sample labeled nonfinal. Output only after required quality gates; branch revisions, compare output schema/data and reconstruct dependency lineage. Cancel before publish; no partial success promotion.  ",
+    "acceptance": "equivalent DAG replay with same settings and seed yields same semantic output; change one parent invalidates dependent cache but not unrelated node; stale revision conflict, cache tampering, failed intermediate and cancellation retain original HEAD; cycle and resource-limit plans reject; every admitted operator has registry schema/docs and an executable example. Prove deterministic ordering on repeated runs; no claimed algebraic optimization if semantic equivalence not tested.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/planner.py",
+      "src/aetherdata/gallery.py",
+      "tests/test_dag.py",
+      "tests/test_gallery.py",
+      "tests/test_reference_r9_r10.py",
+      "tests/test_closure_recovery.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "0172339f550adf5488c41f4d1e94489c76c821de",
+        "run_id": 47905281098,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47905281098"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Cache diagnostics checksum, dependency invalidation, preflight row estimates, stale-head safeguards and lineage replay; bounded cache process-local."
+  },
+  {
+    "id": "D1",
+    "title": "Scientific units and metadata compatibility",
+    "dependencies": "C5.  ",
+    "implementation": "bounded versioned registry, dimension/scale/offset validation, explicit absolute vs difference temperature, derived unit propagation, dataset role and intensive/extensive metadata. Unit-aware arithmetic, comparisons, joins, aggregation and unit conversion operations. No currency-rate fabrication. Audit every admitted unit-related operation, not just standalone converter.  ",
+    "acceptance": "R3 metre/centimetre, °C/K and differences, dimensional multiplication/division and ratio/log rules; reject ambiguous unknown-unit combination, two absolute temperatures added, percent/ratio mismatch until conversion, incompatible currency/nominal basis; numerical conversion roundtrip within declared tolerance, metadata exact. Unit registry revision included in digest. Test unit-aware joins and heterogeneous aggregation rejection.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/units.py",
+      "tests/test_units.py",
+      "tests/test_joins.py",
+      "tests/test_closure_scientific.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "4349f62756aa55987f29a80445bdbaa18f5b23cc",
+        "run_id": 47906035332,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906035332"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Inverse units, explicit ratio conversion, temperature and exact decimal roundtrip plus divide-zero tests."
+  },
+  {
+    "id": "D2",
+    "title": "Time-axis validation and resampling",
+    "dependencies": "C5,D1.  ",
+    "implementation": "declared date/timestamp/entity keys, timezone localization with explicit DST policy, ordered unique observations, fixed UTC interval and date calendar bins, resample sum/count/mean/last with declared anchor/closure/label, missing-bin retention and elapsed-time gap diagnostics. Preserve timestamps and source lineage.  ",
+    "acceptance": "R6 bin boundaries and missing interval, leap day/month transition, DST ambiguous/nonexistent fixture, naive/aware mismatch and duplicates rejected; exact UTC epoch microseconds and timezone metadata roundtrip on both OS; independently enumerate bins; sum/count conservation for appropriate extensive inputs; no default fill. Reject unsupported calendar options instead of guessed behavior.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/temporal.py",
+      "tests/test_temporal.py",
+      "tests/test_ingest.py",
+      "tests/test_independent_oracles.py",
+      "tests/test_closure_scientific.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "c51168b2fa197a8a0322daebadefb129c06cc538",
+        "run_id": 47906199739,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906199739"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Leap day, month, elapsed gaps and independent R10 bin counts; timezone policy explicit."
+  },
+  {
+    "id": "D3",
+    "title": "Interpolation, train/test split and leakage-aware preprocessing",
+    "dependencies": "D2,C2.  ",
+    "implementation": "bounded linear interpolation with max gap, no extrapolation, per-entity forward fill, lag/difference/rolling descriptive operations with explicit alignment/window/min periods, deterministic row-ID hash split with seed, time cutoff split and fitted mean/median/standardization artifacts on training subset. No forecasting estimator or model fitting beyond preprocessing.  ",
+    "acceptance": "R7 interpolation endpoints, long-gap preserved, null window policy and lag group isolation; future perturbation never changes causal lag/rolling or fitted train parameters; zero variance standardization explicit failure/declared convention, empty train/test refusal; deterministic split replay and disjoint/exhaustive partitions. Centered windows marked noncausal; no leakage-safe claim for arbitrary user plan. Compare independent loop implementation.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/preprocess.py",
+      "tests/test_preprocess.py",
+      "tests/test_cleaning.py",
+      "tests/test_closure_scientific.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "b1b8303b226e32b71bcb859b3dd1829c13489838",
+        "run_id": 47906414125,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906414125"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Independent rolling loop, future perturbation, causal flag, deterministic disjoint split and zero/empty guard."
+  },
+  {
+    "id": "D4",
+    "title": "Portable dataset exchange and loss reports",
+    "dependencies": "B2,C5,D1,D2,D3.  ",
+    "implementation": "canonical Arrow/Parquet exports and JSONL/CSV/TSV supported scalar subsets; schema/unit/time/row-ID sidecar, loss policy `reject` default or explicit lossy report. Null-token collision escaping with reversible sidecar rules; decimal/timestamp exact encoding; binary CSV unsupported by default. Safe spreadsheet profile distinct from lossless mode; formula-like strings escaped with visible change report. Atomic output and hash verification.  ",
+    "acceptance": "R8 mixed typed dataset through Parquet/IPC and supported CSV sidecar; null/empty distinction, decimal and uint64 exact, negative epoch, Unicode/quotes/newlines and formula-like text. External reader confirms file validity; reimport semantic parity including metadata and row IDs where promised. Missing/tampered sidecar fails parity claim; unsupported loss rejected unless explicit. Output path and archive traversal tests. No remote dependencies.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/exports.py",
+      "tests/test_exports.py",
+      "tests/test_interchange.py",
+      "tests/test_bundle.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "21c5679daae5349db44cb0540a5f2bc0b6ab008b",
+        "run_id": 47906628691,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906628691"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "External Arrow and Parquet checks including negative epoch, binary, uint64, decimal; missing sidecar and archive faults tested."
+  },
+  {
+    "id": "D5",
+    "title": "Neutral interchange and preparation gate",
+    "dependencies": "D1–D4.  ",
+    "implementation": "versioned neutral `DatasetEnvelope` containing schema, ordered data artifact references, file and semantic hashes, provenance/quality/license, optional split membership and transformation history. Document independent reader contract; no project-specific imports/adapters. Validate neutral artifact with small independent Arrow/Python consumer and SDK/CLI parity.  ",
+    "acceptance": "standalone consumer using only documented neutral envelope and common libraries recovers values, units, timestamps and split labels. Tamper and unknown version rejected. Replay clean fixture from raw bytes through transforms to export; failed quality plan remains visible but not accepted. No dependency on AetherStatistics/Economics/Experiment or other Aether repos; test installed package dependency and source boundary.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/envelope.py",
+      "examples/neutral_consumer.py",
+      "tests/test_envelope.py",
+      "tests/test_reference_r9_r10.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "fde9b3879c45485f9b7519718262943130f91cad",
+        "run_id": 47906761533,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47906761533"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Standalone stdlib/PyArrow consumer independently recomputes semantic digest and checks exact values/split/time metadata."
+  },
+  {
+    "id": "E1",
+    "title": "Local browser and dataset editor",
+    "dependencies": "A5,B5,C5,D5.  ",
+    "implementation": "accessible offline local workbench with project catalog, upload/preview/schema confirmation, unit/key/time metadata forms, dataset paging/search, profile/quality panel and saved revisions. User runs every admitted core operation without source editing, via generated schema forms or validated structured plan editor. Shared engine, no independent JS transforms. UI prevents unsafe markup from cell values.  ",
+    "acceptance": "native Playwright smoke with CSV including BOM, explicit schema confirmation and null token, raw hash identity, preview and SDK/CLI output parity, invalid schema actionable error, save/reload unchanged hash. No external browser requests, strict CSP; test malicious text appears escaped, Host/Origin/CSRF reject. Rendered pagination bounded; keyboard focus and accessible labels.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/workbench.py",
+      "scripts/browser_smoke.py",
+      "tests/test_workbench.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "8ef9871fa5551232ec92b9394e1e8d17de90114e",
+        "run_id": 47907093919,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907093919"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Browser import/raw preview, keyboard preflight, origin/token rejection and escaped data; full accessibility audit not performed."
+  },
+  {
+    "id": "E2",
+    "title": "Scientific visualization and quality dashboard",
+    "dependencies": "E1,B3,B4.  ",
+    "implementation": "histogram, box/quantile plot with defined whisker policy, category frequency, scatter, correlation heatmap with pairwise n, missingness matrix/summary, time plot with actual timestamp and null breaks, quality violation drill-down. Units, data counts, exact vs sampled marks and plot source artifact. Interactive selection links to row IDs; sampling deterministic, visible and never alters computation.  ",
+    "acceptance": "chart data equals profile output, histogram and category counts conserve observed count, missing heatmap counts match source, null gap not connected, scatter sample reproducible and labeled, correlation undefined shown missing not zero. Every chart supported by exportable data and real rendered SVG/PNG. UI uses engine-provided bins/statistics, not unverified independent calculations. Browser screenshot actual dataset, no synthetic decoration masquerading as evidence.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/visualization.py",
+      "scripts/figure_evidence.py",
+      "tests/test_visualization.py",
+      "tests/test_closure_visuals.py",
+      "scripts/browser_smoke.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "b27ad28d453a1d1370d13eaae7702b2c4062826c",
+        "run_id": 47907336680,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907336680"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Row-level missing mask matrix, deterministic sample with full summary, row selector drill-down, exact chart artifacts."
+  },
+  {
+    "id": "E3",
+    "title": "Visual transformation pipeline and comparison",
+    "dependencies": "E1,E2,C5.  ",
+    "implementation": "editable ordered/DAG plan builder, operator search, typed parameters, schema and budget preflight, before/after table and quality comparison, explicit commit/rollback to new revision, lineage view. Preview sample labeled; full run can differ. Display failed node and skipped dependents. Compare by declared key or ordinal with incompatibility refusal.  ",
+    "acceptance": "browser import -> cast/filter -> join -> aggregate -> save -> reopen -> replay, compare against SDK output hash; failed many-to-many/invalid cast preserves prior HEAD; edit plan invalidates affected preview; keyboard operation and accessible errors. No silent auto-clean or commit of unreviewed preview. Support all core operation schemas through form or validated plan editor.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/workbench.py",
+      "src/aetherdata/web/",
+      "scripts/browser_smoke.py",
+      "tests/test_workbench.py",
+      "tests/test_workbench_plan.py",
+      "tests/test_dag.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "c876614aa50d84d108b6a9877176b8f4d2f86cdf",
+        "run_id": 47907477392,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907477392"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Preflight conservative row bounds, explicit full review and edit invalidation; browser representative successful pipeline, not every failure in browser."
+  },
+  {
+    "id": "E4",
+    "title": "Job lifecycle, limits and recovery",
+    "dependencies": "E1,E3.  ",
+    "implementation": "queued/running/completed/failed/cancelled/interrupted jobs, bounded workers and queue, progress at safe checkpoints, cancellation, persistent job record and artifact validation before publication. Shared root lock, revision compare-and-swap, restart recovers completed and marks interrupted jobs; user can rerun exact plan. Native noninterruptible calls honestly reported.  ",
+    "acceptance": "queue saturation rejected, cancel queued and active between chunks, worker failure and process restart, parallel revision conflict, stale lock recovery path, no partial output referenced by HEAD, completed artifacts preserved. Windows and Ubuntu native tests, bounded messages/log size, responsive browser progress; no time estimate guarantee. Explicit tests using process or fault injection, not sleep-only fragile assertions.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "src/aetherdata/jobs.py",
+      "tests/test_jobs.py",
+      "tests/test_closure_recovery.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "dfbbb8cf013e247fc82ab320e57f2747f1420e07",
+        "run_id": 47907673631,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907673631"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Real interrupted subprocess recovery, durable completed record reconciliation, deterministic cancellation; native calls cooperative not forcibly interruptible."
+  },
+  {
+    "id": "E5",
+    "title": "Editable gallery and workstation gate",
+    "dependencies": "E1–E4.  ",
+    "implementation": ">=20 guided offline synthetic examples covering each core operation family and all supported interchange paths. Suggested gallery: sensor CSV, locale decimal, missing tokens, duplicate keys, foreign key quality, calibration unit conversion, thermal differences, categorized observations, precision/uint64, Arrow/Parquet, JSONL, null-safe filter, checked cast, missing-data fit, left/full join, pivot/melt, UTC resampling, month aggregation, interpolation, causal lag, train/test split, export/replay. Each has expected numeric or schema reference, limitations and editable plan.  ",
+    "acceptance": "gallery registry covers every operator (may combine examples), all successful examples produce asserted reference values; adversarial examples explicitly expected failure and no commit. Run SDK/CLI across gallery; native browser representative import/quality/transform/reload/export flows. Actual graph/report outputs linked to example hashes. Examples offline and redistributable.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/gallery.py",
+      "tests/test_gallery.py",
+      "scripts/browser_smoke.py",
+      "tests/test_gallery_artifacts.py",
+      "scripts/qualify.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "a4efa0640a45daa49120015e4a01c3fdc1618915",
+        "run_id": 47907925659,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47907925659"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "All 36 gallery entries now produce per-example report or diagnostic-only artifacts via installed CLI; native export/reimport is tested."
+  },
+  {
+    "id": "F1",
+    "title": "Scientific reports and export",
+    "dependencies": "E5,D4.  ",
+    "implementation": "canonical quality/profile/transform JSON, typed table exports, chart CSV/JSON/SVG/PNG and self-contained HTML reports with schema, units, missing/invalid counts, plan, assumptions, warnings, hashes and lineage. Escape user text, no remote links/resources required to render. Provide data-dictionary and data-quality report, before/after comparison.  ",
+    "acceptance": "report chart data reproduces figure statistics, deterministic semantic roundtrip (do not require identical PNG bytes across renderers), unsafe HTML escaped, formula safety policy visible, all-null/empty data report valid, offline report loads with no network. Compare report numbers to independent fixture and source data. Export failed jobs only as diagnostic reports, not accepted datasets.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/reports.py",
+      "tests/test_reports.py",
+      "tests/test_gallery_artifacts.py",
+      "scripts/browser_smoke.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "683658a62bb09a4eac53dad55353462976cf0b54",
+        "run_id": 47908082359,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908082359"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "All-null and empty reports, exact artifact parity, inert HTML and offline browser report loading."
+  },
+  {
+    "id": "F2",
+    "title": "Research bundles, replay and archival",
+    "dependencies": "F1,C5,D5.  ",
+    "implementation": "bounded ZIP with strict manifest, raw source optional explicit inclusion, normalized input/output, plans, quality/profiles, chart sources, dependency/environment metadata, hashes and replay recipe. Distinguish self-contained replay from external raw source required; no false complete claim. Atomic creation and staged import, archive budgets and schema migration. Include private-data warning and explicit selection before raw export.  ",
+    "acceptance": "import/replay self-contained fixture from raw to expected semantic digest; missing raw references reported, tampered file/manifest, duplicate entries, traversal, symlink, excessive uncompressed size rejected. Recovery from interrupted export/import; no data disclosed by default beyond user-selected bundle. Verify every included artifact hash and reject extra unexpected entries. Replay version mismatch reports unsupported or explicit migration; never claims equality when semantics differ.",
+    "status": "CLOSURE_NATIVE_PASS",
+    "paths": [
+      "src/aetherdata/bundle.py",
+      "tests/test_bundle.py",
+      "tests/test_closure_integrity.py",
+      "tests/test_reference_r9_r10.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "f7d03d3746601e9750f273a23c01ba138a2724fb",
+        "run_id": 47908256498,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908256498"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Strict exact archive members, external raw hash reference, duplicate/symlink/oversize/version/hash/compression rejection and injected publication failure."
+  },
+  {
+    "id": "F3",
+    "title": "Independent scientific and adversarial qualification",
+    "dependencies": "A5,B5,C5,D5,E5,F1,F2.  ",
+    "implementation": "comprehensive reference fixtures R1–R10, randomized differential checks vs scalar Python/Decimal and independent PyArrow/NumPy, property tests for nulls, joins, grouping, hashing, units, temporal boundaries, leakage and provenance; malformed input/fuzz seeds and regression witnesses. Offline guards, installed-wheel native test script, independent oracle subset rerun. No extra full matrix until F5.  ",
+    "acceptance": "every hard criterion mapped to observed test/command/artifact; counterexamples preserved; no skipped mandatory tests or xfail masking failures; numeric tolerances justified per metric. Exact integer/decimal/key/null/hash parity; relative + scale-aware absolute tolerance for floating reductions. Independent oracle not just second call to same backend. Test all failure branches and optional absence. Source and installed dependency scan confirms independence. Native qualification script ready, executed fully at F5.",
+    "status": "NATIVE_PASS_WITH_RESIDUAL_BOUNDARY",
+    "paths": [
+      "tests/test_independent_oracles.py",
+      "docs/NEGATIVE_EVIDENCE.md",
+      "scripts/qualify.py",
+      "tests/test_reference_r9_r10.py",
+      "tests/test_closure_oracles.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "80bd0d07cc2e76b90ed29e867ea922cead715d49",
+        "run_id": 47908537508,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47908537508"
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "R1–R10, independent numerical and relational oracles, new counterexamples; no claim of exhaustive failure-branch coverage."
+  },
+  {
+    "id": "F4",
+    "title": "Performance, documentation and packaging",
+    "dependencies": "F1–F3.  ",
+    "implementation": "reproducible benchmark harness for import/profile/filter/group/join/time resample/Parquet roundtrip and export; fixed seeds, thread settings, warmups, >=3 measured repeats, raw times, median and spread, process RSS where available and Python allocations labeled separately. Compare against credible equivalent baseline (direct Polars or Arrow and scalar reference for small cases), verify semantic parity before timing. Produce graphical README from actual computed outputs, architecture diagrams, native install/doctor guidance, MIT or justified license, notices, SBOM/inventories and limits.  ",
+    "acceptance": "benchmark fixtures and workload definitions in §7; no performance claim without execution, no benchmark gaming by skipping checks or changing null semantics; preserve raw logs and machine config. Bounded join overflow preflight tested. README links real outputs and data, no invented screenshots; dependency redistribution scope explicit. Clean wheel build includes static assets and examples or documented example install method. Native installer deferred; no binaries bundled without rights review.",
+    "status": "CLOSURE_BENCHMARK_PASS",
+    "paths": [
+      "scripts/benchmark.py",
+      "scripts/browser_smoke.py",
+      "scripts/figure_evidence.py",
+      "docs/BENCHMARKS.md",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "scripts/emit_visual_evidence.py"
+    ],
+    "evidence": [
+      {
+        "kind": "scoped_ci",
+        "sha": "12bbf935e55b62d24153b560296dd87e732b3f7e",
+        "run_id": 47909041853,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47909041853"
+      },
+      {
+        "kind": "failed_acquisition",
+        "run_id": 47909042119,
+        "conclusion": "failure"
+      },
+      {
+        "kind": "visual_benchmark_run",
+        "run_id": 47909756092,
+        "sha": "795c21089902347624a883fe3fd0462ecb15b6ff",
+        "conclusion": null
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "benchmark_and_visual_evidence",
+        "run_id": 47909756092,
+        "conclusion": "success",
+        "path": "docs/evidence/visuals/manifest.json"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      },
+      {
+        "kind": "closure_benchmark",
+        "run_id": 47915278663,
+        "sha": "4d7e9ac6aa341dc245c1df5f9627932d299bb8a9",
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47915278663",
+        "artifact_sha256": "6bf0ee8dbbe5a4faa4db2e14a6a3eb869717a27c1c0c61705f07a8286c63e15d"
+      }
+    ],
+    "next": "Full-scale executed, 11 workloads including three digest-matched baselines, one warmup, three measured repetitions, independent tracemalloc runs, recorded RSS semantics, raw logs and real visuals. Fixture-equivalent outputs; general product overhead differs."
+  },
+  {
+    "id": "F5",
+    "title": "Exact-revision release closure",
+    "dependencies": "F1–F4.  ",
+    "implementation": "freeze candidate SHA, full Windows/Ubuntu × Python 3.11/3.12 matrix, clean wheel install via local wheelhouse/no-index after acquisition, pip check, actual installed import, guarded offline SDK/CLI/browser workflow, critical fixture reruns, report/bundle replay, dependency inventories and artifact hashes. Audit 30 individually against original hard criteria, final report, release notes and checkpoint.  ",
+    "acceptance": "all four native cells pass mandatory suite and browser smoke; no mandatory skip or stale SHA. Offline scope explicitly described (socket guards/browser routing not OS air gap). Verify artifact hashes and capture logs/commands/environment. Record optional unavailable capabilities honestly. If code or test changes after candidate, rerun affected qualification and full final gate at new SHA; documentation-only descendants checked for equivalence and reported. All 30 VERIFIED or explicit unresolved blockers/deviations; no false 100%. No merge/tag or G–L execution without explicit approval.",
+    "status": "NATIVE_GATE_PASS_INDIVIDUAL_BOUNDARIES",
+    "paths": [
+      ".github/workflows/release-qualification.yml",
+      "scripts/qualify.py",
+      "scripts/offline_guard/sitecustomize.py"
+    ],
+    "evidence": [
+      {
+        "kind": "implementation_commit_prefix",
+        "sha_prefix": "5ae8865"
+      },
+      {
+        "kind": "native_matrix",
+        "sha": "5ae886502296753575e2524f38b22f4dc4118d50",
+        "run_id": 47910198065,
+        "conclusion": null
+      },
+      {
+        "kind": "native_regression_matrix",
+        "sha": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+        "run_id": 47910676288,
+        "conclusion": "success",
+        "tests_per_cell": 61,
+        "gallery_per_cell": 36,
+        "scope": "Regression evidence, not proof of untested acceptance clauses"
+      },
+      {
+        "kind": "closure_scoped_ci",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317239,
+        "conclusion": "success",
+        "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47916317239",
+        "scope": "Full scoped suite; native/browser/benchmark gates separately tracked"
+      },
+      {
+        "kind": "closure_native_matrix",
+        "sha": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+        "run_id": 47916317201,
+        "conclusion": "success",
+        "tests_per_cell": 87,
+        "gallery_per_cell": 36,
+        "verified_internal_members": 1800,
+        "scope": "Exact candidate installed wheel and browser; individual claim limitations recorded"
+      }
+    ],
+    "next": "Native 4/4, 87 tests and 36 gallery entries each, 1,800 member hashes verified; F4 successful. Individual residual evidence boundaries remain explicitly recorded; not release authorization."
+  },
+  {
+    "id": "G1",
+    "title": "Partitioned and out-of-core storage",
+    "dependencies": "F5.  ",
+    "implementation": "partitioned local Parquet datasets with schema registry, immutable partition manifest, verified pruning, row identity/order across partitions, chunked ingestion and bounded materialization. Explicit partition keys and null partition policy. Reject arbitrary external references and partition path injection. Maintain semantic hash independent of chunk/partition layout; raw dataset fragments hashed separately.  ",
+    "acceptance": "partitioned vs single-file parity for equivalent logical order, missing/tampered partition detection, deterministic partition pruning equals full scan; validate paths before opening; crash between partition write and commit leaves old manifest. Benchmark a dataset larger than configured in-memory admission limit with measured process RSS and disk budget. No claim of out-of-core execution where fallback materializes everything.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "G2",
+    "title": "Streaming profiles and mergeable statistics",
+    "dependencies": "G1.  ",
+    "implementation": "exact mergeable counts, min/max, compensated sums and stable parallel variance with merge formula; approximate quantile/distinct/sketch methods as optional separately labeled operations, fixed error semantics and deterministic seeds where appropriate. Bounded category cardinality and explicit approximation/error fields.  ",
+    "acceptance": "Welford/Chan merge against independent two-pass high-precision reference on unequal partitions; counts exact under arbitrary partition order; evaluate approximation rank/cardinality errors across reproducible distributions and adversarial duplicates, report failures and theoretical assumptions. Never relabel approximate quantiles as exact. Empty/all-null and overflow cases tested.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "G3",
+    "title": "Resource-aware join, sort and aggregation",
+    "dependencies": "G1,G2.  ",
+    "implementation": "partition-aware joins, external stable sorting, spillable grouping, join-strategy selection based on declared budgets; skew detection and maximum expansion guards. Preserve exact core semantics, null policy, row order and ancestry. Spill directory contained, quota-controlled and cleaned only when safe.  ",
+    "acceptance": "differential parity with C3/C4 on randomized datasets; heavy-key skew and m:m explosion refused or safely bounded; external sort equals stable in-memory sort with equal ties; interrupted spill recovers without accepted partial dataset. Measure peak RSS and temp-disk use under declared workloads, distinguish estimate from measured cap.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "G4",
+    "title": "Parallel execution and incremental refresh",
+    "dependencies": "G1,G3.  ",
+    "implementation": "bounded local workers, partition task scheduling, deterministic reduction, cancellation and persistent shard state. Append-only incremental refresh for explicitly supported operations, cache invalidation for altered prior partitions, no general change-data-capture claim. Stable output ordering independent of scheduling.  ",
+    "acceptance": "one vs multiple workers exact identity/counts and documented floating tolerances; append-only refresh equals full recomputation; changed/deleted partition invalidates dependent result; forced worker exit preserves completed shards and prevents stale publication. Native Windows spawn test; record thread/oversubscription controls and benchmark speedup honestly.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "G5",
+    "title": "Large-data qualification gate",
+    "dependencies": "G1–G4.  ",
+    "implementation": "workload matrix spanning sizes, skew, null fractions and string lengths; resource instrumentation, independent reference slices, complete partition/replay reports. Audit claimed bounded paths and fallback decisions.  ",
+    "acceptance": "all G packages independently mapped to observed evidence; large-data results checked against smaller exact oracles and algebraic invariants, no silent data loss; forced disk/memory budget rejection and interrupted recovery; publish raw timing/RSS/disk, parity and failures. No universal throughput or hardware claim.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "H1",
+    "title": "Typed dimensions, coordinates and arrays",
+    "dependencies": "F5.  ",
+    "implementation": "separate schema for dense labeled arrays, dimensions, coordinates, dtype, mask, physical units, axis ordering and metadata; qualified xarray/NumPy adapter where useful. No silent conversion of arrays to tables. Document alignment and broadcasting by named dimension, not position by accident.  ",
+    "acceptance": "independent NumPy oracle on 2D/3D fixtures, permuted axis names, singleton broadcast, coordinate mismatch and duplicate coordinate rejection. Missing masks, shape, dtype and unit parity; semantic hash independent of admitted chunking but sensitive to axis order. Reject object arrays and unbounded shapes.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "H2",
+    "title": "NetCDF/HDF5 and multidimensional exchange",
+    "dependencies": "H1.  ",
+    "implementation": "optional qualified NetCDF/HDF5 adapters restricted to documented local numeric datasets and metadata; preflight logical size, dimensions, compression and supported attributes. Disable/reject external links and untrusted dynamic filter plugins; parse untrusted binary formats within appropriate process boundaries. Define fill-value versus mask handling, scale/offset decoding, calendar conventions and loss reports.  ",
+    "acceptance": "independent generated files with packed values, missing data, dimensions, units and supported calendars; explicit unsupported-calendar/filter/external-link rejection; value/mask parity and roundtrip; absence of optional dependencies leaves core functional. Test malformed metadata and high expansion ratio, no arbitrary external file access.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "H3",
+    "title": "Labeled slicing, alignment and reductions",
+    "dependencies": "H1,H2.  ",
+    "implementation": "named selection, coordinate slicing, explicit reindex/alignment modes, dimension-aware reductions, broadcasting, mask propagation and safe table conversion for bounded arrays. Weighted spatial/temporal aggregation only with explicit weights and semantic basis; no inference of area weighting from coordinate names.  ",
+    "acceptance": "known separable analytic array, independent NumPy weighted sums, empty slices, irregular axes and coordinate mismatches; no silent nearest-neighbor alignment; table-array roundtrip for supported unique rectangular coordinates, reject nonrectangular/unbounded reshape. Conservation of declared extensive quantities under admitted aggregation.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "H4",
+    "title": "Scientific array visualization and metadata",
+    "dependencies": "H1–H3.  ",
+    "implementation": "heatmaps, slices, axis/profile plots, dimension selector and explicit coordinate/unit labels; bounded visual downsampling with missing masks, color scales and source metadata. Optional neutral coordinate reference metadata with no implied spatial transform. Distinguish cell-centered and node-centered samples.  ",
+    "acceptance": "plot values match selected coordinates and source array; transpose/axis-origin fixtures detect flipped dimensions, masks visible, logarithmic invalid values diagnosed, display reduction labeled. Export data for reproduction. Native browser representative slice/aggregate and reload smoke.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "H5",
+    "title": "Multidimensional interoperability gate",
+    "dependencies": "H1–H4.  ",
+    "implementation": "neutral `ArrayEnvelope` extension, sample synthetic grids and time cubes, independent reader, array/table lineage and optional adapter qualification. Clearly separate array schema from tabular core.  ",
+    "acceptance": "independent reader obtains exact dimensions/coordinates/masks/units, known numeric array fixtures, optional absence, corrupted artifacts, reproducible transformations and source/destination hashes. Document all unsupported formats and calendars. No mandatory solver or ecosystem dependency.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "I1",
+    "title": "Restricted relational query compiler",
+    "dependencies": "F5.  ",
+    "implementation": "typed relational query AST for projection, predicates, joins, grouping and bounded ordering/limits; optional DuckDB backend translating only vetted plans with parameterized literals and safely quoted known identifiers. External access and automatic extension installation/loading disabled before accepting plans. Do not execute arbitrary supplied SQL, shell commands or external table functions.  ",
+    "acceptance": "parity with C1/C3/C4 for admitted plans, null/decimal/ordering and cardinality semantics; injection-like strings remain literal; attempts to read files, URL sources, secrets or load extensions refused; settings verified in actual runtime and tests run without network. Document defense boundary; DuckDB settings are not a complete sandbox.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "I2",
+    "title": "Local read-only relational database import",
+    "dependencies": "I1.  ",
+    "implementation": "explicit read-only import of selected local SQLite and qualified DuckDB database tables/views from vetted copies or snapshots, with schema inspection, row limit, allowlisted typed query and transaction snapshot provenance. Disable untrusted extensions/attached sources; reject unsupported virtual tables or views if their external behavior cannot be bounded. No automatic discovery outside user-selected files.  ",
+    "acceptance": "original DB hash unchanged after import, concurrent update snapshot semantics documented/tested, SQL injection-like labels safe, unsupported BLOB/type conversions explicit, no arbitrary PRAGMA/ATTACH/extensions. Missing/locked/corrupt database actionable error. Independent selected table values match reference query on safe fixture.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "I3",
+    "title": "Spreadsheet interchange without executable content",
+    "dependencies": "I1,D4.  ",
+    "implementation": "optional XLSX adapter for supported cell values, explicit sheet/range mapping, workbook date epoch, typed null/empty/formula metadata and cached values policy. Never execute macros, formulas, links, DDE or external workbook fetches. Formula cells rejected or imported as inert text or explicitly stale cached values. Bounded ZIP/XML parsing and unsupported types reported.  ",
+    "acceptance": "generated workbook with both date epochs, number/string IDs, merged cells, formula with missing cache, malicious external links and large compressed expansion. No network or execution. Roundtrip supported values using independent reader; safe export policy for formula-like strings, preserve declared data and record format losses.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "I4",
+    "title": "Explicit source adapters and import recipes",
+    "dependencies": "I1–I3.  ",
+    "implementation": "versioned adapter interface for local sources, parameter schemas, capability negotiation and provenance; reusable import recipes, batch file selection and schema-drift preview. Optional future remote connectors require separate consent/security scope and are not initial advanced requirements. No dynamic untrusted adapter code from UI.  ",
+    "acceptance": "recipe replay on same selected files, changed schema blocks or explicit migration, deterministic batch order, duplicate source handling, absent adapter and malformed plugin manifests refused. Independent test adapter with bounded local format, no ecosystem imports, explicit version compatibility. User data never sent externally.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "I5",
+    "title": "Connector and query qualification gate",
+    "dependencies": "I1–I4.  ",
+    "implementation": "cross-backend conformance suite for admitted operation/type pairs, local import threat model, rights review of optional libraries, source lineage and failure diagnostics. Audit all file reads and network attempts in representative tests.  ",
+    "acceptance": "same typed plan produces equal core semantics across supported backends or declared unsupported before execution; independent values oracle; read-only source unchanged, negative tests for external paths/extensions/links and malformed files; native optional capability matrix in final L5, scoped evidence at I5. No broader SQL compatibility or database security guarantee claimed.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "J1",
+    "title": "Uncertainty and measurement metadata",
+    "dependencies": "F5,D1.  ",
+    "implementation": "measurement uncertainty fields, detection limits, censored/flagged observations, calibration version and instrument metadata; explicit propagation for admitted independent linear combinations and supported first-order rules with stated assumptions. Distinguish uncertainty, missingness and invalid observations. No automatic stochastic model fit.  ",
+    "acceptance": "hand variance propagation for independent weighted sums, unit conversions of absolute values and standard uncertainty, reject negative uncertainty and unsupported correlations; censored values preserved without silently substituting half-limit. Metadata roundtrip, warnings and numeric reference checks.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "J2",
+    "title": "Advanced temporal alignment and resampling",
+    "dependencies": "J1,D2,D3.  ",
+    "implementation": "as-of joins with direction/tolerance/entity and stable ties, irregular interval coverage, explicit calendar/timezone rules, duration-weighted averages for defined piecewise-constant observations, bounded higher-order interpolation only if justified. Preserve gaps, no unqualified extrapolation.  ",
+    "acceptance": "hand as-of matches and tolerance boundaries, forward-match leakage warning, DST-length day and unequal duration weighting, missing interval coverage and duplicate timestamp policy. Compare scalar interval intersection oracle. No equivalence between observation mean and elapsed-time-weighted mean without appropriate sampling assumptions.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "J3",
+    "title": "Advanced anomaly and drift diagnostics",
+    "dependencies": "J1,B4,B5.  ",
+    "implementation": "robust descriptive multivariate diagnostics (bounded robust z/MAD, distribution distance, missingness and category drift), baseline snapshots, user-declared threshold and effect-size definitions. No automated inferential verdict, no automatic record deletion or clinical/financial diagnosis. Report reference sample and missingness.  ",
+    "acceptance": "synthetic shift/no-shift with exact known distribution metrics, constant/zero-MAD and insufficient baseline behavior, category domain differences and missingness not conflated with numeric drift; independent formula oracle; false-positive/negative examples documented. Deterministic labels and auditable threshold changes.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "J4",
+    "title": "Feature preparation and data partition contracts",
+    "dependencies": "J1,J2,J3,D3.  ",
+    "implementation": "categorical encoding with unknown handling, train-fitted scaling and binning, bounded group/time-aware splits, leakage audit of admitted operations and fit/apply plans, feature lineage and inverse mapping where mathematically defined. No model selection, target prediction, opaque embedding or arbitrary code.  ",
+    "acceptance": "train-only fit invariant under holdout mutation; group-disjoint and temporal-order tests, unseen category policy, zero-variance and missing fit failures, inverse scaling roundtrip, labels and source row IDs preserved. Test deliberate leakage counterexample rejected or explicitly warned; never promise universal leakage detection for arbitrary transformations.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "J5",
+    "title": "Scientific preparation qualification gate",
+    "dependencies": "J1–J4.  ",
+    "implementation": "cross-domain synthetic measurement datasets, quality policy and split/replay evidence, quantitative error/coverage reports, explicit uncertainty and alignment assumptions. Review scientific terminology against core distinction between observation and derived feature.  ",
+    "acceptance": "all J packages individually mapped to independent fixtures, missingness and uncertainty not silently conflated, exact lineage replay, failure/unsupported regimes preserved; numerical tolerances and limitations explicit. No statistical inference engine or policy/causal conclusion claimed.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "K1",
+    "title": "Neutral dataset envelope v2 and schema evolution",
+    "dependencies": "G5,H5,I5,J5.  ",
+    "implementation": "versioned table/array envelopes, capability negotiation, stable schema IDs, migration rules and backward reader policy; content-addressed artifacts and metadata cross-reference. Formalize compatibility: additive nullable field, renamed display label with stable ID, incompatible type/unit changes.  ",
+    "acceptance": "independent reader v1/v2 fixtures, explicit unsupported version and migration failure, lossless upgrade and reversible supported downgrade, no loss disguised as schema compatibility; reference schemas and conformance fixtures published. Metadata and artifact hashes verified independently.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "K2",
+    "title": "Dataset lineage and research citation manifests",
+    "dependencies": "K1.  ",
+    "implementation": "graph of immutable source/transform artifacts, input/output IDs, author/source/license metadata, data dictionary, reproducible citation/export manifest and bounded lineage queries. Redaction of selected metadata only through new artifact with explicit loss record; no deletion of historical evidence without explicit policy.  ",
+    "acceptance": "multi-parent lineage reconstructable, graph cycle/tamper rejection, source license preserved, redacted bundle excludes selected raw/metadata content and does not claim complete replay if missing; independent manifest reader verifies hashes. Test bounded graph traversal and shared subgraphs.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "K3",
+    "title": "Data preparation plan interchange",
+    "dependencies": "K1,K2.  ",
+    "implementation": "neutral declarative preparation-plan envelope, typed input/output requirements, version constraints, explicit quality and resource gates; headless execution against selected local artifacts. Consumers may invoke documented CLI or SDK, no automatic cross-repository calls. Cache key includes semantics, input digests and operation versions.  ",
+    "acceptance": "standalone runner replay from plan+inputs, mismatched versions/type/unit rejected, no arbitrary code/paths embedded, deterministic output/lineage, failure and cancellation states machine-readable. Two independent consumers using neutral manifest and documented CLI fixture; no mandatory AetherWorkflow/AetherExperiment install.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "K4",
+    "title": "Dataset snapshots for reproducible studies",
+    "dependencies": "K1–K3.  ",
+    "implementation": "named immutable study datasets and partition memberships, data preparation protocol, version pinning, documented randomization, explicit external source references, archival selection and reproducible export. Distinguish data preparation from experiment design/scheduling and downstream estimation.  ",
+    "acceptance": "train/validation/test membership stable and independently verifiable, source update cannot mutate prior study snapshot, changed preparation plan creates new version, missing references and incompatible schema fail, provenance report can regenerate dataset from admitted source bundle. No study result inferred from preparation alone.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "K5",
+    "title": "Research interoperability qualification gate",
+    "dependencies": "K1–K4.  ",
+    "implementation": "neutral conformance suite, public schemas, reference reader and fixture archives, migration and provenance audit, licensing and private metadata review. Document boundaries with other Aether tools without importing them.  ",
+    "acceptance": "neutral artifacts read in clean environment with only common qualified libraries; hashes and schema/units/splits preserved; explicit redaction and missing raw-source limitations; no dependency on another Aether repository, no covert network or source mutation. Verify all K requirements against exact scoped revision.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "L1",
+    "title": "Scalable interactive data exploration",
+    "dependencies": "K5,G5,H5.  ",
+    "implementation": "virtualized table, server-side pagination, bounded search/sort, interactive linked plots and row/array selection, progressive previews, data quality and lineage navigation for large projects. Approximate previews and sample selection labeled. No full-browser materialization of large table.  ",
+    "acceptance": "native UI large fixture responsive within declared measured budgets, bounded page payload and memory, exact filter/query semantics, deterministic sample with selection mapping, cancellation and stale-view prevention. Manual visual/accessibility review plus automated smoke, record actual hardware/browser and limitations.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "L2",
+    "title": "Editable preparation pipelines and reports",
+    "dependencies": "L1,K5.  ",
+    "implementation": "advanced DAG editor with nested reusable typed plans, schema/version diff, safe parameter substitution, per-node profile/quality, multiple inputs and comparison, reproducible report templates with no executable user content. Explicit versioning and immutable run history.  ",
+    "acceptance": "browser constructs complex plan using only approved operators, invalid cycles and schema changes flagged, replay matches CLI and neutral plan export, failed node leaves completed independent nodes diagnostic but not falsely committed, template injection inert. Keyboard/accessibility and offline checks.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "L3",
+    "title": "Qualified extension interface",
+    "dependencies": "L1,L2.  ",
+    "implementation": "typed operation/adapter extension registration for trusted installed packages, version/ABI compatibility, capability declarations, resource expectations, semantic contract test kit and explicit install/enable by SDK operator. UI never installs or executes arbitrary plugins. Separate trusted-code boundary from data input.  ",
+    "acceptance": "sample trusted extension passes conformance and failure tests, incompatible version and duplicate operator ID rejected, unavailable extension cannot corrupt core plans, deterministic replay pins extension version. No claim of sandboxing arbitrary Python plugin; document privileges and trust requirements. Core runs with extensions absent.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "L4",
+    "title": "Native distribution and long-term archival",
+    "dependencies": "L1–L3.  ",
+    "implementation": "native Windows/Ubuntu distribution approach (wheel + local launcher or standalone installer only if qualified and licensed), reproducible build metadata, signed artifact policy if actual signing available, dependency inventories and license review, backup/restore and migration of large project archives. No mandatory network updates.  ",
+    "acceptance": "fresh native install/uninstall and offline launch, preserve user projects, backup/recovery tested with interruption and corruption, old supported schema migration validated, actual packaged dependencies and redistributability audited. Unsigned artifacts labeled unsigned; never claim signing/installer execution without observed evidence.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  },
+  {
+    "id": "L5",
+    "title": "Advanced exact-revision qualification",
+    "dependencies": "L1–L4.  ",
+    "implementation": "full 60-package audit at exact advanced SHA, native mandatory/optional capability matrix, clean offline install, representative large-data and multidimensional workflows, independent oracles, regression and resource tests, artifact hashes, benchmark reruns, documentation and known limits.  ",
+    "acceptance": "every mandatory criterion evidenced, no hidden skips, unsupported optional dependencies explicit; numerical and semantic correctness preserved across A–L; archival recovery and neutral exchange verified. Actual native package/install artifacts and visual review if claimed. Publish complete requirement ledger, report, release notes and checkpoint. No merge/tag or release without explicit approval.",
+    "status": "OPEN",
+    "paths": [],
+    "evidence": [],
+    "next": "Implement and qualify in dependency order"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "candidate": "f700812b7a7ef29e3a3ed1f0557e109b34de71a6",
+  "run_id": 47910676288,
+  "url": "https://github.com/SaridakisStamatisChristos/AetherData/actions/runs/47910676288",
+  "matrix": [
+    {
+      "id": 16101515099,
+      "name": "native-ubuntu-24.04-py3.11",
+      "sha256": "5df75f93218fcb5a7fa63f802b84c1bd9073ceb82dc61faf8974fa9adae4e698",
+      "conclusion": "success",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "gallery": 36,
+      "downloaded_zip_sha256_verified": true,
+      "internal_manifest_members_verified": 32
+    },
+    {
+      "id": 16099059946,
+      "name": "native-ubuntu-24.04-py3.12",
+      "sha256": "6a30b6d70b47f044302ddd25e738fdfb395e92f1f0f866bea46e3a52a981babf",
+      "conclusion": "success",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "gallery": 36,
+      "downloaded_zip_sha256_verified": true,
+      "internal_manifest_members_verified": 32
+    },
+    {
+      "id": 16100951149,
+      "name": "native-windows-2022-py3.11",
+      "sha256": "2ba906bcb88b3649286a22d5d40d2572ea6af96c29000bf49807879e9be6d900",
+      "conclusion": "success",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "gallery": 36,
+      "downloaded_zip_sha256_verified": true,
+      "internal_manifest_members_verified": 32
+    },
+    {
+      "id": 16100672781,
+      "name": "native-windows-2022-py3.12",
+      "sha256": "3b296d24d9b1a4fbdba98bf0dfbcf79049de53ec07cb3f4ee4596e97fa5d99a5",
+      "conclusion": "success",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "gallery": 36,
+      "downloaded_zip_sha256_verified": true,
+      "internal_manifest_members_verified": 32
+    }
+  ],
+  "f4": {
+    "run_id": 47909756092,
+    "sha": "795c21089902347624a883fe3fd0462ecb15b6ff",
+    "artifact_id": 16101475513,
+    "downloaded_zip_sha256": "11e9126d87eab231b7ea4f4b647693cd1cd1fa06228cdcb2050f855be707d5d6",
+    "conclusion": "success"
+  },
+  "failed_runs": [
+    {
+      "run_id": 47909042119,
+      "reason": "Ubuntu 26.04 Playwright acquisition unsupported"
+    },
+    {
+      "run_id": 47910198065,
+      "reason": "Windows read-only fsync archive defect, repaired"
+    }
+  ],
+  "offline_boundary": "Python socket audit and browser route guards; not OS-level air gap"
+}

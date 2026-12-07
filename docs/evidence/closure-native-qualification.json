@@ -1,0 +1,65 @@
+{
+  "candidate": "218b4f09eef547872de230b7bb273e6ecf5c1adc",
+  "run_id": 47916317201,
+  "native_cells": 4,
+  "tests_per_cell": 87,
+  "gallery_per_cell": 36,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "offline_scope": "Python socket guard and browser routing, not OS-level air gap",
+  "browser_external_requests": 0,
+  "browser_input_digest": "eb450b257014dcf56a38521de0a98be0597405af19266ddb61eced13b8d6646a",
+  "browser_output_digest": "4a6e04f6a2e13d7a6576841aeb17f8964ffcf2e0ba9519e84b3753e1d7e7a410",
+  "artifacts": [
+    {
+      "id": 16102867522,
+      "name": "native-windows-2022-py3.11",
+      "sha256": "9387eb225bf9acf763a1a3ea4ee4ffa339d4afac0cd744eec449b31cfb9ab468",
+      "bytes": 1881577,
+      "independently_verified_members": 450,
+      "hash_mismatches": 0,
+      "unexpected_members": 0
+    },
+    {
+      "id": 16102088224,
+      "name": "native-windows-2022-py3.12",
+      "sha256": "59ad2c549dce9cbd5110008fafc01f45a142599f0b4ae3b582b240ea2003c65c",
+      "bytes": 1881422,
+      "independently_verified_members": 450,
+      "hash_mismatches": 0,
+      "unexpected_members": 0
+    },
+    {
+      "id": 16101229350,
+      "name": "native-ubuntu-24.04-py3.11",
+      "sha256": "c1d052b41a33969e2e6dc86e11b26f5fb0e619d699075760120f36e186808913",
+      "bytes": 1982812,
+      "independently_verified_members": 450,
+      "hash_mismatches": 0,
+      "unexpected_members": 0
+    },
+    {
+      "id": 16100989579,
+      "name": "native-ubuntu-24.04-py3.12",
+      "sha256": "43ea0326045649e2f131d0afd9295ff21ec935882d18fd0c314eb0bbc14a0d16",
+      "bytes": 1981734,
+      "independently_verified_members": 450,
+      "hash_mismatches": 0,
+      "unexpected_members": 0
+    }
+  ],
+  "total_verified_members": 1800,
+  "previous_failed_candidate": {
+    "sha": "82be8f6f430d9bf36844e5a15dc32e85c6d0fae6",
+    "run_id": 47916243050,
+    "reason": "Exact-type neutral consumer fixture omitted explicit train/test category declaration; repaired in final candidate"
+  },
+  "f4": {
+    "run_id": 47915278663,
+    "sha": "4d7e9ac6aa341dc245c1df5f9627932d299bb8a9",
+    "status": "completed",
+    "conclusion": "success",
+    "artifact_sha256": "6bf0ee8dbbe5a4faa4db2e14a6a3eb869717a27c1c0c61705f07a8286c63e15d"
+  }
+}
