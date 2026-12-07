@@ -93,10 +93,13 @@ class DatasetSchema:
     time_axis: str | None = None
     license: str | None = None
     schema_version: int = 1
+    unit_registry_version: int = 1
 
     def __post_init__(self):
         if type(self.schema_version) is not int or self.schema_version != 1:
             raise DataError("Unsupported schema version")
+        if type(self.unit_registry_version) is not int or self.unit_registry_version!=1:
+            raise DataError("Unsupported unit registry version")
         if not isinstance(self.fields, (list, tuple)) or not 1 <= len(self.fields) <= MAX_COLUMNS:
             raise DataError("Invalid field count")
         fields = tuple(Field(**f) if type(f) is dict else f for f in self.fields)
@@ -276,6 +279,10 @@ class Dataset:
         try:
             arrays = [pa.array(c, type=f.arrow_type(), safe=True) for c, f in zip(columns, schema.fields)]
             table = pa.Table.from_arrays(arrays, schema=schema.arrow_schema())
+            # Arrow builders allocate writable buffers; freeze public snapshots on immutable bytes.
+            sink=pa.BufferOutputStream()
+            with pa.ipc.new_file(sink,table.schema) as writer: writer.write_table(table)
+            table=pa.ipc.open_file(pa.BufferReader(sink.getvalue().to_pybytes())).read_all()
         except (pa.ArrowException, OverflowError) as exc:
             raise DataError("Arrow representation rejected") from exc
         object.__setattr__(self, "schema", schema)

@@ -101,10 +101,18 @@ def validate_quality(dataset,rules,*,references=None):
             if f.dtype not in NUMERIC|{"date32","timestamp_us"}: raise DataError("Range requires ordered values")
             lo=_typed(rule.get("min"),f) if rule.get("min") is not None else None
             hi=_typed(rule.get("max"),f) if rule.get("max") is not None else None
+            if f.dtype=="timestamp_us" and f.timezone:
+                from datetime import timezone
+                lo=lo.astimezone(timezone.utc) if lo is not None else None
+                hi=hi.astimezone(timezone.utc) if hi is not None else None
             if lo is None and hi is None or lo is not None and hi is not None and lo>hi: raise DataError("Invalid range")
             il=rule.get("include_min",True); ih=rule.get("include_max",True)
             if type(il) is not bool or type(ih) is not bool: raise DataError("Invalid boundary flags")
-            states=[None if (v:=r[f.name]) is None else (lo is None or v>lo or il and v==lo) and (hi is None or v<hi or ih and v==hi) for r in rows]
+            def bound(v):
+                if v is None:return None
+                if f.dtype=="timestamp_us" and f.timezone:v=v.astimezone(timezone.utc)
+                return (lo is None or v>lo or il and v==lo) and (hi is None or v<hi or ih and v==hi)
+            states=[bound(r[f.name]) for r in rows]
         elif op=="category":
             f=schema[rule["field"]]; values=rule["values"]
             if f.dtype!="utf8" or type(values) is not list or len(values)>100_000 or any(type(v) is not str for v in values): raise DataError("Invalid categories")

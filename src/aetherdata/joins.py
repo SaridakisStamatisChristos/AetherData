@@ -4,7 +4,7 @@ from dataclasses import replace
 from hashlib import sha256
 import struct
 import polars as pl
-from .contracts import Dataset, DatasetSchema, DataError, canonical, encode_value, MAX_ROWS
+from .contracts import Dataset, DatasetSchema, DataError, canonical, encode_value, MAX_ROWS, MAX_BYTES
 from .quality import _compatible
 
 MAX_MATCHES=10_000_000
@@ -101,6 +101,16 @@ def join(left,right,p,*,cancel=None):
     lrows=list(left.rows()); rrows=list(right.rows())
     lk=[_key(row,lf,policy) for row in lrows]; rk=[_key(row,rf,policy) for row in rrows]
     matches,count,lu,ru=_estimate(lk,rk,how,p["cardinality"])
+    # Conservative exact encoded row-weight calculation before output materialization.
+    lc,rc=_counts(lk),_counts(rk)
+    lw=[sum(len(encode_value(row[f.name],f)) for f in left.schema.fields) for row in lrows]
+    rw=[sum(len(encode_value(row[f.name],f)) for f in right.schema.fields) for row in rrows]
+    if how in {"semi","anti"}: estimate=sum(w+32 for w,k in zip(lw,lk) if (k is not None and k in rc)==(how=="semi"))
+    else:
+        estimate=32*count+sum(w*rc.get(k,0) for w,k in zip(lw,lk))+sum(w*lc.get(k,0) for w,k in zip(rw,rk))
+        if how in {"left","full"}: estimate+=sum(w+len(right.schema.fields) for w,k in zip(lw,lk) if k not in rc)
+        if how in {"right","full"}: estimate+=sum(w+len(left.schema.fields) for w,k in zip(rw,rk) if k not in lc)
+    if estimate>MAX_BYTES: raise DataError("Join logical byte estimate exceeds budget before materialization")
     pairs=_pairs(lk,rk,how,cancel=cancel)
     if len(pairs)!=count: raise DataError("Backend join count differs from independent preflight")
     if len(pairs)!=len(set(pairs)): raise DataError("Backend returned duplicate ordinal pair")

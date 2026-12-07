@@ -102,6 +102,7 @@ def _validate_fit(f,a):
     if sha256(canonical({k:v for k,v in a.items() if k!="digest"})).hexdigest()!=a["digest"] or Fraction(a["variance"])<=0: raise DataError("Invalid fit artifact")
 
 def prep_apply(d,s,op,p,*,cancel=None):
+    if op=="rolling" and d.row_count*p["window"]>20_000_000: raise DataError("Rolling work budget exceeded")
     rows=list(d.rows()); details={"operation":op}
     def check(i):
         if cancel and i%4096==0 and cancel(): raise InterruptedError("Cancelled")
@@ -152,5 +153,10 @@ def prep_apply(d,s,op,p,*,cancel=None):
                             v=to_storage(sum(observed)/len(observed),s[p["name"]],rounding=p.get("rounding"))
                     rows[i][p["name"]]=v
         details["imputed_count"]=count
+        if op=="interpolate":
+            from .cleaning import _mask
+            indices=[i for i,r in enumerate(d.rows()) if r[field] is None and rows[i][field] is not None]
+            details["imputed_mask"]=_mask(indices,d.row_count)
+            details["mask_parent_digest"]=d.digest
         if op=="rolling": details["causal"]=p["alignment"]=="trailing"
     return Dataset(s,rows,source=d.source,row_ids=d.row_ids),details

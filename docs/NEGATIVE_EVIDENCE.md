@@ -1,0 +1,3 @@
+# Adversarial review findings
+
+The F3 review identified writable Arrow buffers exposed by the snapshot accessor, timezone range comparisons that could compare two DST folds as equal wall times, missing pre-materialization join byte estimates, and unbounded rolling-window work. The corrective commit freezes Arrow buffers using immutable IPC bytes, compares aware range bounds in UTC, computes an encoded logical byte estimate before relational materialization, and rejects rolling workloads above the declared operation budget. Added independent seeded scalar/NumPy oracle tests. This is not a hard process RSS guarantee or a native decoder sandbox. Test and platform results are recorded separately.
